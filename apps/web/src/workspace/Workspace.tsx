@@ -28,18 +28,21 @@ function Overview({ open }: { open: (page: Page) => void }) {
   return (
     <>
       <div className="ws-intro">
-        <div><h1>Field overview</h1><p>Plan outreach and pick up where you left off.</p></div>
+        <div><h1>Field overview</h1><p>Manage registrations, home visits, and follow-ups.</p></div>
         <span className="ws-date">{new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date())}</span>
       </div>
       <section className="ws-hero">
         <div className="ws-hero-copy">
           <span className="ws-hero-tag"><i /> Voice intake</span>
-          <h2>Care starts with<br />a conversation.</h2>
-          <p>Capture a maternal registration by speaking Hindi, then review it alongside your fieldwork.</p>
+          <h2>Maternal care,
+            <em>in her own words.</em></h2>
+          <p>Register a patient in Hindi, then review her record and plan the next visit.</p>
           <button type="button" className="ws-hero-action" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake <span aria-hidden="true">↗</span></button>
         </div>
         <div className="ws-hero-art" aria-hidden="true">
-          <div className="ws-wave">{[19, 30, 49, 27, 65, 95, 45, 65, 29, 39, 15].map((height, index) => <i key={index} style={{ height }} />)}</div>
+          <div className="ws-voice-disc">
+            <div className="ws-wave">{[12, 21, 34, 19, 47, 64, 44, 31, 21, 12, 7].map((height, index) => <i key={index} style={{ height }} />)}</div>
+          </div>
         </div>
       </section>
       <section aria-labelledby="field-tools">

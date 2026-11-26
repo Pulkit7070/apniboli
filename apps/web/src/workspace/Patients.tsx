@@ -172,7 +172,7 @@ export function Patients({ onOpen }: { onOpen: (name: string) => void }) {
               onClick={() => setStage(option)}
             >
               {option}
-              <span className="rounded-full bg-[#f0eaff] px-1.5 text-xs text-[#5332a5]">{stageCount(option)}</span>
+              <span className="rounded-full bg-[#f8ecdf] px-1.5 text-xs text-[#773018]">{stageCount(option)}</span>
             </button>
           ))}
         </div>
@@ -187,8 +187,8 @@ export function Patients({ onOpen }: { onOpen: (name: string) => void }) {
         </div>
 
         {visiblePatients.length === 0 ? (
-          <div className="mt-4 grid justify-items-center gap-3 rounded-xl border border-dashed border-[var(--ws-line)] bg-[#faf8fd] px-4 py-10 text-center">
-            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-[#f0eaff] text-2xl text-[#5332a5]">
+          <div className="mt-4 grid justify-items-center gap-3 rounded-xl border border-dashed border-[var(--ws-line)] bg-[#fcf8f0] px-4 py-10 text-center">
+            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-[#f8ecdf] text-2xl text-[#773018]">
               ◎
             </span>
             <h2 className="text-lg">
@@ -260,7 +260,7 @@ export function Patients({ onOpen }: { onOpen: (name: string) => void }) {
                 </thead>
                 <tbody>
                   {visiblePatients.map((patient) => (
-                    <tr key={patient.name} className="hover:bg-[#faf8fd]">
+                    <tr key={patient.name} className="hover:bg-[#fcf8f0]">
                       <td><strong>{patient.name}</strong></td>
                       <td>{patient.area}</td>
                       <td><span className="ws-chip">{patient.stage}</span></td>

@@ -22,7 +22,7 @@ const sampleHistory = [
 const kindStyles: Record<TimelineEntry["kind"], { label: string; background: string; color: string; dot: string }> = {
   upcoming: { label: "Upcoming", background: "#e6efff", color: "#305baf", dot: "bg-[#305baf]" },
   completed: { label: "Completed", background: "#e4f6ed", color: "#226d53", dot: "bg-[#226d53]" },
-  history: { label: "Sample record", background: "#ede6ff", color: "#6940c5", dot: "bg-[#b9a4eb]" },
+  history: { label: "Sample record", background: "#f8ecdf", color: "#854124", dot: "bg-[#c99070]" },
 };
 
 function formatDate(date: string) {
@@ -163,18 +163,18 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
 
   function renderEntries(entries: TimelineEntry[]) {
     return (
-      <ol className="relative mt-3 grid gap-4 border-l-2 border-[#e8e5f0] pl-5">
+      <ol className="relative mt-3 grid gap-4 border-l-2 border-[#e8dfd2] pl-5">
         {entries.map((entry) => {
           const style = kindStyles[entry.kind];
           return (
             <li key={entry.key} className="relative">
               <span aria-hidden="true" className={`absolute top-1.5 -left-[27px] size-3 rounded-full ring-4 ring-white ${style.dot}`} />
               <div className="flex flex-wrap items-center gap-2">
-                <time dateTime={entry.date} className="text-[13px] font-semibold text-[#696681]">{formatDate(entry.date)}</time>
+                <time dateTime={entry.date} className="text-[13px] font-semibold text-[#675b51]">{formatDate(entry.date)}</time>
                 <span className="ws-chip" style={{ background: style.background, color: style.color }}>{style.label}</span>
               </div>
               <h4 className="mt-1 font-semibold [overflow-wrap:anywhere]">{entry.title}</h4>
-              {entry.detail && <p className="mt-0.5 text-sm text-[#696681]">{entry.detail}</p>}
+              {entry.detail && <p className="mt-0.5 text-sm text-[#675b51]">{entry.detail}</p>}
             </li>
           );
         })}
@@ -191,7 +191,7 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
 
       <header className="ws-card">
         <div className="flex flex-wrap items-center gap-4">
-          <span aria-hidden="true" className="grid size-14 flex-none place-items-center rounded-2xl bg-[#ede6ff] text-xl font-bold text-[#6940c5]">
+          <span aria-hidden="true" className="grid size-14 flex-none place-items-center rounded-2xl bg-[#f8ecdf] text-xl font-bold text-[#854124]">
             {initials(name)}
           </span>
           <div className="min-w-0 flex-1">
@@ -200,11 +200,11 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
           </div>
           <span className="ws-chip">Fictional patient</span>
         </div>
-        <p className="mt-3 text-sm text-[#696681]">Prototype only. Use fictional information. Notes are stored in this browser.</p>
+        <p className="mt-3 text-sm text-[#675b51]">Prototype only. Use fictional information. Notes are stored in this browser.</p>
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {facts.map(({ label, value }) => (
-            <div key={label} className="rounded-xl border border-[#e8e5f0] bg-[#faf8fd] p-3">
-              <dt className="text-xs font-semibold text-[#696681]">{label}</dt>
+            <div key={label} className="rounded-xl border border-[#e8dfd2] bg-[#fcf8f0] p-3">
+              <dt className="text-xs font-semibold text-[#675b51]">{label}</dt>
               <dd className="mt-1 font-semibold">{value}</dd>
             </div>
           ))}
@@ -219,8 +219,8 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
 
         <h3 className="mt-2 font-semibold">Planned</h3>
         {planned.length ? renderEntries(planned) : (
-          <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[#dcd5eb] p-3">
-            <p className="text-sm text-[#696681]">No visits planned for this patient yet.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-[#ded0bf] p-3">
+            <p className="text-sm text-[#675b51]">No visits planned for this patient yet.</p>
             <button type="button" className="ws-link" onClick={onSchedule}>Schedule one</button>
           </div>
         )}
@@ -247,7 +247,7 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={handleEditorKeys}
             />
-            <span id="note-hint" className="text-xs font-normal text-[#696681]">
+            <span id="note-hint" className="text-xs font-normal text-[#675b51]">
               {draft.length}/{NOTE_LIMIT} characters. Press Ctrl+Enter or Cmd+Enter to save.
             </span>
           </label>
@@ -261,7 +261,7 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
         <p role="status" className="sr-only">{status}</p>
         {error && <p role="alert" className="rounded-lg bg-[#ffefdf] p-2 text-sm text-[#8f5022]">{error}</p>}
         {notes.length === 0 && !error && (
-          <p className="rounded-xl border border-dashed border-[#dcd5eb] p-3 text-sm text-[#696681]">
+          <p className="rounded-xl border border-dashed border-[#ded0bf] p-3 text-sm text-[#675b51]">
             No notes yet. Notes you add here stay on this device.
           </p>
         )}
@@ -270,12 +270,12 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
             {notes.map((note) => (
               <li
                 key={note.id}
-                className={`rounded-xl border p-3 ${note.id === editingId ? "border-[#b9a4eb] bg-[#f8f6fd]" : "border-[#e8e5f0]"}`}
+                className={`rounded-xl border p-3 ${note.id === editingId ? "border-[#c99070] bg-[#f9f3e8]" : "border-[#e8dfd2]"}`}
               >
                 <p className="[overflow-wrap:anywhere] whitespace-pre-wrap">{note.text}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   {note.updatedAt && formatTimestamp(note.updatedAt) && (
-                    <time dateTime={note.updatedAt} className="mr-auto text-xs text-[#696681]">
+                    <time dateTime={note.updatedAt} className="mr-auto text-xs text-[#675b51]">
                       Saved {formatTimestamp(note.updatedAt)}
                     </time>
                   )}

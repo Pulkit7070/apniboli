@@ -136,7 +136,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
               <div className="welcome-mic"><Icon name="mic" className="size-9" /></div>
               <p className="welcome-label">Maternal health</p>
               <h2>Register by speaking</h2>
-              <p className="max-w-sm text-sm text-white/85">
+              <p className="max-w-sm text-sm text-muted">
                 Listen to the questions in Hindi. Speak or type your answers, then review the completed form.
               </p>
               <PrimaryButton onClick={() => void controller.startNew()} icon="mic" label="Start registration" />

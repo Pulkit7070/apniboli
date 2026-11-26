@@ -2,13 +2,13 @@
 
 @theme {
   --font-sans: "Noto Sans Devanagari", "Noto Sans", "Mukta", "Nirmala UI", system-ui, sans-serif;
-  --color-ink: #242039;
-  --color-muted: #645d78;
-  --color-brand: #633acb;
-  --color-brand-strong: #4c279f;
-  --color-brand-soft: #ede6ff;
-  --color-canvas: #f8f7fc;
-  --color-line: #e8e5f0;
+  --color-ink: #29221d;
+  --color-muted: #675b51;
+  --color-brand: #943e20;
+  --color-brand-strong: #773018;
+  --color-brand-soft: #f8ecdf;
+  --color-canvas: #fbf8f1;
+  --color-line: #e8dfd2;
   --color-ok: #047857;
   --color-ok-soft: #e7f7ef;
   --color-warn: #a34a06;
@@ -48,10 +48,10 @@
 
 @keyframes listen-ring {
   0% {
-    box-shadow: 0 0 0 0 rgb(99 58 203 / 0.45);
+    box-shadow: 0 0 0 0 rgb(148 62 32 / 0.45);
   }
   100% {
-    box-shadow: 0 0 0 16px rgb(99 58 203 / 0);
+    box-shadow: 0 0 0 16px rgb(148 62 32 / 0);
   }
 }
 
@@ -90,15 +90,14 @@
   gap: 1rem;
   border-radius: 2rem;
   padding: clamp(1.5rem, 5vw, 3rem);
-  color: white;
-  background: radial-gradient(ellipse at 100% 0%, #7150cf, transparent 72%), #291750;
-  box-shadow: 0 18px 45px rgb(41 23 80 / 0.16);
+  color: #29221d;
+  border: 1px solid #e9d7c1;
+  background: radial-gradient(ellipse at 100% 0%, #ffc991, transparent 75%), #fff3e3;
 }
 
 .welcome h2 {
-  font-weight: 850;
-  font-size: clamp(2rem, 6vw, 3.4rem);
-  line-height: 1.15;
+  font: 400 clamp(2.3rem, 6vw, 3.6rem)/1.05 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
 }
 
 .welcome-mic {
@@ -107,22 +106,22 @@
   inline-size: 4.5rem;
   block-size: 4.5rem;
   border-radius: 1.5rem;
-  color: #291750;
-  background: #e5d7ff;
+  color: #853719;
+  background: #f9dfc2;
 }
 
 .welcome-label {
-  color: #e5d7ff;
+  color: #773018;
   font-weight: 700;
 }
 
 .welcome button {
-  background: #e5d7ff;
-  color: #291750;
+  background: #853719;
+  color: #fff;
 }
 
 .welcome button:hover {
-  background: #f0e9ff;
+  background: #672a15;
 }
 
 .form-action {
