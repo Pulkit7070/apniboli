@@ -1,4 +1,4 @@
-import { fieldDef, type CapturedField, type FieldId, type FieldValue } from "@apniboli/core";
+import { FIELDS, fieldDef, type CapturedField, type FieldId, type FieldValue, type FormState, type Utterance } from "@apniboli/core";
 
 export interface Bilingual {
   readonly hi: string;
@@ -84,4 +84,29 @@ export function correctionHint(field: FieldId): Bilingual {
     hi: `बदलने के लिए बस बोलिए: "${label.hi} गलत है, सही है ..."`,
     en: `To correct it, just say: "${label.en} is wrong, it is ..."`,
   };
+}
+
+export function formatPrompt(line: Utterance | null, state: FormState | null): string {
+  const pending = state?.pendingConfirm;
+  if (pending) {
+    const { field, candidate } = pending;
+    return `Is this correct? ${FIELD_LABELS[field].en}: ${formatValue(field, candidate.value).en}`;
+  }
+
+  const question = line && FIELDS.find(({ question }) => line.text.endsWith(question.hi))?.question.en;
+  const activeQuestion = state?.activeField ? fieldDef(state.activeField).question.en : null;
+  switch (line?.purpose) {
+    case "question":
+      return question ?? activeQuestion ?? "Please answer the next question.";
+    case "reprompt":
+      return `Please try again. ${question ?? activeQuestion ?? ""}`.trimEnd();
+    case "summary":
+      return "Review the answers captured so far.";
+    case "affirmation":
+      return "Answer recorded.";
+    case "status":
+      return line.text === "फ़ॉर्म पूरा हो गया है।" ? "Registration complete." : "Starting registration…";
+    default:
+      return activeQuestion ?? "Getting the next question ready…";
+  }
 }

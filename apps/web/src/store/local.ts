@@ -1,5 +1,5 @@
 import { Dexie, type EntityTable } from "dexie";
-import type { FormState, LocalStore, RegistrationRecord, TurnContext } from "@apniboli/core";
+import { engine, type FormState, type LocalStore, type RegistrationRecord, type TurnContext } from "@apniboli/core";
 
 export interface SessionRow {
   readonly sessionId: string;
@@ -25,6 +25,7 @@ export interface OutboxEntry {
 }
 
 export interface OfflineStore extends LocalStore {
+  listCompletedRegistrations(): Promise<RegistrationRecord[]>;
   listTurns(sessionId: string): Promise<TurnRow[]>;
   listOutbox(): Promise<OutboxEntry[]>;
   markAttemptFailed(id: string, revision: number, nextAttemptAt: number, error: string): Promise<void>;
@@ -109,6 +110,13 @@ export function createLocalStore(options: LocalStoreOptions = {}): OfflineStore 
         const existing = await db.sessions.get(sessionId);
         if (existing) await db.sessions.put({ ...existing, open: 0, touched: touch() });
       });
+    },
+
+    async listCompletedRegistrations() {
+      const closed = await db.sessions.where("open").equals(0).sortBy("touched");
+      return closed.reverse()
+        .filter(({ state }) => engine.isComplete(state))
+        .map(({ state, touched }) => engine.toRecord(state, new Date(touched).toISOString()));
     },
 
     listTurns(sessionId) {

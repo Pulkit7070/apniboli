@@ -4,37 +4,40 @@ import { Icon, type IconName } from "./icons";
 interface PillLook {
   readonly icon: IconName;
   readonly tone: string;
-  readonly hi: string;
-  readonly en: string;
-  readonly spin?: boolean;
+  readonly label: string;
+  readonly detail?: string | undefined;
 }
 
 function look(status: SyncStatus, online: boolean): PillLook {
-  const queued = status.pending > 0 ? ` · ${status.pending} कतार में` : "";
-  const queuedEn = status.pending > 0 ? `, ${status.pending} queued` : "";
-  if (status.kind === "offline" || !online) return { icon: "cloudOff", tone: "bg-slate-200 text-slate-800", hi: `ऑफ़लाइन${queued}`, en: `Offline${queuedEn}` };
+  const queued = status.pending > 0 ? `${status.pending} waiting to upload` : undefined;
+
+  if (!online || status.kind === "offline") {
+    return { icon: "cloudOff", tone: "bg-white text-muted ring-line", label: "Offline", detail: queued };
+  }
+
   switch (status.kind) {
     case "syncing":
-      return { icon: "spinner", tone: "bg-brand-soft text-brand-strong", hi: "भेज रहे हैं", en: `Syncing ${status.pending}`, spin: true };
+      return { icon: "spinner", tone: "bg-brand-soft text-brand-strong ring-brand/20", label: "Uploading…", detail: queued };
     case "saved":
-      return { icon: "cloudCheck", tone: "bg-ok-soft text-ok", hi: `सेव और अपलोड · ${status.portalRef}`, en: `Saved and uploaded${queuedEn}` };
+      return { icon: "cloudCheck", tone: "bg-ok-soft text-ok ring-ok/20", label: "Uploaded", detail: queued ?? status.portalRef };
     case "error":
-      return { icon: "alert", tone: "bg-bad-soft text-bad", hi: `भेजना रुका${queued}`, en: `Sync paused: ${status.message}` };
+      return { icon: "alert", tone: "bg-bad-soft text-bad ring-bad/20", label: "Upload paused", detail: queued };
     case "idle":
-      return status.pending > 0
-        ? { icon: "cloudUp", tone: "bg-warn-soft text-warn", hi: `${status.pending} कतार में`, en: `${status.pending} queued` }
-        : { icon: "cloudCheck", tone: "bg-white text-muted border border-line", hi: "ऑनलाइन", en: "Online, nothing pending" };
+      return queued
+        ? { icon: "cloudUp", tone: "bg-warn-soft text-warn ring-warn/20", label: "Upload pending", detail: queued }
+        : { icon: "cloudCheck", tone: "bg-white text-muted ring-line", label: "Online" };
   }
 }
 
 export function SyncPill({ status, online }: { readonly status: SyncStatus | null; readonly online: boolean }) {
   const pill = look(status ?? { kind: "idle", pending: 0 }, online);
+
   return (
-    <div role="status" aria-live="polite" className={`flex max-w-[13rem] items-center gap-1.5 rounded-full px-3 py-1 ${pill.tone}`}>
-      <Icon name={pill.icon} className={`size-4 shrink-0 ${pill.spin ? "animate-spin" : ""}`} />
-      <span className="min-w-0 leading-tight">
-        <span className="block truncate text-xs font-semibold">{pill.hi}</span>
-        <span className="block truncate text-[11px] opacity-80">{pill.en}</span>
+    <div role="status" aria-atomic="true" className={`inline-flex max-w-[13rem] items-center gap-2 rounded-xl px-2.5 py-1.5 ring-1 ring-inset ${pill.tone}`}>
+      <Icon name={pill.icon} className={`size-4 shrink-0 ${pill.icon === "spinner" ? "motion-safe:animate-spin" : ""}`} />
+      <span className="min-w-0 break-words leading-tight">
+        <span className="block text-xs font-semibold">{pill.label}</span>
+        {pill.detail ? <span className="block text-[11px]">{pill.detail}</span> : null}
       </span>
     </div>
   );
