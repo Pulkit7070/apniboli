@@ -117,7 +117,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
   const [copiedRef, setCopiedRef] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
   const portalRef = status?.kind === "saved" && status.recordId === record?.id ? status.portalRef : null;
-  const live = phase !== "idle" && phase !== "done";
+  const live = phase !== "idle" && record === null;
   const name = state?.answers.full_name ? formatValue("full_name", state.answers.full_name.value).en : null;
   const count = state ? progress(state, visible) : null;
 
@@ -174,7 +174,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
           </Panel>
         ) : null}
 
-        {phase === "done" && record ? (
+        {record ? (
           <Panel tone="bg-ok-soft border-ok/40">
             <div className="flex items-start gap-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ok text-white">
