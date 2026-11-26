@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createLocalStore, createSyncQueue } from "../store";
 import { App } from "../ui/App";
 import { Icon } from "../ui/icons";
 import { Patients } from "./Patients";
@@ -64,6 +65,7 @@ function Overview({ open }: { open: (page: Page) => void }) {
 export function Workspace() {
   const [page, setPage] = useState<Page>(() => (new URLSearchParams(location.search).has("demo") || location.hash === "#intake") ? "Voice registration" : "Overview");
   const [visitFamily, setVisitFamily] = useState("");
+  const intakeOpen = page === "Voice registration";
   const [patient, setPatient] = useState<string | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
 
@@ -77,6 +79,17 @@ export function Workspace() {
     };
   }, []);
 
+  useEffect(() => {
+    if (intakeOpen) return;
+    const store = createLocalStore();
+    const queue = createSyncQueue(store);
+    queue.start();
+    return () => {
+      queue.stop();
+      store.close();
+    };
+  }, [intakeOpen]);
+
   function open(next: Page, family = "") {
     history.replaceState(null, "", next === "Voice registration" ? "#intake" : location.pathname);
     setPatient(null);
@@ -85,7 +98,7 @@ export function Workspace() {
     window.scrollTo(0, 0);
   }
 
-  if (page === "Voice registration") return <App onBack={() => open("Overview")} onHistory={() => open("Registration history")} />;
+  if (intakeOpen) return <App onBack={() => open("Overview")} onHistory={() => open("Registration history")} />;
 
   const content = {
     Overview: <Overview open={open} />,
