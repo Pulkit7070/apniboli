@@ -1,1 +1,137 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", "Noto Sans", "Mukta", "Nirmala UI", system-ui, sans-serif;
+  --color-ink: #0f2e36;
+  --color-muted: #4a6168;
+  --color-brand: #0e7490;
+  --color-brand-strong: #155e75;
+  --color-brand-soft: #e0f2f5;
+  --color-canvas: #f1f6f7;
+  --color-line: #d3e1e4;
+  --color-ok: #047857;
+  --color-ok-soft: #e7f7ef;
+  --color-warn: #a34a06;
+  --color-warn-soft: #fff6e0;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdeeec;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.collapse-rows {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms ease;
+}
+
+.collapse-rows[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.collapse-rows > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@keyframes listen-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(14 116 144 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgb(14 116 144 / 0);
+  }
+}
+
+.listening-ring {
+  animation: listen-ring 1.4s ease-out infinite;
+}
+
+@keyframes speak-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.speak-bar {
+  transform-origin: center;
+  animation: speak-bar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse-rows {
+    transition: none;
+  }
+  .listening-ring,
+  .speak-bar,
+  .animate-spin {
+    animation: none;
+  }
+}
+
+.welcome {
+  display: grid;
+  gap: 1rem;
+  border-radius: 2rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  color: white;
+  background: radial-gradient(ellipse at 100% 0%, #157d71, transparent 72%), #102f32;
+  box-shadow: 0 18px 45px rgb(16 47 50 / 0.16);
+}
+
+.welcome h2 {
+  font-weight: 850;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.welcome-mic {
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border-radius: 1.5rem;
+  color: #102f32;
+  background: #b9efd0;
+}
+
+.welcome-label {
+  color: #b9efd0;
+  font-weight: 700;
+}
+
+.welcome button {
+  background: #b9efd0;
+  color: #102f32;
+}
+
+.welcome button:hover {
+  background: #e0fae9;
+}
+
+.form-action {
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: .85rem;
+  background: white;
+  color: var(--color-brand-strong);
+  font-weight: 650;
+  cursor: pointer;
+}

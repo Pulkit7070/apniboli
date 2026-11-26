@@ -1,0 +1,9 @@
+services:
+  apniboli:
+    build: .
+    ports:
+      - "127.0.0.1:${APNIBOLI_PORT:-8080}:8787"
+    volumes:
+      - portal-data:/app/apps/server/.data
+volumes:
+  portal-data:

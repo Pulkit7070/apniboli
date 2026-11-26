@@ -3,5 +3,6 @@ dist
 .env
 *.local
 .DS_Store
-apps/web/public/models
 apps/server/.data
+
+apps/web/public/vad

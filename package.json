@@ -2,12 +2,16 @@
   "name": "apniboli",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "npm run dev -w @apniboli/server & npm run dev -w @apniboli/web",
     "build": "npm run build -w @apniboli/web",
     "typecheck": "tsc -p packages/core && tsc -p apps/server && tsc -p apps/web",
-    "test": "vitest run"
+    "test": "vitest run",
+    "voice:assets": "node apps/web/scripts/copy-vad-assets.mjs && node apps/web/scripts/fetch-vosk-model.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
