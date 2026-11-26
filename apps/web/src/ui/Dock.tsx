@@ -12,10 +12,29 @@ const MIC_STATUS: Record<Phase, string> = {
   done: "Finished",
 };
 
+const QUICK_REPLIES = {
+  repeat: { send: "दोबारा बोलिए", label: "Repeat question", heard: "Asked to repeat the question" },
+  yes: { send: "हाँ", label: "Yes, correct", heard: "Confirmed the answer" },
+  no: { send: "नहीं", label: "No, change it", heard: "Rejected the answer" },
+} as const;
+
+type QuickReply = (typeof QUICK_REPLIES)[keyof typeof QUICK_REPLIES];
+
+function quickReplyFor(transcript: string | null): QuickReply | null {
+  return Object.values(QUICK_REPLIES).find((reply) => reply.send === transcript) ?? null;
+}
+
 function heardLabel(via: string | null): string {
-  if (via === "typed") return "Typed answer";
-  if (via && /vosk|offline/i.test(via)) return "Offline transcript";
-  return "Transcript";
+  if (via === "typed") return "You typed";
+  if (via && /vosk|offline/i.test(via)) return "Heard offline";
+  return "You said";
+}
+
+function promptLabel(snapshot: AgentSnapshot, quick: QuickReply | null): string {
+  if (snapshot.state?.pendingConfirm) return "Check this answer";
+  if (snapshot.lastAgentLine?.purpose === "reprompt") return "Answer again";
+  if (quick === QUICK_REPLIES.repeat) return "Question repeated";
+  return "Current question";
 }
 
 function MicState({ snapshot, onStop }: { readonly snapshot: AgentSnapshot; readonly onStop: () => void }) {
@@ -64,6 +83,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
   const pending = snapshot.state?.pendingConfirm;
   const prompt = formatPrompt(snapshot.lastAgentLine, snapshot.state);
   const busy = snapshot.phase === "transcribing" || snapshot.phase === "extracting";
+  const quick = quickReplyFor(snapshot.lastTranscript);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -79,13 +99,21 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
         <MicState snapshot={snapshot} onStop={onStop} />
         {prompt && snapshot.phase !== "done" ? (
           <p className="rounded-xl bg-brand-soft px-3 py-2.5 text-base" aria-live="polite">
-            <span className="block text-xs font-semibold text-brand-strong">{pending ? "Confirm your answer" : "Current question"}</span>
+            <span className="block text-xs font-semibold text-brand-strong">{promptLabel(snapshot, quick)}</span>
             <span className="break-words font-medium">{prompt}</span>
           </p>
         ) : null}
         <p className="flex flex-wrap gap-x-2 text-sm" aria-live="polite">
-          <span className="font-semibold text-muted">{heardLabel(snapshot.heardVia)}</span>
-          <span className="min-w-0 break-words">{snapshot.lastTranscript ? `“${snapshot.lastTranscript}”` : <span className="text-muted">No answer yet</span>}</span>
+          {quick ? (
+            <span className="font-semibold text-muted">{quick.heard}</span>
+          ) : snapshot.lastTranscript ? (
+            <>
+              <span className="font-semibold text-muted">{heardLabel(snapshot.heardVia)}</span>
+              <span className="min-w-0 break-words">“{snapshot.lastTranscript}”</span>
+            </>
+          ) : (
+            <span className="text-muted">No answer yet</span>
+          )}
         </p>
         {snapshot.error ? (
           <details className="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">
@@ -95,15 +123,20 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
         ) : null}
         {snapshot.phase !== "done" ? (
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit("दोबारा बोलिए")}>
-              Repeat question
-            </button>
             {pending ? (
               <>
-                <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit("हाँ")}>Yes</button>
-                <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit("नहीं")}>No</button>
+                <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap gap-1.5 rounded-xl bg-ok px-3 font-semibold text-white transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.yes.send)}>
+                  <Icon name="check" className="size-5" />
+                  {QUICK_REPLIES.yes.label}
+                </button>
+                <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border border-bad/40 bg-bad-soft px-3 font-semibold text-bad transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.no.send)}>
+                  {QUICK_REPLIES.no.label}
+                </button>
               </>
             ) : null}
+            <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.repeat.send)}>
+              {QUICK_REPLIES.repeat.label}
+            </button>
           </div>
         ) : null}
         {snapshot.phase !== "done" ? (
@@ -115,7 +148,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
               id="typed-transcript"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Type your answer"
+              placeholder={pending ? "Or type the right answer" : "Type your answer"}
               autoComplete="off"
               enterKeyHint="send"
               className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-canvas px-3 text-base placeholder:text-muted focus:border-brand focus:outline-none"

@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 import { Dock } from "./Dock";
 import { FieldList } from "./FieldList";
 import { SyncPill } from "./SyncPill";
-import { formatValue } from "./format";
+import { FIELD_LABELS, formatValue } from "./format";
 
 function useOnline(): boolean {
   return useSyncExternalStore(
@@ -165,6 +165,15 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
                 {count?.done} of {count?.total} answered, started {new Date(state.startedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
               </span>
             </p>
+            {state.pendingConfirm ? (
+              <p className="text-sm">
+                Waiting to confirm <strong>{FIELD_LABELS[state.pendingConfirm.field].en}</strong>: {formatValue(state.pendingConfirm.field, state.pendingConfirm.candidate.value).en}
+              </p>
+            ) : state.activeField ? (
+              <p className="text-sm">
+                Next question: <strong>{FIELD_LABELS[state.activeField].en}</strong>
+              </p>
+            ) : null}
             <PrimaryButton onClick={() => void controller.resume()} icon="mic" label="Resume where you left off" />
             <SecondaryButton onClick={() => {
               if (window.confirm("Start a new registration and leave this draft?")) {
@@ -218,7 +227,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
         {state ? (
           <>
             <button className="form-action" type="button" aria-expanded={showFields || !live} aria-controls="registration-fields" onClick={() => setShowFields(!showFields)} hidden={!live}>
-              {showFields ? "Hide form" : "Review answers"}
+              {showFields ? "Hide answers" : "Review or correct answers"}
             </button>
             <div id="registration-fields" hidden={live && !showFields}>
               {live && !showFields ? null : <FieldList state={state} visible={visible} live={live} />}
