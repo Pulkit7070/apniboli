@@ -7,3 +7,7 @@ export function createVoiceIO(): VoiceIO {
 export function createOfflineTranscriber(): Transcriber {
   throw new Error("offline transcriber not implemented");
 }
+
+export function encodeWav(_audio: Float32Array, _sampleRate: number): Blob {
+  throw new Error("encodeWav not implemented");
+}

@@ -57,6 +57,7 @@ export interface TurnContext {
 export interface ExtractRequest {
   readonly sessionId: string;
   readonly activeField: FieldId;
+  readonly awaiting: "answer" | "confirm";
   readonly transcript: string;
   readonly answered: Partial<Record<FieldId, FieldValue>>;
   readonly recentTurns: readonly TurnContext[];
