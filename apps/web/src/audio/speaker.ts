@@ -2,6 +2,7 @@ import { API, type Lang, type TtsRequest, type Utterance } from "@apniboli/core"
 
 const TTS_TIMEOUT_MS = 8000;
 const VOICE_WAIT_MS = 1500;
+const BROWSER_PLAYBACK_TIMEOUT_MS = 15000;
 
 export type SpeechRoute = "server" | "browser" | "none";
 
@@ -124,24 +125,31 @@ function playBlob(blob: Blob, onStop: (stop: () => void) => void): Promise<boole
 async function speakInBrowser(text: string, lang: Lang, onStop: (stop: () => void) => void): Promise<boolean> {
   if (typeof speechSynthesis === "undefined") return false;
   const voice = await pickVoice(lang);
+  if (!voice) return false;
   return new Promise<boolean>((resolve) => {
     const spoken = new SpeechSynthesisUtterance(text);
     spoken.lang = lang;
-    if (voice) spoken.voice = voice;
+    spoken.voice = voice;
     let done = false;
     const finish = (ok: boolean) => {
       if (done) return;
       done = true;
+      clearTimeout(timeout);
       spoken.onend = null;
       spoken.onerror = null;
       resolve(ok);
     };
+    const timeout = setTimeout(() => {
+      finish(false);
+      speechSynthesis.cancel();
+    }, BROWSER_PLAYBACK_TIMEOUT_MS);
     spoken.onend = () => finish(true);
     spoken.onerror = (event) => finish(event.error === "interrupted" || event.error === "canceled");
     onStop(() => {
       speechSynthesis.cancel();
       finish(true);
     });
+    if (done) return;
     speechSynthesis.cancel();
     speechSynthesis.speak(spoken);
   });
