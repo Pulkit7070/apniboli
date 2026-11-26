@@ -64,12 +64,15 @@ type AppProps = { readonly onBack?: (() => void) | undefined; readonly onHistory
 
 function Header({ status, online, onBack }: AppProps & { readonly status: SyncStatus | null; readonly online: boolean }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-canvas/95 backdrop-blur">
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-2.5">
-        <div className="min-w-0">
-          {onBack ? <button type="button" className="text-sm font-semibold text-brand underline" onClick={onBack}>Back to workspace</button> : null}
-          <h1 className="text-xl leading-tight font-extrabold text-brand-strong">ApniBoli</h1>
-          <p className="text-xs text-muted">Maternal registration</p>
+    <header className="border-b border-line bg-[#fffdfa]">
+      <div className="mx-auto flex min-h-16 max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {onBack ? (
+            <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-bold text-brand" onClick={onBack}>
+              <Icon name="arrow" className="size-4 rotate-180" />Back to workspace
+            </button>
+          ) : null}
+          <h1 className="text-sm font-extrabold">Maternal registration</h1>
         </div>
         <SyncPill status={status} online={online} />
       </div>
@@ -129,27 +132,29 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
           Practice mode <a className="ml-2 underline" href={window.location.pathname}>Exit practice</a>
         </aside>
       ) : null}
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-6 sm:px-8 sm:py-10">
+      <main className="intake-main" data-live={live}>
         {!state ? (
           <>
             <section className="welcome">
-              <div className="welcome-mic"><Icon name="mic" className="size-9" /></div>
-              <p className="welcome-label">Maternal health</p>
-              <h2>Register by speaking</h2>
-              <p className="max-w-sm text-sm text-muted">
-                Listen to the questions in Hindi. Speak or type your answers, then review the completed form.
-              </p>
-              <PrimaryButton onClick={() => void controller.startNew()} icon="mic" label="Start registration" />
+              <div className="welcome-content">
+                <p className="welcome-label"><Icon name="mic" className="size-4" /> Hindi voice intake</p>
+                <h2>Register by speaking</h2>
+                <p className="max-w-sm text-sm text-muted">
+                  Answer questions in Hindi and confirm the details as you go.
+                </p>
+                <PrimaryButton onClick={() => void controller.startNew()} icon="mic" label="Start registration" />
+                {window.location.search === "" ? <a className="justify-self-start text-sm font-semibold text-brand underline" href="?demo">Try practice mode</a> : null}
+              </div>
+              <div className="welcome-mic" aria-hidden="true"><span><Icon name="waveform" className="size-9" /></span></div>
             </section>
             <Panel>
               <h2 className="font-bold">How it works</h2>
-              <ol className="grid gap-3 text-sm sm:grid-cols-3">
-                <li><strong>Listen</strong><br />Hear the next question.</li>
-                <li><strong>Speak</strong><br />Answer in your own words.</li>
-                <li><strong>Check</strong><br />Confirm what was captured.</li>
+              <ol className="intake-steps grid grid-cols-3 gap-3 text-sm">
+                <li><Icon name="volume" /><strong>Listen</strong><span>Hear the next question.</span></li>
+                <li><Icon name="mic" /><strong>Speak</strong><span>Answer in your own words.</span></li>
+                <li><Icon name="check" /><strong>Check</strong><span>Confirm what was captured.</span></li>
               </ol>
               <p className="text-sm text-muted">This prototype saves records in this browser and syncs to a demo portal. Use sample details.</p>
-              {window.location.search === "" ? <a className="font-semibold text-brand underline" href="?demo">Try practice mode</a> : null}
             </Panel>
           </>
         ) : null}
@@ -213,29 +218,30 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
           </Panel>
         ) : null}
 
-        {state && count ? (
-          <div className="flex items-center gap-3 px-1">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={count.total} aria-valuenow={count.done} aria-label="Answered fields">
-              <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${count.total ? (count.done / count.total) * 100 : 0}%` }} />
-            </div>
-            <span className="text-sm font-semibold text-muted">
-              {count.done}/{count.total} answered
-            </span>
-          </div>
-        ) : null}
-
+        {live ? <Dock snapshot={snapshot} onSubmit={(text) => void controller.submitText(text)} onStop={controller.bargeIn} /> : null}
         {state ? (
-          <>
+          <section className="intake-review" aria-labelledby="intake-review-heading">
+            <h2 id="intake-review-heading">Captured answers</h2>
+            {count ? (
+              <div className="flex items-center gap-3">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={count.total} aria-valuenow={count.done} aria-label="Answered fields">
+                  <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${count.total ? (count.done / count.total) * 100 : 0}%` }} />
+                </div>
+                <span className="text-sm font-semibold text-muted">
+                  {count.done}/{count.total} answered
+                </span>
+              </div>
+            ) : null}
+
             <button className="form-action" type="button" aria-expanded={showFields || !live} aria-controls="registration-fields" onClick={() => setShowFields(!showFields)} hidden={!live}>
               {showFields ? "Hide answers" : "Review or correct answers"}
             </button>
             <div id="registration-fields" hidden={live && !showFields}>
               {live && !showFields ? null : <FieldList state={state} visible={visible} live={live} />}
             </div>
-          </>
+          </section>
         ) : null}
       </main>
-      {live ? <Dock snapshot={snapshot} onSubmit={(text) => void controller.submitText(text)} onStop={controller.bargeIn} /> : null}
     </div>
   );
 }

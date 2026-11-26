@@ -94,76 +94,74 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
   };
 
   return (
-    <div className="sticky bottom-0 z-20 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgb(15_46_54/0.08)] backdrop-blur">
-      <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 pt-3 pb-3">
-        <MicState snapshot={snapshot} onStop={onStop} />
-        {prompt && snapshot.phase !== "done" ? (
-          <p className="rounded-xl bg-brand-soft px-3 py-2.5 text-base" aria-live="polite">
-            <span className="block text-xs font-semibold text-brand-strong">{promptLabel(snapshot, quick)}</span>
-            <span className="break-words font-medium">{prompt}</span>
-          </p>
-        ) : null}
-        <p className="flex flex-wrap gap-x-2 text-sm" aria-live="polite">
-          {quick ? (
-            <span className="font-semibold text-muted">{quick.heard}</span>
-          ) : snapshot.lastTranscript ? (
-            <>
-              <span className="font-semibold text-muted">{heardLabel(snapshot.heardVia)}</span>
-              <span className="min-w-0 break-words">“{snapshot.lastTranscript}”</span>
-            </>
-          ) : (
-            <span className="text-muted">No answer yet</span>
-          )}
+    <section className="intake-dock" aria-label="Voice conversation">
+      {prompt && snapshot.phase !== "done" ? (
+        <p className="intake-question" aria-live="polite">
+          <span className="block text-xs font-semibold text-brand-strong">{promptLabel(snapshot, quick)}</span>
+          <span className="break-words font-medium">{prompt}</span>
         </p>
-        {snapshot.error ? (
-          <details className="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">
-            <summary className="cursor-pointer font-semibold">Something went wrong · Technical details</summary>
-            <p className="mt-1 break-words">{snapshot.error}</p>
-          </details>
-        ) : null}
-        {snapshot.phase !== "done" ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {pending ? (
-              <>
-                <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap gap-1.5 rounded-xl bg-ok px-3 font-semibold text-white transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.yes.send)}>
-                  <Icon name="check" className="size-5" />
-                  {QUICK_REPLIES.yes.label}
-                </button>
-                <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border border-bad/40 bg-bad-soft px-3 font-semibold text-bad transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.no.send)}>
-                  {QUICK_REPLIES.no.label}
-                </button>
-              </>
-            ) : null}
-            <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.repeat.send)}>
-              {QUICK_REPLIES.repeat.label}
-            </button>
-          </div>
-        ) : null}
-        {snapshot.phase !== "done" ? (
-          <form onSubmit={submit} className="flex gap-2">
-            <label htmlFor="typed-transcript" className="sr-only">
-              Type your answer
-            </label>
-            <input
-              id="typed-transcript"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder={pending ? "Or type the right answer" : "Type your answer"}
-              autoComplete="off"
-              enterKeyHint="send"
-              className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-canvas px-3 text-base placeholder:text-muted focus:border-brand focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={busy || !draft.trim()}
-              className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-xl bg-brand text-white transition-colors duration-200 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Icon name="send" className="size-5" />
-              <span className="sr-only">Send answer</span>
-            </button>
-          </form>
-        ) : null}
-      </div>
-    </div>
+      ) : null}
+      <MicState snapshot={snapshot} onStop={onStop} />
+      <p className="flex flex-wrap gap-x-2 text-sm" aria-live="polite">
+        {quick ? (
+          <span className="font-semibold text-muted">{quick.heard}</span>
+        ) : snapshot.lastTranscript ? (
+          <>
+            <span className="font-semibold text-muted">{heardLabel(snapshot.heardVia)}</span>
+            <span className="min-w-0 break-words">“{snapshot.lastTranscript}”</span>
+          </>
+        ) : (
+          <span className="text-muted">No answer yet</span>
+        )}
+      </p>
+      {snapshot.error ? (
+        <details className="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">
+          <summary className="cursor-pointer font-semibold">Something went wrong · Technical details</summary>
+          <p className="mt-1 break-words">{snapshot.error}</p>
+        </details>
+      ) : null}
+      {snapshot.phase !== "done" ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {pending ? (
+            <>
+              <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap gap-1.5 rounded-xl bg-ok px-3 font-semibold text-white transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.yes.send)}>
+                <Icon name="check" className="size-5" />
+                {QUICK_REPLIES.yes.label}
+              </button>
+              <button type="button" disabled={busy} className="flex min-h-11 min-w-36 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border border-bad/40 bg-bad-soft px-3 font-semibold text-bad transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.no.send)}>
+                {QUICK_REPLIES.no.label}
+              </button>
+            </>
+          ) : null}
+          <button type="button" disabled={busy} className="form-action disabled:opacity-50" onClick={() => onSubmit(QUICK_REPLIES.repeat.send)}>
+            {QUICK_REPLIES.repeat.label}
+          </button>
+        </div>
+      ) : null}
+      {snapshot.phase !== "done" ? (
+        <form onSubmit={submit} className="flex gap-2">
+          <label htmlFor="typed-transcript" className="sr-only">
+            Type your answer
+          </label>
+          <input
+            id="typed-transcript"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={pending ? "Or type the right answer" : "Type your answer"}
+            autoComplete="off"
+            enterKeyHint="send"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-canvas px-3 text-base placeholder:text-muted focus:border-brand focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={busy || !draft.trim()}
+            className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-xl bg-brand text-white transition-colors duration-200 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Icon name="send" className="size-5" />
+            <span className="sr-only">Send answer</span>
+          </button>
+        </form>
+      ) : null}
+    </section>
   );
 }

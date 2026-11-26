@@ -1,6 +1,15 @@
 import type { ReactNode } from "react";
 
 const PATHS = {
+  overview: <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 10h18m-11 0v11" /></>,
+  people: <><circle cx="9" cy="7" r="3" /><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-16a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4.6" /></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2" /></>,
+  record: <><path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2" /><rect x="8" y="2" width="8" height="5" rx="1" /><path d="M8 11h8m-8 4h8" /></>,
+  chart: <path d="M4 3v17h16M8 16v-4m5 4V8m5 8V5" />,
+  settings: <><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="3" fill="var(--icon-surface, white)" /><circle cx="15" cy="17" r="3" fill="var(--icon-surface, white)" /></>,
+  arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  waveform: <path d="M3 10v4m4-7v10m5-14v18m5-15v12m4-8v4" />,
   mic: (
     <>
       <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />

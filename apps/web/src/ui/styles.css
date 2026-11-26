@@ -1,7 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Noto Sans Devanagari", "Noto Sans", "Mukta", "Nirmala UI", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: Manrope, "Noto Sans Devanagari", "Noto Sans", "Mukta", "Nirmala UI", system-ui, sans-serif;
   --color-ink: #29221d;
   --color-muted: #675b51;
   --color-brand: #943e20;
@@ -85,45 +99,80 @@
   }
 }
 
+.intake-main {
+  width: min(100%, 840px);
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 3vw, 28px);
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.intake-main[data-live="true"] {
+  width: min(100%, 1120px);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
 .welcome {
   display: grid;
-  gap: 1rem;
-  border-radius: 2rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  color: #29221d;
-  border: 1px solid #e9d7c1;
-  background: radial-gradient(ellipse at 100% 0%, #ffc991, transparent 75%), #fff3e3;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .56fr);
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--color-line);
+  background: #fffdfa;
 }
-
+.welcome-content { display: grid; gap: 12px; padding: clamp(19px, 4vw, 36px); }
 .welcome h2 {
-  font: 400 clamp(2.3rem, 6vw, 3.6rem)/1.05 Georgia, "Times New Roman", serif;
-  letter-spacing: -.045em;
+  font: 400 clamp(42px, 6vw, 68px)/.98 var(--font-display);
+  letter-spacing: -.02em;
 }
-
 .welcome-mic {
   display: grid;
+  min-height: 175px;
   place-items: center;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
-  border-radius: 1.5rem;
-  color: #853719;
-  background: #f9dfc2;
+  background:
+    repeating-radial-gradient(ellipse at center, #fff3db66 0 1px, transparent 1px 14px),
+    linear-gradient(145deg, #f9d595 5%, #cf7d54 100%);
 }
-
-.welcome-label {
-  color: #773018;
-  font-weight: 700;
+.welcome-mic > span {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 23px;
+  color: #81391f;
+  background: #fff4df;
+  box-shadow: 0 8px 25px #60240940;
 }
-
-.welcome button {
-  background: #853719;
-  color: #fff;
+.welcome-label { display: flex; gap: 6px; align-items: center; color: #773018; font-size: 13px; font-weight: 780; }
+.intake-steps li { display: grid; align-content: start; gap: 4px; }
+.intake-steps li svg { color: var(--color-brand); margin-bottom: 3px; }
+.intake-dock, .intake-review {
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #fffdfa;
+  padding: clamp(14px, 3vw, 25px);
 }
-
-.welcome button:hover {
-  background: #672a15;
+.intake-dock { display: grid; gap: 14px; }
+.intake-question {
+  display: grid;
+  gap: 5px;
+  padding: clamp(13px, 3vw, 23px);
+  border-radius: 12px;
+  background: var(--color-brand-soft);
 }
-
+.intake-question > span:last-child { font-size: clamp(19px, 3vw, 26px); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; }
+.intake-review { display: grid; gap: 14px; }
+.intake-review h2 { font: 400 34px/1 var(--font-display); }
+@media (max-width: 730px) {
+  .intake-main[data-live="true"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 490px) {
+  .welcome { grid-template-columns: minmax(0, 1fr); }
+  .welcome-mic { min-height: 102px; }
+  .welcome-mic > span { width: 58px; border-radius: 18px; }
+}
 .form-action {
   min-height: 2.75rem;
   padding: .5rem 1rem;
