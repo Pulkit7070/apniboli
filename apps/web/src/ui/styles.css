@@ -183,3 +183,30 @@
   font-weight: 650;
   cursor: pointer;
 }
+
+.intake-channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+  color: #252b23;
+}
+.intake-channel h2 { flex: 1; font-size: 15px; font-weight: 790; }
+.intake-channel > span { border-radius: 5px; padding: 2px 8px; background: #eeeae1; font-size: 12px; font-weight: 740; }
+.intake-channel > svg { color: var(--color-brand); }
+.intake-transcript {
+  display: grid;
+  justify-self: end;
+  gap: 3px;
+  max-width: 90%;
+  padding: 8px 11px;
+  border: 1px solid var(--color-line);
+  border-radius: 11px 11px 3px 11px;
+  background: #f7f4ed;
+  font-size: 13px;
+}
+.intake-captured { display: grid; gap: 2px; margin: 0; }
+.intake-captured > div { display: grid; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--color-line); }
+.intake-captured dt { font-size: 12px; color: var(--color-muted); }
+.intake-captured dd { overflow-wrap: anywhere; font-size: 14px; font-weight: 760; }

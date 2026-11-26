@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { liveQuery } from "dexie";
 import { createLocalStore, createSyncQueue } from "../store";
 import { App } from "../ui/App";
 import { Icon, type IconName } from "../ui/icons";
 import { Patients } from "./Patients";
 import { PatientProfile } from "./PatientProfile";
-import { Visits } from "./Visits";
-import { FollowUps } from "./FollowUps";
+import { Visits, loadVisits } from "./Visits";
+import { FollowUps, duePriority, loadQueue, localDate } from "./FollowUps";
 import { Insights } from "./Insights";
 import { Settings } from "./Settings";
 import { RegistrationHistory } from "./RegistrationHistory";
@@ -17,60 +18,102 @@ const pages = [
 ] as const satisfies readonly (readonly [string, IconName])[];
 type Page = (typeof pages)[number][0] | "Voice registration";
 
-const tools = [
-  { title: "Patient directory", page: "Patients", detail: "Find and review patient profiles.", icon: "people" },
-  { title: "Visit planner", page: "Visits", detail: "Schedule and reschedule home visits.", icon: "calendar" },
-  { title: "Follow-up queue", page: "Follow-ups", detail: "Find open and overdue follow-ups.", icon: "clock" },
-  { title: "Registration history", page: "Registration history", detail: "Search and export saved records.", icon: "record" },
-] as const;
+const dayLabel = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+
+function formatDay(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? "Date unavailable" : dayLabel.format(date);
+}
+
+function useRegistrationCount() {
+  const [count, setCount] = useState<number | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const store = createLocalStore();
+    const subscription = liveQuery(() => store.listCompletedRegistrations()).subscribe({
+      next: (records) => {
+        setCount(records.length);
+        setError(false);
+      },
+      error: () => setError(true),
+    });
+    return () => {
+      subscription.unsubscribe();
+      store.close();
+    };
+  }, []);
+  return error ? "Unavailable" : count ?? "Loading";
+}
 
 function Overview({ open }: { open: (page: Page) => void }) {
+  const registered = useRegistrationCount();
+  const today = localDate();
+  const visits = loadVisits().filter((visit) => visit.status === "upcoming").sort((a, b) => a.date.localeCompare(b.date));
+  const due = loadQueue().filter((item) => item.status === "open" && item.due <= today).sort((a, b) => a.due.localeCompare(b.due));
+  const metrics = [
+    { label: "Follow-ups due", value: due.length, icon: "clock", page: "Follow-ups" },
+    { label: "Planned visits", value: visits.length, icon: "calendar", page: "Visits" },
+    { label: "Saved registrations", value: registered, icon: "record", page: "Registration history" },
+  ] as const;
+
   return (
-    <>
-      <div className="ws-intro">
-        <div><h1>Field overview</h1><p>Manage maternal outreach from first registration to follow-up.</p></div>
-        <time className="ws-date"><Icon name="calendar" />{new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date())}</time>
-      </div>
-      <div className="ws-overview-grid">
-        <section className="ws-hero" aria-labelledby="voice-intake-heading">
-          <div className="ws-hero-art" aria-hidden="true">
-            <div className="ws-voice-disc"><Icon name="waveform" /></div>
+    <div className="ws-dashboard">
+      <header className="ws-intro">
+        <div><h1>Field overview</h1><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
+        <button type="button" className="ws-primary" onClick={() => open("Voice registration")}><Icon name="plus" /> New registration</button>
+      </header>
+      <section className="ws-metrics" aria-label="Workspace activity">
+        {metrics.map(({ label, value, icon, page }) => (
+          <button type="button" className="ws-metric" key={label} onClick={() => open(page)}>
+            <span className="ws-metric-label"><Icon name={icon} />{label}</span>
+            <span className="ws-metric-bottom"><strong data-value={typeof value}>{value}</strong><Icon name="arrow" /></span>
+          </button>
+        ))}
+      </section>
+      <div className="ws-dashboard-grid">
+        <section className="ws-card ws-agenda" aria-labelledby="field-queue">
+          <div className="ws-section-heading">
+            <h2 id="field-queue">Needs attention</h2>
+            <button className="ws-text-action" type="button" onClick={() => open("Follow-ups")}>All follow-ups <Icon name="arrow" /></button>
           </div>
-          <div className="ws-hero-copy">
-            <span className="ws-hero-tag"><Icon name="mic" /> Hindi voice intake</span>
+          {due.length ? (
+            <ul className="ws-agenda-list">
+              {due.slice(0, 3).map((item) => (
+                <li key={item.id}>
+                  <span className="ws-agenda-icon"><Icon name="clock" /></span>
+                  <div><strong>{item.title}</strong><span>{formatDay(item.due)}</span></div>
+                  <span className="ws-due-chip" data-overdue={item.due < today}>{duePriority(item.due, today)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="ws-empty">No open follow-ups are due.</p>}
+          <div className="ws-agenda-divider" />
+          <div className="ws-section-heading">
+            <h2>Next visit</h2>
+            <button className="ws-text-action" type="button" onClick={() => open("Visits")}>Visit planner <Icon name="arrow" /></button>
+          </div>
+          {visits[0] ? (
+            <p className="ws-next-visit"><strong>{visits[0].family}</strong><span>{visits[0].purpose} · {formatDay(visits[0].date)}</span></p>
+          ) : <p className="ws-empty">No visits scheduled. Open the planner to add one.</p>}
+        </section>
+        <div className="ws-dashboard-side">
+          <section className="ws-intake-card" aria-labelledby="voice-intake-heading">
+            <header><span className="ws-intake-mark"><Icon name="waveform" /></span><span>Hindi voice intake</span></header>
             <h2 id="voice-intake-heading">Register by speaking</h2>
-            <p>Ask the questions in Hindi, review the captured answers, and save the registration.</p>
-            <button type="button" className="ws-hero-action" onClick={() => open("Voice registration")}>Open voice intake <Icon name="arrow" /></button>
-          </div>
-        </section>
-        <section className="ws-card ws-task-panel" aria-labelledby="field-tools">
-          <h2 id="field-tools">Field tools</h2>
-          <ul className="ws-tool-list">
-            {tools.map(({ title, detail, page, icon }) => (
-              <li key={page}>
-                <button type="button" className="ws-tool" onClick={() => open(page)}>
-                  <span className="ws-tool-icon"><Icon name={icon} /></span>
-                  <span className="ws-tool-copy"><strong>{title}</strong><span>{detail}</span></span>
-                  <Icon name="arrow" className="ws-tool-arrow" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+            <p>Ask the questions in Hindi and confirm details as you go.</p>
+            <div className="ws-intake-actions">
+              <button type="button" className="ws-intake-button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
+              <a href="?demo">Practice first <Icon name="arrow" /></a>
+            </div>
+          </section>
+          <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
+            <button type="button" onClick={() => open("Patients")}><Icon name="people" /><span>Patient directory</span><Icon name="arrow" /></button>
+            <button type="button" onClick={() => open("Insights")}><Icon name="chart" /><span>Outreach insights</span><Icon name="arrow" /></button>
+            <button type="button" onClick={() => open("Device settings")}><Icon name="settings" /><span>Check your device</span><Icon name="arrow" /></button>
+          </section>
+        </div>
       </div>
-      <div className="ws-utility-grid">
-        <button type="button" className="ws-card ws-utility" onClick={() => open("Insights")}>
-          <span className="ws-tool-icon"><Icon name="chart" /></span>
-          <span className="ws-tool-copy"><strong>Outreach insights</strong><span>Review local activity and export the sample report.</span></span>
-          <Icon name="arrow" className="ws-tool-arrow" />
-        </button>
-        <button type="button" className="ws-card ws-utility" onClick={() => open("Device settings")}>
-          <span className="ws-tool-icon"><Icon name="settings" /></span>
-          <span className="ws-tool-copy"><strong>Check your device</strong><span>Test the microphone and Hindi prompt playback.</span></span>
-          <Icon name="arrow" className="ws-tool-arrow" />
-        </button>
-      </div>
-    </>
+    </div>
   );
 }
 

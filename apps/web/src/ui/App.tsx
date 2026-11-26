@@ -233,6 +233,14 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
               </div>
             ) : null}
 
+            {live && !showFields && count?.done ? (
+              <dl className="intake-captured">
+                {visible.map((field) => {
+                  const answer = state.answers[field];
+                  return answer ? <div key={field}><dt>{FIELD_LABELS[field].en}</dt><dd>{formatValue(field, answer.value).en}</dd></div> : null;
+                })}
+              </dl>
+            ) : null}
             <button className="form-action" type="button" aria-expanded={showFields || !live} aria-controls="registration-fields" onClick={() => setShowFields(!showFields)} hidden={!live}>
               {showFields ? "Hide answers" : "Review or correct answers"}
             </button>

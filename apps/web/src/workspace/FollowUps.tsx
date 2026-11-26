@@ -10,7 +10,7 @@ type FollowUp = {
 
 const storageKey = 'apniboli.follow-ups.v1';
 
-function localDate(offset = 0) {
+export function localDate(offset = 0) {
   const date = new Date();
   date.setDate(date.getDate() + offset);
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -30,7 +30,7 @@ function isFollowUp(value: unknown): value is FollowUp {
   );
 }
 
-function loadQueue(): FollowUp[] {
+export function loadQueue(): FollowUp[] {
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved !== null) {
@@ -79,7 +79,7 @@ function formatDate(due: string) {
   return dateFormat.format(new Date(`${due}T00:00:00Z`));
 }
 
-function duePriority(due: string, today: string): Priority {
+export function duePriority(due: string, today: string): Priority {
   if (due < today) return 'Overdue';
   if (due === today) return 'Due today';
   return 'Upcoming';

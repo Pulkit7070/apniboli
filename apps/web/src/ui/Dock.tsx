@@ -95,6 +95,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
 
   return (
     <section className="intake-dock" aria-label="Voice conversation">
+      <header className="intake-channel"><Icon name="waveform" /><h2>Conversation</h2><span>Hindi</span></header>
       {prompt && snapshot.phase !== "done" ? (
         <p className="intake-question" aria-live="polite">
           <span className="block text-xs font-semibold text-brand-strong">{promptLabel(snapshot, quick)}</span>
@@ -102,7 +103,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
         </p>
       ) : null}
       <MicState snapshot={snapshot} onStop={onStop} />
-      <p className="flex flex-wrap gap-x-2 text-sm" aria-live="polite">
+      <p className="intake-transcript" aria-live="polite">
         {quick ? (
           <span className="font-semibold text-muted">{quick.heard}</span>
         ) : snapshot.lastTranscript ? (
@@ -111,7 +112,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
             <span className="min-w-0 break-words">“{snapshot.lastTranscript}”</span>
           </>
         ) : (
-          <span className="text-muted">No answer yet</span>
+          <span className="text-muted">Your answer will appear here.</span>
         )}
       </p>
       {snapshot.error ? (
