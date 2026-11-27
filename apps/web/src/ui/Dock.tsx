@@ -143,7 +143,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
           <button
             type="submit"
             disabled={busy || !draft.trim()}
-            className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full bg-ink text-white transition-colors duration-200 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
+            className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full intake-send transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Icon name="send" className="size-5" />
             <span className="sr-only">Send answer</span>

@@ -7,6 +7,17 @@
   background: #fbf8f3;
   color: var(--ws-text);
 }
+.ws-layout[data-overview="true"] {
+  background:
+    radial-gradient(ellipse 54% 320px at 25% 34px, #f0a465 0%, transparent 89%),
+    radial-gradient(ellipse 85% 470px at 75% 68px, #c5cbef 0%, transparent 88%),
+    #fcfaf6;
+}
+.ws-layout[data-overview="true"] .ws-header {
+  background: #fffdfa75;
+  border-color: #fff9;
+  backdrop-filter: blur(12px);
+}
 .ws-header { background: #fffdfa; border-bottom: 1px solid var(--ws-line); }
 .ws-header-inner, .ws-nav, .ws-main { max-width: 1264px; margin-inline: auto; }
 .ws-header-inner {
@@ -71,13 +82,9 @@
 .ws-front-door {
   display: grid;
   justify-items: center;
-  gap: 10px;
-  padding: clamp(28px, 6vw, 72px) 16px clamp(24px, 5vw, 58px);
+  gap: 15px;
+  padding: clamp(26px, 5vw, 64px) 6px clamp(26px, 5vw, 64px);
   text-align: center;
-  background:
-    radial-gradient(ellipse at 18% 20%, #edc2ab66, transparent 58%),
-    radial-gradient(ellipse at 75% 25%, #eedcb8a8, transparent 63%);
-  border-radius: 25px;
 }
 .ws-front-mark {
   display: grid;
@@ -89,8 +96,8 @@
   border-radius: 16px;
   background: #fff2dc;
 }
-.ws-front-door h1 { max-width: 740px; font: 400 clamp(43px, 7vw, 89px)/.93 var(--font-display); letter-spacing: -.015em; }
-.ws-front-door > p { max-width: 340px; color: var(--ws-muted); font-size: 14px; }
+.ws-front-door h1 { max-width: 880px; font: 400 clamp(48px, 8vw, 94px)/.96 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.ws-front-door > p { max-width: 425px; color: #46382f; font-size: 15px; text-wrap: balance; }
 .ws-front-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px 13px; margin-top: 6px; }
 .ws-intake-button, .ws-front-actions a {
   display: inline-flex;
@@ -104,7 +111,7 @@
   font-weight: 780;
   cursor: pointer;
 }
-.ws-intake-button { background: #29251f; color: #fff9ef; }
+.ws-intake-button { background: #242124; color: #fffafa; padding-inline: 17px; box-shadow: inset 0 1px 1px #fff4, 0 5px 14px #29252928; }
 .ws-intake-button:hover { background: #493a2d; }
 .ws-front-actions a { color: #5c4030; }
 .ws-front-actions a:hover { text-decoration: underline; }

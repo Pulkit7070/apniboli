@@ -12,7 +12,7 @@ function look(status: SyncStatus, online: boolean): PillLook {
   const queued = status.pending > 0 ? `${status.pending} waiting to upload` : undefined;
 
   if (!online || status.kind === "offline") {
-    return { icon: "cloudOff", tone: "bg-white text-muted ring-line", label: "Offline", detail: queued };
+    return { icon: "cloudOff", tone: "bg-surface text-muted ring-line", label: "Offline", detail: queued };
   }
 
   switch (status.kind) {
@@ -25,7 +25,7 @@ function look(status: SyncStatus, online: boolean): PillLook {
     case "idle":
       return queued
         ? { icon: "cloudUp", tone: "bg-warn-soft text-warn ring-warn/20", label: "Upload pending", detail: queued }
-        : { icon: "cloudCheck", tone: "bg-white text-muted ring-line", label: "Online" };
+        : { icon: "cloudCheck", tone: "bg-surface text-muted ring-line", label: "Online" };
   }
 }
 

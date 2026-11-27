@@ -92,8 +92,8 @@ function FieldCard({ def, state, hintOpen, onToggle, live }: CardProps) {
   const frame = pending
     ? "border-warn bg-warn-soft ring-2 ring-warn/40"
     : asking && live
-      ? "border-brand bg-white ring-2 ring-brand/30"
-      : "border-line bg-white";
+      ? "border-brand bg-surface ring-2 ring-brand/30"
+      : "border-line bg-surface";
 
   return (
     <div ref={ref} className={`rounded-xl border shadow-sm transition-colors duration-200 ${frame}`} data-field={def.id}>
@@ -111,7 +111,7 @@ function FieldCard({ def, state, hintOpen, onToggle, live }: CardProps) {
             {pending ? (
               <Chip tone="bg-warn text-white" icon="clock" label="Needs confirmation" />
             ) : asking && live ? (
-              <Chip tone="bg-brand text-white" icon="mic" label="Asking now" />
+              <Chip tone="bg-brand-soft text-brand-strong" icon="mic" label="Asking now" />
             ) : captured ? (
               <ConfidenceMarker captured={captured} />
             ) : null}
@@ -158,7 +158,7 @@ export function FieldList({ state, visible, live }: { readonly state: FormState;
                 {group.title}
               </h2>
               {group.condition ? (
-                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${open ? "bg-ok-soft text-ok" : "bg-white text-muted ring-1 ring-line"}`}>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${open ? "bg-ok-soft text-ok" : "bg-surface text-muted ring-1 ring-line"}`}>
                   <Icon name="chevron" className={`size-4 transition-transform duration-200 ${open ? "" : "-rotate-90"}`} />
                   {open ? "Open" : "Closed"}
                 </span>

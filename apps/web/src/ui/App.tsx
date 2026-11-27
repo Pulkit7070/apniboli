@@ -64,7 +64,7 @@ type AppProps = { readonly onBack?: (() => void) | undefined; readonly onHistory
 
 function Header({ status, online, onBack }: AppProps & { readonly status: SyncStatus | null; readonly online: boolean }) {
   return (
-    <header className="border-b border-line bg-[#fffdfa]">
+    <header className="intake-header border-b border-line">
       <div className="mx-auto flex min-h-16 max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-7">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {onBack ? (
@@ -85,7 +85,7 @@ function PrimaryButton({ onClick, icon, label }: { readonly onClick: () => void;
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-brand px-4 text-white shadow-sm transition-colors duration-200 hover:bg-brand-strong"
+      className="intake-primary flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full px-4 shadow-sm transition-colors duration-200"
     >
       <Icon name={icon} className="size-6" />
       <span className="font-bold">{label}</span>
@@ -98,7 +98,7 @@ function SecondaryButton({ onClick, label }: { readonly onClick: () => void; rea
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-line bg-white px-4 transition-colors duration-200 hover:bg-canvas"
+      className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 transition-colors duration-200 hover:bg-canvas"
     >
       <Icon name="plus" className="size-5 text-brand" />
       <span className="font-semibold">{label}</span>
@@ -106,7 +106,7 @@ function SecondaryButton({ onClick, label }: { readonly onClick: () => void; rea
   );
 }
 
-function Panel({ children, tone = "bg-white border-line" }: { readonly children: ReactNode; readonly tone?: string }) {
+function Panel({ children, tone = "bg-surface border-line" }: { readonly children: ReactNode; readonly tone?: string }) {
   return <section className={`flex flex-col gap-3 rounded-3xl border p-4 ${tone}`}>{children}</section>;
 }
 
@@ -125,7 +125,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
   const count = state ? progress(state, visible) : null;
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="intake-shell flex min-h-dvh flex-col">
       <Header status={status} online={online} onBack={onBack} />
       {new URLSearchParams(window.location.search).has("demo") ? (
         <aside className="bg-warn-soft px-4 py-2 text-center text-sm">
@@ -137,7 +137,7 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
           <>
             <section className="welcome">
               <div className="welcome-content">
-                <p className="welcome-label"><Icon name="mic" className="size-4" /> Hindi voice intake</p>
+                <span className="welcome-label"><Icon name="waveform" className="size-5" /> Hindi voice intake</span>
                 <h2>Register by speaking</h2>
                 <p className="max-w-sm text-sm text-muted">
                   Answer questions in Hindi and confirm the details as you go.
@@ -145,7 +145,6 @@ function Screen({ runtime, onBack, onHistory }: AppProps & { readonly runtime: A
                 <PrimaryButton onClick={() => void controller.startNew()} icon="mic" label="Start registration" />
                 {window.location.search === "" ? <a className="justify-self-start text-sm font-semibold text-brand underline" href="?demo">Try practice mode</a> : null}
               </div>
-              <div className="welcome-mic" aria-hidden="true"><span><Icon name="waveform" className="size-9" /></span></div>
             </section>
             <Panel>
               <h2 className="font-bold">How it works</h2>

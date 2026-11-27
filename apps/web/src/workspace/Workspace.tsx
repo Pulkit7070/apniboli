@@ -60,7 +60,7 @@ function Overview({ open }: { open: (page: Page) => void }) {
     <div className="ws-dashboard">
       <section className="ws-front-door" aria-labelledby="voice-intake-heading">
         <div className="ws-front-mark" aria-hidden="true"><Icon name="waveform" /></div>
-        <h1 id="voice-intake-heading">Maternal registration<br className="ws-front-break" /> by voice</h1>
+        <h1 id="voice-intake-heading">Maternal registration by voice</h1>
         <p>Ask questions in Hindi, confirm the answers, and save the record.</p>
         <div className="ws-front-actions">
           <button type="button" className="ws-intake-button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
@@ -166,7 +166,7 @@ export function Workspace() {
   }[page];
 
   return (
-    <div className="ws-layout">
+    <div className="ws-layout" data-overview={page === "Overview"}>
       <a className="ws-skip" href="#workspace-content">Skip to content</a>
       <header className="ws-header">
         <div className="ws-header-inner">
