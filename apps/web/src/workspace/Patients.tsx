@@ -11,7 +11,7 @@ type Patient = {
   followUp: string;
 };
 
-const patients: Patient[] = [
+export const patients: readonly Patient[] = [
   { name: "Asha Verma", area: "Rajapur", stage: "Third trimester", followUp: "2026-11-27" },
   { name: "Farida Ansari", area: "Nawabganj", stage: "Postpartum", followUp: "2026-11-28" },
   { name: "Kavita Yadav", area: "Rajapur", stage: "Second trimester", followUp: "2026-12-01" },

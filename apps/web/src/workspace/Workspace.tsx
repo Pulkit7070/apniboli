@@ -6,10 +6,11 @@ import { Icon, type IconName } from "../ui/icons";
 import { Patients } from "./Patients";
 import { PatientProfile } from "./PatientProfile";
 import { Visits, loadVisits } from "./Visits";
-import { FollowUps, duePriority, loadQueue, localDate } from "./FollowUps";
+import { FollowUps, duePriority, loadQueue, localDate, persistQueue } from "./FollowUps";
 import { Insights } from "./Insights";
 import { Settings } from "./Settings";
 import { RegistrationHistory } from "./RegistrationHistory";
+import { WorkspaceSearch, type SearchTarget } from "./WorkspaceSearch";
 import "./workspace.css";
 
 const pages = [
@@ -45,11 +46,34 @@ function useRegistrationCount() {
   return error ? "Unavailable" : count ?? "Loading";
 }
 
-function Overview({ open }: { open: (page: Page) => void }) {
+function Overview({ open, openResult }: { open: (page: Page) => void; openResult: (target: SearchTarget) => void }) {
+  const [queue, setQueue] = useState(loadQueue);
+  const [resolved, setResolved] = useState<{ id: string; title: string } | null>(null);
+  const [storageError, setStorageError] = useState(false);
+
+  function updateFollowUp(id: string, status: "open" | "resolved") {
+    const latest = loadQueue();
+    const item = latest.find((entry) => entry.id === id);
+    if (!item) {
+      setQueue(latest);
+      setResolved(null);
+      return;
+    }
+    const next = latest.map((entry) => entry.id === id ? { ...entry, status } : entry);
+    try {
+      persistQueue(next);
+      setQueue(next);
+      setStorageError(false);
+      setResolved(status === "resolved" ? item : null);
+    } catch {
+      setStorageError(true);
+    }
+  }
+
   const registered = useRegistrationCount();
   const today = localDate();
   const visits = loadVisits().filter((visit) => visit.status === "upcoming").sort((a, b) => a.date.localeCompare(b.date));
-  const due = loadQueue().filter((item) => item.status === "open" && item.due <= today).sort((a, b) => a.due.localeCompare(b.due));
+  const due = queue.filter((item) => item.status === "open" && item.due <= today).sort((a, b) => a.due.localeCompare(b.due));
   const metrics = [
     { label: "Follow-ups due", value: due.length, icon: "clock", page: "Follow-ups" },
     { label: "Planned visits", value: visits.length, icon: "calendar", page: "Visits" },
@@ -67,6 +91,7 @@ function Overview({ open }: { open: (page: Page) => void }) {
           <a href="?demo">Try practice mode <Icon name="arrow" /></a>
         </div>
       </section>
+      <WorkspaceSearch open={openResult} queue={queue} />
       <header className="ws-intro">
         <div><h2>Field overview</h2><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
       </header>
@@ -90,11 +115,21 @@ function Overview({ open }: { open: (page: Page) => void }) {
                 <li key={item.id}>
                   <span className="ws-agenda-icon"><Icon name="clock" /></span>
                   <div><strong>{item.title}</strong><span>{formatDay(item.due)}</span></div>
-                  <span className="ws-due-chip" data-overdue={item.due < today}>{duePriority(item.due, today)}</span>
+                  <span className="ws-agenda-actions">
+                    <span className="ws-due-chip" data-overdue={item.due < today}>{duePriority(item.due, today)}</span>
+                    <button className="ws-button" type="button" aria-label={`Resolve ${item.title}`} onClick={() => updateFollowUp(item.id, "resolved")}>Resolve</button>
+                  </span>
                 </li>
               ))}
             </ul>
           ) : <p className="ws-empty">No open follow-ups are due.</p>}
+          {resolved ? (
+            <div className="ws-undo">
+              <span role="status">Resolved {resolved.title}.</span>
+              <button className="ws-text-action" type="button" onClick={() => updateFollowUp(resolved.id, "open")}>Undo</button>
+            </div>
+          ) : null}
+          {storageError ? <p role="alert">The follow-up could not be saved in this browser.</p> : null}
           <div className="ws-agenda-divider" />
           <div className="ws-section-heading">
             <h2>Next visit</h2>
@@ -119,6 +154,7 @@ export function Workspace() {
   const [page, setPage] = useState<Page>(() => (new URLSearchParams(location.search).has("demo") || location.hash === "#intake") ? "Voice registration" : "Overview");
   const [menuOpen, setMenuOpen] = useState(false);
   const [visitFamily, setVisitFamily] = useState("");
+  const [result, setResult] = useState<SearchTarget | null>(null);
   const intakeOpen = page === "Voice registration";
   const [patient, setPatient] = useState<string | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
@@ -134,7 +170,17 @@ export function Workspace() {
   }, []);
 
   useEffect(() => {
-    if (intakeOpen) return;
+    function openResult(target: SearchTarget) {
+    if (target.kind === "patient") {
+      open("Patients");
+      setPatient(target.name);
+      return;
+    }
+    open(target.kind === "visit" ? "Visits" : "Follow-ups");
+    setResult(target);
+  }
+
+  if (intakeOpen) return;
     const store = createLocalStore();
     const queue = createSyncQueue(store);
     queue.start();
@@ -148,18 +194,29 @@ export function Workspace() {
     history.replaceState(null, "", next === "Voice registration" ? "#intake" : location.pathname);
     setMenuOpen(false);
     setPatient(null);
+    setResult(null);
     setVisitFamily(family);
     setPage(next);
     window.scrollTo(0, 0);
   }
 
+  function openResult(target: SearchTarget) {
+    if (target.kind === "patient") {
+      open("Patients");
+      setPatient(target.name);
+      return;
+    }
+    open(target.kind === "visit" ? "Visits" : "Follow-ups");
+    setResult(target);
+  }
+
   if (intakeOpen) return <App onBack={() => open("Overview")} onHistory={() => open("Registration history")} />;
 
   const content = {
-    Overview: <Overview open={open} />,
+    Overview: <Overview open={open} openResult={openResult} />,
     Patients: patient ? <PatientProfile name={patient} onBack={() => setPatient(null)} onSchedule={() => open("Visits", patient)} /> : <Patients onOpen={setPatient} />,
-    Visits: <Visits familyName={visitFamily} />,
-    "Follow-ups": <FollowUps />,
+    Visits: <Visits familyName={visitFamily} visitId={result?.kind === "visit" ? result.id : null} />,
+    "Follow-ups": <FollowUps initialQuery={result?.kind === "followUp" ? result.title : ""} />,
     "Registration history": <RegistrationHistory />,
     Insights: <Insights />,
     "Device settings": <Settings />,

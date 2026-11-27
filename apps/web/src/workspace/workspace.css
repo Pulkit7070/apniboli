@@ -228,3 +228,27 @@ button.ws-button:disabled { opacity:.5; cursor:not-allowed; }
   .ws-agenda-list li { grid-template-columns: minmax(0, 1fr) auto; }
   .ws-agenda-icon { display: none; }
 }
+
+.ws-search { display: grid; gap: 10px; }
+.ws-search input { width: 100%; }
+.ws-search-results button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border-top: 1px solid var(--ws-line);
+  text-align: left;
+  cursor: pointer;
+}
+.ws-search-results button:hover { color: var(--ws-accent); }
+.ws-search-results button small { display: block; color: var(--ws-muted); }
+.ws-search-results svg { flex: none; }
+.ws-agenda-actions { display: flex; align-items: center; gap: 7px; }
+.ws-agenda-actions button { font-size: 12px; min-height: 44px; }
+.ws-undo { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+@media (max-width: 540px) {
+  .ws-agenda-actions { flex-direction: column; align-items: end; }
+}

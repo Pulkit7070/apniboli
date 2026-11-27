@@ -64,15 +64,16 @@ function clashes(visits: Visit[], family: string, date: string, ignoreId?: strin
     visit.date === date && visit.family.trim().toLocaleLowerCase() === key);
 }
 
-export function Visits({ familyName = "" }: { familyName?: string } = {}) {
+export function Visits({ familyName = "", visitId }: { familyName?: string; visitId?: string | null } = {}) {
   const [visits, setVisits] = useState(loadVisits);
-  const [filter, setFilter] = useState<VisitStatus>("upcoming");
+  const [filter, setFilter] = useState<VisitStatus>(() => visits.find((visit) => visit.id === visitId)?.status ?? "upcoming");
+  const [focusedVisit, setFocusedVisit] = useState(visitId);
   const [storageError, setStorageError] = useState(false);
   const [formError, setFormError] = useState("");
   const [editing, setEditing] = useState<{ id: string; date: string; error: string } | null>(null);
   const [notice, setNotice] = useState("");
   const today = todayIso();
-  const visibleVisits = visits.filter((visit) => visit.status === filter)
+  const visibleVisits = visits.filter((visit) => visit.status === filter && (!focusedVisit || visit.id === focusedVisit))
     .sort((first, second) => first.date.localeCompare(second.date));
 
   function saveVisits(next: Visit[]) {
@@ -108,6 +109,7 @@ export function Visits({ familyName = "" }: { familyName?: string } = {}) {
     setFormError("");
     setNotice(`Visit for ${family} scheduled on ${date}.`);
     setFilter("upcoming");
+    setFocusedVisit(null);
     form.reset();
   }
 
@@ -151,11 +153,12 @@ export function Visits({ familyName = "" }: { familyName?: string } = {}) {
 
       <div role="group" aria-label="Filter visits">
         <button className="ws-button" type="button" aria-pressed={filter === "upcoming"}
-          onClick={() => setFilter("upcoming")}>Upcoming</button>
+          onClick={() => { setFocusedVisit(null); setFilter("upcoming"); }}>Upcoming</button>
         <button className="ws-button" type="button" aria-pressed={filter === "completed"}
-          onClick={() => setFilter("completed")}>Completed</button>
+          onClick={() => { setFocusedVisit(null); setFilter("completed"); }}>Completed</button>
       </div>
 
+      {focusedVisit ? <button className="ws-button" type="button" onClick={() => setFocusedVisit(null)}>Show all visits</button> : null}
       {visibleVisits.length === 0 ? (
         <p role="status">
           {filter === "upcoming"

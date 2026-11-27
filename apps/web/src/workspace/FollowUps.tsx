@@ -44,8 +44,11 @@ export function loadQueue(): FollowUp[] {
   return exampleQueue();
 }
 
-function exampleQueue(): FollowUp[] {
+export function persistQueue(queue: FollowUp[]) {
+  localStorage.setItem(storageKey, JSON.stringify(queue));
+}
 
+function exampleQueue(): FollowUp[] {
   return [
     { id: 'example-1', title: 'Case A-104 · Confirm callback time', due: localDate(-1), status: 'open' },
     { id: 'example-2', title: 'Case A-108 · Send appointment reminder', due: localDate(), status: 'open' },
@@ -93,14 +96,14 @@ function matchesView(item: FollowUp, view: View, today: string) {
   return view === 'Needs action' ? priority !== 'Upcoming' : priority === view;
 }
 
-export function FollowUps() {
+export function FollowUps({ initialQuery = "" }: { initialQuery?: string }) {
   const [queue, setQueue] = useState(loadQueue);
   const [title, setTitle] = useState('');
   const [today] = useState(localDate);
   const [due, setDue] = useState(today);
   const [storageError, setStorageError] = useState(false);
-  const [view, setView] = useState<View>('Needs action');
-  const [query, setQuery] = useState('');
+  const [view, setView] = useState<View>(initialQuery ? 'All' : 'Needs action');
+  const [query, setQuery] = useState(initialQuery);
   const search = query.trim().toLowerCase();
 
   const searchedQueue = queue.filter((item) => item.title.toLowerCase().includes(search));
@@ -116,7 +119,7 @@ export function FollowUps() {
   function saveQueue(next: FollowUp[]) {
     setQueue(next);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      persistQueue(next);
       setStorageError(false);
     } catch {
       setStorageError(true);
