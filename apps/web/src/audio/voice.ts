@@ -26,6 +26,29 @@ const micConstraints: MediaTrackConstraints = {
   autoGainControl: true,
 };
 
+function acquireMicrophone(): Promise<MediaStream> {
+  return new Promise((resolve, reject) => {
+    const request = navigator.mediaDevices.getUserMedia({ audio: micConstraints });
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      reject(new Error("Microphone permission was not granted in time"));
+    }, 6000);
+
+    request.then((stream) => {
+      clearTimeout(timeout);
+      if (timedOut) {
+        for (const track of stream.getTracks()) track.stop();
+      } else {
+        resolve(stream);
+      }
+    }, (error: unknown) => {
+      clearTimeout(timeout);
+      reject(error);
+    });
+  });
+}
+
 export interface VoiceIOOptions {
   readonly vad?: Partial<RealTimeVADOptions>;
   readonly onFrame?: (probability: number) => void;
@@ -56,8 +79,8 @@ export function createVoiceIO(options: VoiceIOOptions = {}): VoiceIO {
           baseAssetPath: assetUrl(vadAssetPath),
           onnxWASMBasePath: assetUrl(vadAssetPath),
           startOnLoad: false,
-          getStream: () => navigator.mediaDevices.getUserMedia({ audio: micConstraints }),
-          resumeStream: () => navigator.mediaDevices.getUserMedia({ audio: micConstraints }),
+          getStream: acquireMicrophone,
+          resumeStream: acquireMicrophone,
           ortConfig: (ort) => {
             ort.env.logLevel = "error";
             ort.env.wasm.numThreads = 1;
