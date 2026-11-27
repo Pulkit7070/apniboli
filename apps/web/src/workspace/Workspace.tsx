@@ -171,7 +171,7 @@ export function Workspace() {
       <header className="ws-header">
         <div className="ws-header-inner">
           <button type="button" className="ws-brand" onClick={() => open("Overview")}>
-            <span className="ws-brand-mark"><Icon name="waveform" /></span><span><strong>ApniBoli</strong><small>Maternal outreach</small></span>
+            <img src="/brand/apni-boli-logo.png" alt="Apni Boli" width="162" height="54" />
           </button>
           <div className="ws-header-actions">
             <span className="ws-demo-note">Demo workspace</span>

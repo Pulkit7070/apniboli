@@ -72,7 +72,9 @@ function Header({ status, online, onBack }: AppProps & { readonly status: SyncSt
               <Icon name="arrow" className="size-4 rotate-180" />Back to workspace
             </button>
           ) : null}
-          <h1 className="text-sm font-extrabold">Maternal registration</h1>
+          <h1 className="inline-flex items-center gap-1.5 text-sm font-extrabold">
+            <img src="/brand/apni-boli-icon.png" alt="" width="28" height="28" />Apni Boli
+          </h1>
         </div>
         <SyncPill status={status} online={online} />
       </div>

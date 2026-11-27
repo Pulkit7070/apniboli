@@ -1,10 +1,10 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="apps/web/public/brand/apni-boli-logo.png" width="300" alt="Apni Boli">
 
-# Wispr Xcaler
+# Apni Boli
 
 Created in [T3 Code](https://t3.codes).
 
-ApniBoli is a hackathon prototype for maternal health outreach. A health worker
+Apni Boli is a hackathon prototype for maternal health outreach. A health worker
 registers a patient by voice: prompts are spoken in Hindi, answers are
 transcribed in the browser, and completed records go to a local demo portal.
 The workspace UI is in English. All patient data in the app is fictional.
@@ -20,7 +20,7 @@ docker compose up --build -d
 Open http://localhost:8091 in Chromium and allow microphone access.
 
 The Compose project is named `apniboli-keyless`, so it runs next to other
-ApniBoli stacks without sharing their containers, volumes or port. To use a
+Apni Boli stacks without sharing their containers, volumes or port. To use a
 different port, set `APNIBOLI_PORT`:
 
 ```sh
