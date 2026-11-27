@@ -58,9 +58,17 @@ function Overview({ open }: { open: (page: Page) => void }) {
 
   return (
     <div className="ws-dashboard">
+      <section className="ws-front-door" aria-labelledby="voice-intake-heading">
+        <div className="ws-front-mark" aria-hidden="true"><Icon name="waveform" /></div>
+        <h1 id="voice-intake-heading">Maternal registration<br className="ws-front-break" /> by voice</h1>
+        <p>Ask questions in Hindi, confirm the answers, and save the record.</p>
+        <div className="ws-front-actions">
+          <button type="button" className="ws-intake-button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
+          <a href="?demo">Try practice mode <Icon name="arrow" /></a>
+        </div>
+      </section>
       <header className="ws-intro">
-        <div><h1>Field overview</h1><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
-        <button type="button" className="ws-primary" onClick={() => open("Voice registration")}><Icon name="plus" /> New registration</button>
+        <div><h2>Field overview</h2><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
       </header>
       <section className="ws-metrics" aria-label="Workspace activity">
         {metrics.map(({ label, value, icon, page }) => (
@@ -96,22 +104,12 @@ function Overview({ open }: { open: (page: Page) => void }) {
             <p className="ws-next-visit"><strong>{visits[0].family}</strong><span>{visits[0].purpose} · {formatDay(visits[0].date)}</span></p>
           ) : <p className="ws-empty">No visits scheduled. Open the planner to add one.</p>}
         </section>
-        <div className="ws-dashboard-side">
-          <section className="ws-intake-card" aria-labelledby="voice-intake-heading">
-            <header><span className="ws-intake-mark"><Icon name="waveform" /></span><span>Hindi voice intake</span></header>
-            <h2 id="voice-intake-heading">Register by speaking</h2>
-            <p>Ask the questions in Hindi and confirm details as you go.</p>
-            <div className="ws-intake-actions">
-              <button type="button" className="ws-intake-button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
-              <a href="?demo">Practice first <Icon name="arrow" /></a>
-            </div>
-          </section>
-          <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
-            <button type="button" onClick={() => open("Patients")}><Icon name="people" /><span>Patient directory</span><Icon name="arrow" /></button>
-            <button type="button" onClick={() => open("Insights")}><Icon name="chart" /><span>Outreach insights</span><Icon name="arrow" /></button>
-            <button type="button" onClick={() => open("Device settings")}><Icon name="settings" /><span>Check your device</span><Icon name="arrow" /></button>
-          </section>
-        </div>
+        <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
+          <h2>Quick links</h2>
+          <button type="button" onClick={() => open("Patients")}><Icon name="people" /><span>Patient directory</span><Icon name="arrow" /></button>
+          <button type="button" onClick={() => open("Insights")}><Icon name="chart" /><span>Outreach insights</span><Icon name="arrow" /></button>
+          <button type="button" onClick={() => open("Device settings")}><Icon name="settings" /><span>Check your device</span><Icon name="arrow" /></button>
+        </section>
       </div>
     </div>
   );

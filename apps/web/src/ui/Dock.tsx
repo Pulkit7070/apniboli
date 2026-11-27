@@ -41,22 +41,10 @@ function MicState({ snapshot, onStop }: { readonly snapshot: AgentSnapshot; read
   const { phase, micAvailable } = snapshot;
   const thinking = phase === "transcribing" || phase === "extracting";
   const muted = phase === "listening" && !micAvailable;
-  const orb =
-    phase === "speaking" ? "bg-ok text-white" : thinking ? "bg-warn text-white" : phase === "listening" && micAvailable ? "listening-ring bg-brand text-white" : "bg-line text-muted";
   return (
-    <div className="flex items-center gap-3">
-      <span className={`grid size-14 shrink-0 place-items-center rounded-full transition-colors duration-200 ${orb}`} aria-hidden="true">
-        {phase === "speaking" ? (
-          <span className="flex h-6 items-center gap-1">
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className="speak-bar block h-6 w-1 rounded-full bg-white" style={{ animationDelay: `${i * 120}ms` }} />
-            ))}
-          </span>
-        ) : thinking ? (
-          <Icon name="spinner" className="size-7 animate-spin" />
-        ) : (
-          <Icon name={muted ? "micOff" : "mic"} className="size-7" />
-        )}
+    <div className="intake-mic-state">
+      <span className="intake-mic-icon" aria-hidden="true">
+        <Icon name={thinking ? "spinner" : muted ? "micOff" : phase === "speaking" ? "volume" : "mic"} className={thinking ? "size-4 animate-spin" : "size-4"} />
       </span>
       <div className="min-w-0 flex-1" role="status" aria-live="polite">
         <p className="font-semibold leading-tight">{muted ? "Microphone unavailable" : MIC_STATUS[phase]}</p>
@@ -68,7 +56,7 @@ function MicState({ snapshot, onStop }: { readonly snapshot: AgentSnapshot; read
         <button
           type="button"
           onClick={onStop}
-          className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-sm font-semibold transition-colors duration-200 hover:bg-canvas"
+          className="intake-stop"
         >
           <Icon name="stop" className="size-4" />
           Stop speaking
@@ -95,15 +83,14 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
 
   return (
     <section className="intake-dock" aria-label="Voice conversation">
-      <header className="intake-channel"><Icon name="waveform" /><h2>Conversation</h2><span>Hindi</span></header>
+      <header className="intake-channel"><Icon name="waveform" /><h2>Voice intake</h2><span>Hindi</span></header>
       {prompt && snapshot.phase !== "done" ? (
         <p className="intake-question" aria-live="polite">
           <span className="block text-xs font-semibold text-brand-strong">{promptLabel(snapshot, quick)}</span>
           <span className="break-words font-medium">{prompt}</span>
         </p>
       ) : null}
-      <MicState snapshot={snapshot} onStop={onStop} />
-      <p className="intake-transcript" aria-live="polite">
+      {quick || snapshot.lastTranscript ? <p className="intake-transcript" aria-live="polite">
         {quick ? (
           <span className="font-semibold text-muted">{quick.heard}</span>
         ) : snapshot.lastTranscript ? (
@@ -114,7 +101,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
         ) : (
           <span className="text-muted">Your answer will appear here.</span>
         )}
-      </p>
+      </p> : null}
       {snapshot.error ? (
         <details className="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">
           <summary className="cursor-pointer font-semibold">Something went wrong · Technical details</summary>
@@ -140,7 +127,7 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
         </div>
       ) : null}
       {snapshot.phase !== "done" ? (
-        <form onSubmit={submit} className="flex gap-2">
+        <form onSubmit={submit} className="intake-composer">
           <label htmlFor="typed-transcript" className="sr-only">
             Type your answer
           </label>
@@ -151,18 +138,19 @@ export function Dock({ snapshot, onSubmit, onStop }: { readonly snapshot: AgentS
             placeholder={pending ? "Or type the right answer" : "Type your answer"}
             autoComplete="off"
             enterKeyHint="send"
-            className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-canvas px-3 text-base placeholder:text-muted focus:border-brand focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-3 text-sm placeholder:text-muted"
           />
           <button
             type="submit"
             disabled={busy || !draft.trim()}
-            className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-xl bg-brand text-white transition-colors duration-200 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
+            className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full bg-ink text-white transition-colors duration-200 hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Icon name="send" className="size-5" />
             <span className="sr-only">Send answer</span>
           </button>
         </form>
       ) : null}
+      <MicState snapshot={snapshot} onStop={onStop} />
     </section>
   );
 }

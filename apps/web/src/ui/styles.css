@@ -154,17 +154,16 @@
   background: #fffdfa;
   padding: clamp(14px, 3vw, 25px);
 }
-.intake-dock { display: grid; gap: 14px; }
+.intake-dock { display: grid; gap: 14px; border-color: transparent; background: transparent; padding-inline: 0; }
 .intake-question {
   display: grid;
   gap: 5px;
-  padding: clamp(13px, 3vw, 23px);
-  border-radius: 12px;
-  background: var(--color-brand-soft);
+  padding: clamp(11px, 3vw, 22px) 0;
+  background: transparent;
 }
-.intake-question > span:last-child { font-size: clamp(19px, 3vw, 26px); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; }
-.intake-review { display: grid; gap: 14px; }
-.intake-review h2 { font: 400 34px/1 var(--font-display); }
+.intake-question > span:last-child { font: 400 clamp(30px, 4vw, 46px)/1.08 var(--font-display); }
+.intake-review { display: grid; gap: 14px; border: 0; border-left: 1px solid var(--color-line); border-radius: 0; background: transparent; }
+.intake-review h2 { font: 780 18px/1.15 var(--font-sans); }
 @media (max-width: 730px) {
   .intake-main[data-live="true"] { grid-template-columns: minmax(0, 1fr); }
 }
@@ -210,3 +209,11 @@
 .intake-captured > div { display: grid; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--color-line); }
 .intake-captured dt { font-size: 12px; color: var(--color-muted); }
 .intake-captured dd { overflow-wrap: anywhere; font-size: 14px; font-weight: 760; }
+
+.intake-mic-state { display: flex; align-items: center; min-height: 40px; gap: 8px; font-size: 12px; }
+.intake-mic-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; color: var(--color-brand-strong); background: var(--color-brand-soft); border-radius: 50%; }
+.intake-stop { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--color-brand-strong); font-weight: 750; cursor: pointer; }
+.intake-composer { display: flex; gap: 8px; align-items: center; padding: 5px; background: #fffdfa; border: 1px solid var(--color-line); border-radius: 50px; }
+@media (max-width: 730px) {
+  .intake-review { border-left: 0; border-top: 1px solid var(--color-line); }
+}
