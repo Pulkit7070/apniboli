@@ -6,3 +6,5 @@ dist
 apps/server/.data
 
 apps/web/public/vad
+
+.vercel

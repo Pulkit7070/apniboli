@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node apps/web/scripts/copy-vad-assets.mjs && npm run build",
+  "outputDirectory": "apps/web/dist",
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/demo?action=health" },
+    { "source": "/api/stt", "destination": "/api/demo?action=stt" },
+    { "source": "/api/tts", "destination": "/api/demo?action=tts" },
+    { "source": "/api/extract", "destination": "/api/demo?action=extract" },
+    { "source": "/api/records/:id", "destination": "/api/demo?action=record&id=:id" }
+  ]
+}

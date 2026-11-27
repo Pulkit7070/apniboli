@@ -94,3 +94,9 @@ npm run dev
 ```
 
 `npm run typecheck` and `npm test` run the checks.
+
+## Public Vercel demo
+
+The hosted demo uses browser transcription and prompts. The demo endpoint
+returns a reference without retaining the submitted answers. Completed
+registrations remain in browser storage. Use fictional sample details.
