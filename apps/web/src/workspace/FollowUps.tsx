@@ -6,6 +6,7 @@ type FollowUp = {
   title: string;
   due: string;
   status: 'open' | 'resolved';
+  patient?: string;
 };
 
 const storageKey = 'apniboli.follow-ups.v1';
@@ -26,7 +27,8 @@ function isFollowUp(value: unknown): value is FollowUp {
     'title' in value && typeof value.title === 'string' &&
     'due' in value && typeof value.due === 'string' &&
     /^\d{4}-\d{2}-\d{2}$/.test(value.due) &&
-    'status' in value && (value.status === 'open' || value.status === 'resolved')
+    'status' in value && (value.status === 'open' || value.status === 'resolved') &&
+    (!('patient' in value) || typeof value.patient === 'string')
   );
 }
 

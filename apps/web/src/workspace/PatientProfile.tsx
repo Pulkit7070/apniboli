@@ -1,3 +1,4 @@
+import { VisitFollowUp } from "./VisitFollowUp";
 import { loadVisits } from "./Visits";
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
@@ -228,6 +229,8 @@ function Profile({ name, onBack, onSchedule }: ProfileProps) {
         <h3 className="mt-5 font-semibold">History</h3>
         {renderEntries(past)}
       </section>
+
+      <VisitFollowUp patient={name} />
 
       <section className="ws-card" aria-labelledby="profile-notes">
         <div className="ws-section-title">

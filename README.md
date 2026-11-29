@@ -81,7 +81,15 @@ The image runs as the non-root `node` user and has a built-in health check on
    Hindi, and the transcript stays in the language spoken.
 4. Open **Registration history** to inspect and export the record.
 
-The patient directory and insights use fictional demo data.
+5. Open **Patients**, select a sample patient, and choose **Dictate next action**
+   under **After the visit**. Speak one short action in Hindi, review or edit
+   the transcript, and choose a due date. Typing is available if the mic is
+   unavailable. The browser loads the speech model on the first transcription.
+6. Open **Follow-ups** to find and resolve the action. Return to the patient
+   profile to see the outcome. Actions and their status stay in this browser.
+
+The patient directory and insights use fictional demo data. See
+[`.env.example`](.env.example) for optional development settings.
 
 ## Develop without Docker
 
