@@ -141,9 +141,9 @@ export function Visits({ familyName = "", visitId }: { familyName?: string; visi
 
   return (
     <section className="ws-card" aria-label="Visit planner">
-      <p className="ws-eyebrow">Maternal outreach</p>
+      <p className="ws-eyebrow">Field visits</p>
       <h2>Visit planner</h2>
-      <p>Schedule home visits and follow-ups using fictional family details.</p>
+      <p>Plan home visits and follow-ups for anyone you work with.</p>
 
       <form onSubmit={addVisit} noValidate aria-describedby={formError ? "visit-form-error" : undefined}>
         <label>Family name <input name="family" defaultValue={familyName} placeholder="e.g. Maya Rao" required
@@ -157,7 +157,7 @@ export function Visits({ familyName = "", visitId }: { familyName?: string; visi
       {storageError && <p role="alert">Browser storage is unavailable. Changes may be lost when you reload.</p>}
       <p role="status" aria-live="polite">{notice}</p>
 
-      <div role="group" aria-label="Filter visits">
+      <div role="group" aria-label="Filter visits" className="ws-segmented">
         <button className="ws-button" type="button" aria-pressed={filter === "upcoming"}
           onClick={() => { setFocusedVisit(null); setFilter("upcoming"); }}>Upcoming</button>
         <button className="ws-button" type="button" aria-pressed={filter === "completed"}

@@ -144,20 +144,22 @@ export function Handoffs() {
     <header className="field-heading"><h1>Handoffs</h1><p>Track a referral, service request or case transfer. Updates are recorded on this device.</p></header>
     <section className="ws-card">
       <h2>New handoff</h2>
-      <Dictate label="Dictate handoff note" accept={setNote} />
-      <form onSubmit={add}>
+      <form onSubmit={add} className="handoff-form">
         <label>Contact<input name="contact" required maxLength={80} /></label>
         <label>Assignee<input name="owner" required maxLength={80} /></label>
         <label>Destination<input name="destination" required maxLength={80} /></label>
-        <label>Handoff note<textarea required rows={2} maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} /></label>
-        <button className="ws-button" type="submit">Save handoff</button>
+        <label className="handoff-note">Handoff note<textarea required rows={3} maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Type or dictate the note in Hindi" /></label>
+        <div className="handoff-actions">
+          <Dictate label="Dictate handoff note" accept={setNote} />
+          <button className="ws-button" type="submit">Save handoff</button>
+        </div>
       </form>
       {error && <p role="alert">{error}</p>}
       <p role="status">{notice}</p>
     </section>
     <section className="ws-card">
       <h2>Handoff tracker</h2>
-      <div className="field-actions" aria-label="Filter handoffs">
+      <div className="field-actions ws-segmented" role="group" aria-label="Filter handoffs">
         <button type="button" className="ws-button" aria-pressed={!showClosed} onClick={() => setShowClosed(false)}>Open</button>
         <button type="button" className="ws-button" aria-pressed={showClosed} onClick={() => setShowClosed(true)}>Closed</button>
       </div>
