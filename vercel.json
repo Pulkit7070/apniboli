@@ -4,12 +4,62 @@
   "buildCommand": "node apps/web/scripts/copy-vad-assets.mjs && npm run build",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
-    { "source": "/api/health", "destination": "/api/demo?action=health" },
-    { "source": "/api/gform", "destination": "/api/demo?action=gform" },
-    { "source": "/api/gsubmit", "destination": "/api/demo?action=gsubmit" },
-    { "source": "/api/stt", "destination": "/api/demo?action=stt" },
-    { "source": "/api/tts", "destination": "/api/demo?action=tts" },
-    { "source": "/api/extract", "destination": "/api/demo?action=extract" },
-    { "source": "/api/records/:id", "destination": "/api/demo?action=record&id=:id" }
+    {
+      "source": "/api/health",
+      "destination": "/api/demo?action=health"
+    },
+    {
+      "source": "/api/gform",
+      "destination": "/api/demo?action=gform"
+    },
+    {
+      "source": "/api/gsubmit",
+      "destination": "/api/demo?action=gsubmit"
+    },
+    {
+      "source": "/api/stt",
+      "destination": "/api/demo?action=stt"
+    },
+    {
+      "source": "/api/tts",
+      "destination": "/api/demo?action=tts"
+    },
+    {
+      "source": "/api/extract",
+      "destination": "/api/demo?action=extract"
+    },
+    {
+      "source": "/api/records/:id",
+      "destination": "/api/demo?action=record&id=:id"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/vad/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }

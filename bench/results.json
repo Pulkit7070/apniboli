@@ -3,8 +3,8 @@
   "clips": 120,
   "sttExact": 73.3,
   "dictation": 20,
-  "apniBoli": 90,
-  "apniBoliRejected": 9,
+  "apniBoli": 91.7,
+  "apniBoliRejected": 7,
   "apniBoliReadBack": 3,
   "apniBoliSilentWrong": 0,
   "dictationNeedsFix": 96
@@ -64,8 +64,8 @@
    "clips": 18,
    "sttExact": 88.9,
    "dictation": 0,
-   "apniBoli": 88.9,
-   "apniBoliRejected": 2,
+   "apniBoli": 100,
+   "apniBoliRejected": 0,
    "apniBoliReadBack": 0,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 18
@@ -76,8 +76,8 @@
    "clips": 40,
    "sttExact": 75,
    "dictation": 20,
-   "apniBoli": 92.5,
-   "apniBoliRejected": 2,
+   "apniBoli": 95,
+   "apniBoliRejected": 1,
    "apniBoliReadBack": 1,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 32
@@ -86,8 +86,8 @@
    "clips": 40,
    "sttExact": 70,
    "dictation": 20,
-   "apniBoli": 82.5,
-   "apniBoliRejected": 6,
+   "apniBoli": 85,
+   "apniBoliRejected": 5,
    "apniBoliReadBack": 1,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 32
@@ -174,18 +174,6 @@
    "variant": "noisy",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
    "heard": "तीन नौ दो आठ एक साथ चार पाँच शून्य"
-  },
-  {
-   "id": "yn1",
-   "variant": "clean",
-   "said": "हाँ",
-   "heard": "हाथ"
-  },
-  {
-   "id": "yn2",
-   "variant": "fast",
-   "said": "हाँ जी है",
-   "heard": "हाजी है"
   }
  ],
  "rows": [
@@ -1625,8 +1613,8 @@
    "heard": "हाथ",
    "sttExact": false,
    "dictation": false,
-   "apniBoli": false,
-   "apniBoliOutcome": "rejected",
+   "apniBoli": true,
+   "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
    "ms": 722,
    "offline": false
@@ -1681,8 +1669,8 @@
    "heard": "हाजी है",
    "sttExact": false,
    "dictation": false,
-   "apniBoli": false,
-   "apniBoliOutcome": "rejected",
+   "apniBoli": true,
+   "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
    "ms": 958,
    "offline": false

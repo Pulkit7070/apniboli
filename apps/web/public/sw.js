@@ -1,7 +1,12 @@
 const CACHE = "apniboli-runtime-v1";
 const KEEP = /^\/(vad|models|fonts|brand)\//;
 
-self.addEventListener("install", () => self.skipWaiting());
+const PRECACHE = ["/vad/silero_vad_v5.onnx", "/vad/vad.worklet.bundle.min.js", "/vad/ort-wasm-simd-threaded.wasm", "/vad/ort-wasm-simd-threaded.mjs"];
+
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).catch(() => {}));
+});
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener("fetch", (event) => {

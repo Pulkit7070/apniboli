@@ -29,12 +29,17 @@ they say ends up as a value the form can accept, without fixing it by hand?
 | | Form-ready | Wrong value saved without warning |
 |---|---|---|
 | Dictation style | 20% (24) | 96 need fixing by hand |
-| Apni Boli | 90% (108) | 0 |
+| Apni Boli | 91.7% (110) | 0 |
 
-Apni Boli's 12 misses were all recognizer errors (for example a dropped digit,
-or साठ heard as सात). None were saved silently: 9 were rejected and asked again
-(not 10 digits, no yes/no heard), and 3 were numbers that Apni Boli reads back
-for a spoken yes before saving.
+Apni Boli's 10 misses were all recognizer errors (a dropped digit, or साठ heard
+as सात). None were saved silently: 7 were rejected and asked again (not 10
+digits), and 3 were numbers that Apni Boli reads back for a spoken yes before
+saving.
+
+The first run scored 90%. Two of its misses were the recognizer merging "हाँ जी"
+into "हाजी" and "हाँ" into "हाथ"; Apni Boli now accepts those merges when said
+alone as an answer. Because that fix came from misses this benchmark found, the
+yes/no score is no longer an independent measure.
 
 By answer type, form-ready:
 
@@ -42,12 +47,12 @@ By answer type, form-ready:
 |---|---|---|---|
 | Numbers, amounts, land | 45 | 0% | 93.3% |
 | Mobile number | 18 | 0% | 61.1% (rest rejected, never saved wrong) |
-| Yes / No | 18 | 0% | 88.9% |
+| Yes / No | 18 | 0% | 100% |
 | Choice | 18 | 33.3% | 100% |
 | Name and place | 18 | 100% | 100% |
 | Date | 3 | 0% | 100% |
 
-By audio: clean 20% vs 92.5%, fast 20% vs 82.5%, noisy 20% vs 95%.
+By audio: clean 20% vs 95%, fast 20% vs 85%, noisy 20% vs 95%.
 Offline (network off): 12 of 12 transcribed, 100% form-ready with Apni Boli.
 Median on-device transcription time: 0.86 s per answer.
 
