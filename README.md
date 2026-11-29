@@ -4,10 +4,10 @@
 
 Created in [T3 Code](https://t3.codes).
 
-Apni Boli is a hackathon prototype for maternal health outreach. A health worker
-registers a patient by voice: prompts are spoken in Hindi, answers are
-transcribed in the browser, and completed records go to a local demo portal.
-The workspace UI is in English. All patient data in the app is fictional.
+Apni Boli is a voice-first fieldwork prototype for outreach, service visits, and
+handoffs. The English workspace includes a spoken daily brief and a schedule
+builder. Maternal outreach is one example with Hindi voice intake and a local
+demo portal. Use fictional records throughout.
 
 ## Run it with Docker
 
@@ -107,3 +107,27 @@ npm run dev
 
 The hosted demo uses browser transcription and prompts. The demo endpoint
 returns a reference without retaining the submitted answers. 
+
+
+## Field workflows
+
+- **Daily brief** transcribes a short Hindi question and reads due visits by area.
+  Complete an outstanding visit or retry it tomorrow.
+- **Handoffs** captures a short dictated note and tracks assignment,
+  acknowledgement, arrival, and closure on this device. It does not send
+  notifications or share status between devices.
+- **Schedules** offers general check-in, service onboarding, and illustrative
+  newborn outreach templates. Review and edit the dates before saving to Visits.
+
+## Optional account sign-in
+
+Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the web build.
+For local Vite development, set them in `apps/web/.env.local`. For Vercel, set
+them as build environment variables. Enable Supabase email sign-in, keep the
+email template's confirmation link, and allowlist the exact app origin in the
+project's authentication redirect settings. The user must open the email link
+in the browser where it was requested. Use only the **publishable** key.
+
+The keyless Docker build opens the sample workspace without an account.
+Sign-in identifies the user. Sample workspace records remain browser-local and
+are visible to anyone using that browser profile.

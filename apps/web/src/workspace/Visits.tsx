@@ -2,13 +2,14 @@ import { useState, type FormEvent } from "react";
 
 type VisitStatus = "upcoming" | "completed";
 
-interface Visit {
+export interface Visit {
   id: string;
   family: string;
   date: string;
   purpose: string;
   status: VisitStatus;
   rescheduledFrom?: string;
+  area?: string;
 }
 
 const storageKey = "apniboli.workspace.visits.v1";
@@ -21,6 +22,7 @@ function isVisit(value: unknown): value is Visit {
     "date" in value && typeof value.date === "string" &&
     "purpose" in value && typeof value.purpose === "string" &&
     "status" in value && (value.status === "upcoming" || value.status === "completed") &&
+    (!("area" in value) || typeof value.area === "string") &&
     (!("rescheduledFrom" in value) || value.rescheduledFrom === undefined ||
       typeof value.rescheduledFrom === "string");
 }
@@ -32,6 +34,10 @@ export function loadVisits(): Visit[] {
   } catch {
     return [];
   }
+}
+
+export function persistVisits(visits: Visit[]) {
+  localStorage.setItem(storageKey, JSON.stringify(visits));
 }
 
 function todayIso() {
@@ -78,7 +84,7 @@ export function Visits({ familyName = "", visitId }: { familyName?: string; visi
 
   function saveVisits(next: Visit[]) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      persistVisits(next);
       setStorageError(false);
     } catch {
       setStorageError(true);

@@ -11,13 +11,15 @@ import { Insights } from "./Insights";
 import { Settings } from "./Settings";
 import { RegistrationHistory } from "./RegistrationHistory";
 import { WorkspaceSearch, type SearchTarget } from "./WorkspaceSearch";
+import { Account, useAccount } from "./Account";
+import { DailyBrief, Handoffs, ScheduleBuilder } from "./FieldWork";
 import "./workspace.css";
 
 const pages = [
   ["Overview", "overview"], ["Patients", "people"], ["Visits", "calendar"], ["Follow-ups", "clock"],
-  ["Registration history", "record"], ["Insights", "chart"], ["Device settings", "settings"],
+  ["Daily brief", "waveform"], ["Handoffs", "record"], ["Schedules", "calendar"],
 ] as const satisfies readonly (readonly [string, IconName])[];
-type Page = (typeof pages)[number][0] | "Voice registration";
+type Page = (typeof pages)[number][0] | "Voice registration" | "Registration history" | "Insights" | "Device settings" | "Account";
 
 const dayLabel = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -84,13 +86,18 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
     <div className="ws-dashboard">
       <section className="ws-front-door" aria-labelledby="voice-intake-heading">
         <div className="ws-front-mark" aria-hidden="true"><Icon name="waveform" /></div>
-        <h1 id="voice-intake-heading">Maternal registration by voice</h1>
-        <p>Ask questions in Hindi, confirm the answers, and save the record.</p>
+        <h1 id="voice-intake-heading">Take the next step<br /> by voice.</h1>
+        <p>Plan field visits, hand off work, and keep track of every next action.</p>
         <div className="ws-front-actions">
-          <button type="button" className="ws-intake-button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
-          <a href="?demo">Try practice mode <Icon name="arrow" /></a>
+          <button type="button" className="ws-intake-button" onClick={() => open("Daily brief")}><Icon name="waveform" /> Open daily brief</button>
+          <button className="ws-hero-secondary" type="button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
         </div>
       </section>
+      <div className="field-launchers" aria-label="Field tools">
+        <button type="button" onClick={() => open("Handoffs")}><Icon name="record" /><span><strong>Handoffs</strong><small>Assign and track the next step</small></span><Icon name="arrow" /></button>
+        <button type="button" onClick={() => open("Schedules")}><Icon name="calendar" /><span><strong>Schedule builder</strong><small>Plan a series of visits together</small></span><Icon name="arrow" /></button>
+        <button type="button" onClick={() => open("Daily brief")}><Icon name="waveform" /><span><strong>Daily brief</strong><small>Hear the visits that are due</small></span><Icon name="arrow" /></button>
+      </div>
       <WorkspaceSearch open={openResult} queue={queue} />
       <header className="ws-intro">
         <div><h2>Field overview</h2><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
@@ -158,6 +165,7 @@ export function Workspace() {
   const intakeOpen = page === "Voice registration";
   const [patient, setPatient] = useState<string | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
+  const account = useAccount();
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -170,17 +178,7 @@ export function Workspace() {
   }, []);
 
   useEffect(() => {
-    function openResult(target: SearchTarget) {
-    if (target.kind === "patient") {
-      open("Patients");
-      setPatient(target.name);
-      return;
-    }
-    open(target.kind === "visit" ? "Visits" : "Follow-ups");
-    setResult(target);
-  }
-
-  if (intakeOpen) return;
+    if (intakeOpen) return;
     const store = createLocalStore();
     const queue = createSyncQueue(store);
     queue.start();
@@ -220,6 +218,10 @@ export function Workspace() {
     "Registration history": <RegistrationHistory />,
     Insights: <Insights />,
     "Device settings": <Settings />,
+    "Daily brief": <DailyBrief />,
+    Handoffs: <Handoffs />,
+    Schedules: <ScheduleBuilder />,
+    Account: <Account {...account} />,
   }[page];
 
   return (
@@ -231,7 +233,7 @@ export function Workspace() {
             <img src="/brand/apni-boli-logo.png" alt="Apni Boli" width="162" height="54" />
           </button>
           <div className="ws-header-actions">
-            <span className="ws-demo-note">Demo workspace</span>
+            <button type="button" className="ws-button field-account" onClick={() => open("Account")}>{account.session ? "Account" : "Sign in"}</button>
             <span className="ws-connect" data-online={online}><i />{online ? "Online" : "Offline"}</span>
             <button type="button" className="ws-menu-toggle" aria-expanded={menuOpen} aria-controls="workspace-navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name="menu" /> Menu</button>
           </div>
