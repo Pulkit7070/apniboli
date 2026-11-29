@@ -1,9 +1,9 @@
-import type { AnswerValue, FormQuestion } from "./index";
+import { parseAnswer, type AnswerValue, type FormQuestion } from "./index";
 
 export const PROFILE_FIELDS = [
   { key: "name", label: "Full name", match: /\b(full\s*)?name\b|naam|नाम/i },
   { key: "phone", label: "Mobile number", match: /mobile|phone|contact\s*no|whats\s*app|फ़?फोन|मोबाइल/i },
-  { key: "village", label: "Village", match: /village|gaon|gram\b|गाँव|गांव|ग्राम/i },
+  { key: "village", label: "Village", match: /village|gaon|gram\b|गाँव|गांव|ग्राम|विलेज|गांड/i },
   { key: "district", label: "District", match: /district|zila|jila|ज़िला|जिला/i },
   { key: "state", label: "State", match: /\bstate\b|rajya|राज्य/i },
   { key: "age", label: "Age", match: /\bage\b|umar|umr|उम्र|आयु/i },
@@ -46,7 +46,13 @@ export function prefillFromProfile(questions: readonly FormQuestion[], profile: 
   for (const q of questions) {
     const key = profileKeyFor(q);
     const value = key ? profile[key] : undefined;
-    if (value && fits(q, value)) out[q.id] = value;
+    if (!value) continue;
+    if (q.kind === "choice" && typeof value.value === "string") {
+      const picked = parseAnswer(q, value.value);
+      if (picked.ok) out[q.id] = { value: picked.value, display: picked.display };
+      continue;
+    }
+    if (fits(q, value)) out[q.id] = value;
   }
   return out;
 }

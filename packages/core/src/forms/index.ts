@@ -2,6 +2,7 @@ import { parseLmp, todayIn, formatYmd } from "../lexicon/dates";
 import { collectPhoneDigits, findNumbers, toMobile } from "../lexicon/numbers";
 import { ANSWER_STANCE, CONFIRM_STANCE, DONT_KNOW, type Stance } from "../lexicon/phrases";
 import { normalize, prepare, skeleton, type PhraseTable } from "../lexicon/text";
+import { PROFILE_FIELDS, profileKeyFor } from "./profile";
 
 const MULTIPLIERS = new Map<string, number>([
   ...["sau", "so", "सौ", "सो"].map((w) => [skeleton(normalize(w)), 100] as const),
@@ -78,11 +79,50 @@ export type ParsedAnswer =
 
 const fail = (reason: string): ParsedAnswer => ({ ok: false, reason });
 
+const MERGED_YES = new Set(["हाजी", "हांजी", "हाथ", "हा", "हान", "haji", "hanji", "hanjee", "han"].map((w) => skeleton(normalize(w))));
+
 function stance(table: PhraseTable<Stance>, keys: readonly string[]): boolean | null {
   const matches = table.find(keys);
   const strong = matches.filter((m) => m.tag !== "weak_yes").at(-1);
   if (strong) return strong.tag === "yes";
-  return matches.length ? true : null;
+  if (matches.length) return true;
+  if (keys.length <= 2 && MERGED_YES.has(keys[0] as string)) return true;
+  return null;
+}
+
+const OPTION_GROUPS: readonly (readonly string[])[] = [
+  ["Farmer", "Kisan", "किसान", "खेती", "किसानी", "kheti"],
+  ["Shopkeeper", "दुकानदार", "दुकान", "dukandar", "dukaan"],
+  ["Labourer", "Laborer", "मज़दूर", "मजदूर", "मज़दूरी", "मजदूरी", "majdoor", "mazdoor"],
+  ["Student", "छात्र", "छात्रा", "विद्यार्थी", "पढ़ाई"],
+  ["Housewife", "Homemaker", "गृहिणी", "घर का काम"],
+  ["Self-employed", "Self employed", "अपना काम", "स्वरोज़गार", "स्वरोजगार"],
+  ["Government job", "सरकारी नौकरी", "सरकारी"],
+  ["Private job", "प्राइवेट नौकरी", "प्राइवेट"],
+  ["Unemployed", "बेरोज़गार", "बेरोजगार"],
+  ["Male", "Man", "पुरुष", "आदमी", "लड़का", "mard"],
+  ["Female", "Woman", "महिला", "औरत", "स्त्री", "लड़की"],
+  ["Married", "शादीशुदा", "विवाहित", "शादी हो गई"],
+  ["Unmarried", "Single", "अविवाहित", "कुंवारा", "कुंवारी"],
+  ["Widow", "Widowed", "विधवा"],
+  ["Wheat", "गेहूं", "गेहूँ", "gehun"],
+  ["Rice", "Paddy", "धान", "चावल", "dhaan"],
+  ["Sugarcane", "गन्ना", "ganna"],
+  ["Potato", "आलू", "aloo"],
+  ["Maize", "Corn", "मक्का", "makka"],
+  ["Mustard", "सरसों", "sarson"],
+  ["General", "सामान्य", "जनरल"],
+  ["OBC", "ओबीसी", "पिछड़ा वर्ग"],
+  ["SC", "एससी", "अनुसूचित जाति"],
+  ["ST", "एसटी", "अनुसूचित जनजाति"],
+];
+
+const keyOf = (text: string) => prepare(text).keys.join(" ");
+
+function optionPhrases(option: string): string[] {
+  const own = keyOf(option);
+  const group = OPTION_GROUPS.find((g) => g.some((label) => keyOf(label) === own));
+  return [...new Set([own, ...(group ?? []).map(keyOf)])].filter(Boolean);
 }
 
 export function readYesNo(transcript: string, confirming = false): boolean | null {
@@ -121,10 +161,10 @@ function parseChoice(raw: string, options: readonly string[]): ParsedAnswer {
   const said = ` ${u.keys.join(" ")} `;
   let best: { option: string; at: number } | null = null;
   for (const option of options) {
-    const keys = prepare(option).keys;
-    if (!keys.length) continue;
-    const at = said.lastIndexOf(` ${keys.join(" ")} `);
-    if (at >= 0 && (!best || at > best.at)) best = { option, at };
+    for (const phrase of optionPhrases(option)) {
+      const at = said.lastIndexOf(` ${phrase} `);
+      if (at >= 0 && (!best || at > best.at)) best = { option, at };
+    }
   }
   if (best) return { ok: true, value: best.option, display: best.option };
   const pick = findNumbers(u.keys).at(-1);
@@ -167,6 +207,31 @@ export function parseAnswer(question: FormQuestion, transcript: string, now: Dat
   }
 }
 
+const CORRECTION_WORDS = /(^|\s)(नहीं|नही|गलत|ग़लत|बदलो|बदल दो|सही करो|change|galat|nahi|nahin|actually|असल में|है|hai|मेरा|मेरी|मेरे|का नाम|नाम|लिखो|लिख दो|कर दो|करो)(?=\s|$|[,।.])/giu;
+
+export interface FormCorrection {
+  readonly questionId: string;
+  readonly value: AnswerValue;
+  readonly display: string;
+}
+
+export function findCorrection(questions: readonly FormQuestion[], answered: Readonly<Record<string, unknown>>, transcript: string, currentId: string | null, now: Date = new Date()): FormCorrection | null {
+  const ordered = [...questions].sort((a, b) => Number(profileKeyFor(a) === "name") - Number(profileKeyFor(b) === "name"));
+  for (const q of ordered) {
+    if (q.id === currentId || !(q.id in answered)) continue;
+    const key = profileKeyFor(q);
+    const field = key ? PROFILE_FIELDS.find((f) => f.key === key) : undefined;
+    const labelWords = `${q.en} ${q.hi}`.split(/[\s?,.()/।]+/).filter((w) => [...w].length >= 4 && !/^(what|your|have|does|which|kitne|kitna|क्या|आपका|आपकी|कितने|कितनी)$/i.test(w));
+    const pattern = field?.match ?? (labelWords.length ? new RegExp(labelWords.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "iu") : null);
+    if (!pattern || !pattern.test(transcript)) continue;
+    const rest = transcript.replace(new RegExp(pattern.source, pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`), " ").replace(CORRECTION_WORDS, " ").replace(/[,।.]/g, " ").replace(/\s+/g, " ").trim();
+    if (!rest) continue;
+    const parsed = parseAnswer(q, rest, now);
+    if (parsed.ok) return { questionId: q.id, value: parsed.value, display: parsed.display };
+  }
+  return null;
+}
+
 export function formSummary(form: CustomForm, answers: Readonly<Record<string, { display: string }>>): string {
   const lines = form.questions
     .filter((q) => answers[q.id])
@@ -192,3 +257,4 @@ export function shareLinks(text: string, phone: string | null): { whatsapp: stri
 
 export * from "./profile";
 export * from "./gform";
+export * from "./idcard";
