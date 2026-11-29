@@ -40,6 +40,8 @@ export function useHindiDictation(onTranscript: (text: string) => void) {
             const { text } = await transcriber.current.transcribe(audio, rate);
             if (active.current !== recording) return;
             const transcript = text.trim();
+            active.current = null;
+            setCapture("idle");
             if (transcript) {
               onTranscript(transcript);
             } else setError("No speech was recognized. Try again or type your answer.");

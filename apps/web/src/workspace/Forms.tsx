@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { firstPhone, formSummary, parseAnswer, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type QuestionKind } from "@apniboli/core";
+import { firstPhone, formSummary, googlePrefillUrl, isGoogleFormLink, parseAnswer, parseGoogleForm, prefillFromProfile, profileFromAnswers, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type ProfileValues, type QuestionKind } from "@apniboli/core";
 import { createSpeaker } from "../audio/speaker";
 import { Icon } from "../ui/icons";
 import { FORM_TEMPLATES } from "./formTemplates";
@@ -7,8 +7,9 @@ import { useHindiDictation } from "./useHindiDictation";
 
 const FORMS_KEY = "apniboli.forms.v1";
 const ENTRIES_KEY = "apniboli.formEntries.v1";
+const PEOPLE_KEY = "apniboli.people.v1";
 
-type Answer = { value: AnswerValue; display: string; heard: string };
+type Answer = { value: AnswerValue; display: string; heard: string; fromProfile?: boolean };
 type Entry = { id: string; formId: string; formName: string; summary: string; phone: string | null; savedAt: string };
 type View = { kind: "list" } | { kind: "edit"; form: CustomForm; isNew: boolean } | { kind: "run"; form: CustomForm };
 
@@ -134,74 +135,165 @@ function Builder({ initial, isNew, onSave, onCancel }: { initial: CustomForm; is
   );
 }
 
+type Person = { id: string; label: string; values: ProfileValues; updatedAt: string };
+export const loadPeople = () => read<Person>(PEOPLE_KEY);
+
+function nextOpen(form: CustomForm, answers: Record<string, Answer>, from: number) {
+  let i = from;
+  while (i < form.questions.length && answers[form.questions[i]!.id]) i++;
+  return i;
+}
+
+function VoiceStage({ capture, heard, onMic, pending }: { capture: string; heard: string; onMic: () => void; pending: boolean }) {
+  const live = capture === "listening";
+  return (
+    <div className="voice-stage" data-state={capture}>
+      <button type="button" className="voice-mic" onClick={onMic} aria-label={capture === "idle" ? (pending ? "Say yes or no" : "Answer by voice") : "Stop listening"}>
+        <span className="voice-ring" />
+        <span className="voice-ring" />
+        <Icon name="mic" className="size-8" />
+      </button>
+      <div className="voice-copy">
+        <strong>{live ? "Listening… speak now" : capture === "transcribing" ? "Writing down what you said…" : capture === "starting" ? "Opening microphone…" : pending ? "Say “haan” or “nahi”, or tap below" : "Tap the mic and answer in Hindi"}</strong>
+        <span className="voice-bars" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 0.09}s` }} />)}</span>
+        {heard ? <p className="voice-heard"><span>You said</span>“{heard}”</p> : null}
+      </div>
+    </div>
+  );
+}
+
 function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => void; onSaved: () => void }) {
+  const [people, setPeople] = useState(loadPeople);
+  const [person, setPerson] = useState<Person | null>(null);
+  const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [pending, setPending] = useState<Answer | null>(null);
   const [typed, setTyped] = useState("");
+  const [heard, setHeard] = useState("");
   const [notice, setNotice] = useState("");
   const [recipientInput, setRecipient] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [savedPerson, setSavedPerson] = useState("");
+  const [handsFree, setHandsFree] = useState(true);
   const speaker = useRef<ReturnType<typeof createSpeaker> | null>(null);
+  const turn = useRef(0);
   const question = form.questions[index];
-  const finished = index >= form.questions.length;
+  const finished = started && index >= form.questions.length;
+  const prefillable = people.filter((p) => Object.keys(prefillFromProfile(form.questions, p.values)).length > 0);
 
-  function say(text: string) {
+  async function ask(text: string, listen: boolean) {
+    const mine = ++turn.current;
     speaker.current ??= createSpeaker();
     speaker.current.stop();
-    void speaker.current.speak({ text, lang: "hi-IN", purpose: "question" }).catch(() => {});
+    const spoken = speaker.current.speak({ text, lang: "hi-IN", purpose: "question" }).catch(() => "none");
+    await Promise.race([spoken, new Promise((resolve) => setTimeout(resolve, 7000))]);
+    if (listen && mine === turn.current && handsFreeRef.current) void latestDictation.current.record();
   }
 
   useEffect(() => {
-    if (question) say(question.hi || question.en);
-  }, [index]);
-  useEffect(() => () => speaker.current?.stop(), []);
+    if (started && question) {
+      setHeard("");
+      void ask(question.hi || question.en, true);
+    }
+  }, [index, started]);
+  useEffect(() => () => { turn.current++; speaker.current?.stop(); }, []);
+
+  function begin(chosen: Person | null) {
+    const filled: Record<string, Answer> = {};
+    if (chosen) for (const [id, v] of Object.entries(prefillFromProfile(form.questions, chosen.values))) filled[id] = { ...v, heard: "", fromProfile: true };
+    setPerson(chosen);
+    setAnswers(filled);
+    setIndex(nextOpen(form, filled, 0));
+    setStarted(true);
+  }
 
   function accept(answer: Answer) {
     if (!question) return;
-    setAnswers((all) => ({ ...all, [question.id]: answer }));
+    const next = { ...answers, [question.id]: answer };
+    setAnswers(next);
     setPending(null);
-    setNotice(index + 1 >= form.questions.length ? "" : `Saved: ${answer.display}`);
-    setIndex((i) => i + 1);
+    const following = nextOpen(form, next, index + 1);
+    setNotice(following >= form.questions.length ? "" : `Saved: ${answer.display}`);
+    setIndex(following);
   }
 
   function hear(text: string) {
     if (!question) return;
+    setHeard(text);
     if (pending) {
       const yes = readYesNo(text, true);
       if (yes === true) return accept(pending);
       if (yes === false) {
         setPending(null);
         setNotice("Okay, say the answer again.");
-        return say(question.hi || question.en);
+        return void ask(question.hi || question.en, true);
       }
     }
     const parsed = parseAnswer(question, text);
     if (!parsed.ok) {
-      setNotice(`Heard “${text}”, but ${parsed.reason}. Try again.`);
-      return;
+      setNotice(`Couldn't use that: ${parsed.reason}. Please try again.`);
+      return void (handsFreeRef.current && latestDictation.current.record());
     }
     const answer = { value: parsed.value, display: parsed.display, heard: text };
     if (question.confirm) {
       setPending(answer);
       setNotice("");
-      say(`${parsed.display}। क्या यह सही है?`);
+      void ask(`${parsed.display}। क्या यह सही है?`, true);
     } else accept(answer);
   }
 
-  const dictation = useHindiDictation(hear);
+  const latestHear = useRef(hear);
+  latestHear.current = hear;
+  const dictation = useHindiDictation((text) => latestHear.current(text));
+  const latestDictation = useRef(dictation);
+  latestDictation.current = dictation;
+  const handsFreeRef = useRef(handsFree);
+  handsFreeRef.current = handsFree;
 
   function submitTyped(event: FormEvent) {
     event.preventDefault();
     if (!typed.trim()) return;
+    turn.current++;
+    dictation.cancel();
     hear(typed);
     setTyped("");
+  }
+
+  if (!started) {
+    return (
+      <div className="field-page">
+        <header className="field-heading"><p className="ws-eyebrow">{form.googleFormUrl ? "Google Form" : "Form"}</p><h1>{form.name}</h1><p>{form.questions.length} questions. Choose who this is for, and Apni Boli fills what it already knows.</p></header>
+        <section className="ws-card forms-who">
+          <h2>Who is this for?</h2>
+          {prefillable.length ? (
+            <ul className="forms-people">
+              {prefillable.map((p) => {
+                const known = Object.keys(prefillFromProfile(form.questions, p.values)).length;
+                return (
+                  <li key={p.id}>
+                    <button type="button" onClick={() => begin(p)}>
+                      <span className="forms-avatar">{p.label.slice(0, 1)}</span>
+                      <span><strong>{p.label}</strong><small>{[p.values.phone?.display, p.values.village?.display].filter(Boolean).join(" · ")}</small></span>
+                      <em>{known} of {form.questions.length} answers known</em>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : <p className="ws-empty">No saved people match this form yet. After you fill it once, save the details and next time they are filled for you.</p>}
+          <button type="button" className="desk-shimmer" onClick={() => begin(null)}><Icon name="plus" /> Someone new</button>
+        </section>
+      </div>
+    );
   }
 
   if (finished) {
     const recipient = recipientInput ?? firstPhone(form, answers) ?? "";
     const summary = formSummary(form, answers);
     const links = shareLinks(summary, recipient || null);
+    const google = googlePrefillUrl(form, answers);
+    const fromProfile = Object.values(answers).filter((a) => a.fromProfile).length;
     function save() {
       const entry: Entry = { id: uid("entry"), formId: form.id, formName: form.name, summary, phone: recipient || null, savedAt: new Date().toISOString() };
       if (write(ENTRIES_KEY, [entry, ...read<Entry>(ENTRIES_KEY)].slice(0, 50))) {
@@ -209,67 +301,81 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
         onSaved();
       } else setNotice("This browser could not save the entry.");
     }
+    function remember() {
+      const values = { ...(person?.values ?? {}), ...profileFromAnswers(form.questions, answers) };
+      const label = values.name?.display ?? person?.label ?? "Unnamed person";
+      const record: Person = { id: person?.id ?? uid("person"), label, values, updatedAt: new Date().toISOString() };
+      const next = [record, ...loadPeople().filter((p) => p.id !== record.id)];
+      if (write(PEOPLE_KEY, next)) {
+        setPeople(next);
+        setPerson(record);
+        setSavedPerson(`${label}'s details are saved. Next time, they are filled for you.`);
+      } else setNotice("This browser could not save the details.");
+    }
     return (
       <div className="field-page">
-        <header className="field-heading"><p className="ws-eyebrow">Completed</p><h1>{form.name}</h1><p>{Object.keys(answers).length} of {form.questions.length} answers captured.</p></header>
+        <header className="field-heading"><p className="ws-eyebrow">Completed</p><h1>{form.name}</h1><p>{Object.keys(answers).length} of {form.questions.length} answers{fromProfile ? `, ${fromProfile} filled from saved details` : ""}.</p></header>
         <section className="ws-card forms-result">
           <dl>
             {form.questions.map((q) => (
-              <div key={q.id}><dt>{q.en}</dt><dd>{answers[q.id]?.display ?? "Skipped"}</dd></div>
+              <div key={q.id} data-profile={answers[q.id]?.fromProfile ? "true" : undefined}><dt>{q.en}{answers[q.id]?.fromProfile ? <span className="forms-badge">Saved</span> : null}</dt><dd>{answers[q.id]?.display ?? "Skipped"}</dd></div>
             ))}
           </dl>
+          {google ? (
+            <div className="forms-google">
+              <div><strong>Google Form is ready</strong><span>Opens with every answer filled in. Check it and press Submit.</span></div>
+              <a className="desk-shimmer" href={google} target="_blank" rel="noreferrer"><Icon name="arrow" /> Open pre-filled Google Form</a>
+            </div>
+          ) : null}
           <label className="forms-recipient">Send to mobile number<input inputMode="tel" value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="10 digit number, or leave empty to pick in the app" /></label>
           <div className="forms-share">
             <a className="desk-shimmer forms-wa" href={links.whatsapp} target="_blank" rel="noreferrer"><Icon name="send" /> Send on WhatsApp</a>
             <a className="desk-ghost" href={links.sms}><Icon name="share" /> Send SMS</a>
-            <button type="button" className="desk-ghost" onClick={() => void navigator.clipboard?.writeText(summary).then(() => setNotice("Summary copied."), () => setNotice("Copy is unavailable in this browser."))}>Copy</button>
-            <button type="button" className="desk-ghost" disabled={saved} onClick={save}>{saved ? "Saved" : "Save entry"}</button>
+            <button type="button" className="desk-ghost" onClick={remember}>{person ? "Update saved details" : "Save details for next time"}</button>
+            <button type="button" className="desk-ghost" disabled={saved} onClick={save}>{saved ? "Entry saved" : "Save entry"}</button>
           </div>
-          <p role="status" className="forms-notice">{notice}</p>
-          <pre className="forms-preview">{summary}</pre>
+          <p role="status" className="forms-notice">{savedPerson || notice}</p>
         </section>
         <div className="forms-actions">
           <button type="button" className="ws-button" onClick={onDone}>Back to forms</button>
-          <button type="button" className="ws-button" onClick={() => { setAnswers({}); setIndex(0); setSaved(false); setNotice(""); setRecipient(null); }}>Fill again</button>
+          <button type="button" className="ws-button" onClick={() => { setStarted(false); setAnswers({}); setIndex(0); setSaved(false); setNotice(""); setSavedPerson(""); setRecipient(null); }}>Fill again</button>
         </div>
       </div>
     );
   }
 
   if (!question) return null;
+  const known = Object.values(answers).filter((a) => a.fromProfile).length;
   return (
     <div className="field-page">
       <header className="field-heading forms-run-head">
-        <p className="ws-eyebrow">{form.name}</p>
-        <div className="forms-progress" role="progressbar" aria-valuemin={0} aria-valuemax={form.questions.length} aria-valuenow={index}><i style={{ width: `${(index / form.questions.length) * 100}%` }} /></div>
-        <p>Question {index + 1} of {form.questions.length}</p>
+        <p className="ws-eyebrow">{form.name}{person ? ` · for ${person.label}` : ""}</p>
+        <div className="forms-progress" role="progressbar" aria-valuemin={0} aria-valuemax={form.questions.length} aria-valuenow={Object.keys(answers).length}><i style={{ width: `${(Object.keys(answers).length / form.questions.length) * 100}%` }} /></div>
+        <p>Question {index + 1} of {form.questions.length}{known ? ` · ${known} filled from saved details` : ""}</p>
       </header>
       <section className="ws-card forms-ask">
         <h2 lang="hi">{question.hi || question.en}</h2>
         {question.hi && question.en !== question.hi ? <p>{question.en}</p> : null}
         {question.kind === "choice" ? <ol className="forms-options">{(question.options ?? []).map((o) => <li key={o}>{o}</li>)}</ol> : null}
+        <VoiceStage capture={dictation.capture} heard={heard} pending={!!pending} onMic={dictation.capture === "idle" ? () => { turn.current++; speaker.current?.stop(); void dictation.record(); } : dictation.cancel} />
         {pending ? (
           <div className="forms-confirm" role="group" aria-label="Confirm answer">
             <p>Heard <strong>{pending.display}</strong>. Is this correct?</p>
-            <button type="button" className="desk-shimmer" onClick={() => accept(pending)}>Yes, correct</button>
-            <button type="button" className="desk-ghost" onClick={() => { setPending(null); say(question.hi || question.en); }}>No, change it</button>
+            <button type="button" className="desk-shimmer" onClick={() => { dictation.cancel(); accept(pending); }}>Yes, correct</button>
+            <button type="button" className="desk-ghost" onClick={() => { dictation.cancel(); setPending(null); void ask(question.hi || question.en, true); }}>No, change it</button>
           </div>
         ) : null}
-        <div className="forms-input">
-          <button type="button" className="desk-shimmer" onClick={dictation.capture === "idle" ? () => void dictation.record() : dictation.cancel}>
-            <Icon name="mic" /> {dictation.capture === "idle" ? (pending ? "Say yes or no" : "Answer by voice") : "Cancel"}
-          </button>
-          <form onSubmit={submitTyped} className="forms-typed">
-            <input aria-label="Type the answer" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={pending ? "Type yes or no" : "Or type the answer"} />
-            <button type="submit" className="ws-button" aria-label="Send answer"><Icon name="send" /></button>
-          </form>
-        </div>
-        <p role="status" className="forms-notice">{dictation.status || notice}</p>
+        <p role="status" className="forms-notice">{notice}</p>
         {dictation.error ? <p role="alert">{dictation.error}</p> : null}
+        <form onSubmit={submitTyped} className="forms-typed">
+          <input aria-label="Type the answer" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={pending ? "Or type yes or no" : "Or type the answer"} />
+          <button type="submit" className="ws-button" aria-label="Send answer"><Icon name="send" /></button>
+        </form>
         <div className="forms-nav">
-          <button type="button" className="ws-button" disabled={index === 0} onClick={() => { setPending(null); setIndex(index - 1); }}>Back</button>
-          <button type="button" className="ws-button" onClick={() => say(question.hi || question.en)}><Icon name="volume" /> Repeat</button>
-          <button type="button" className="ws-button" onClick={() => { setPending(null); setIndex(index + 1); }}>Skip</button>
+          <button type="button" className="ws-button" disabled={index === 0} onClick={() => { setPending(null); setIndex(Math.max(0, index - 1)); }}>Back</button>
+          <button type="button" className="ws-button" onClick={() => void ask(question.hi || question.en, true)}><Icon name="volume" /> Repeat</button>
+          <button type="button" className="ws-button" onClick={() => { setPending(null); setIndex(nextOpen(form, answers, index + 1)); }}>Skip</button>
+          <label className="forms-handsfree"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} /> Hands-free</label>
         </div>
       </section>
     </div>
@@ -279,30 +385,57 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
 export function Forms({ onMaternal }: { onMaternal: () => void }) {
   const [forms, setForms] = useState(loadForms);
   const [entries, setEntries] = useState(() => read<Entry>(ENTRIES_KEY));
+  const [people, setPeople] = useState(loadPeople);
   const [view, setView] = useState<View>({ kind: "list" });
   const [error, setError] = useState("");
+  const [link, setLink] = useState("");
+  const [importing, setImporting] = useState(false);
+  const [importNote, setImportNote] = useState("");
+
+  function persist(next: CustomForm[]) {
+    if (!write(FORMS_KEY, next)) return false;
+    setForms(next);
+    return true;
+  }
 
   function save(form: CustomForm) {
     const exists = forms.some((f) => f.id === form.id);
-    const next = exists ? forms.map((f) => (f.id === form.id ? form : f)) : [form, ...forms];
-    if (!write(FORMS_KEY, next)) return false;
-    setForms(next);
+    if (!persist(exists ? forms.map((f) => (f.id === form.id ? form : f)) : [form, ...forms])) return false;
     setView({ kind: "list" });
     return true;
   }
 
-  function remove(id: string) {
-    const next = forms.filter((f) => f.id !== id);
-    if (write(FORMS_KEY, next)) setForms(next);
-    else setError("This browser could not delete the form.");
+  async function importLink(event: FormEvent) {
+    event.preventDefault();
+    setError("");
+    setImportNote("");
+    if (!isGoogleFormLink(link)) {
+      setError("Paste a Google Forms link, like https://forms.gle/… or https://docs.google.com/forms/…");
+      return;
+    }
+    setImporting(true);
+    try {
+      const response = await fetch(`/api/gform?url=${encodeURIComponent(link.trim())}`);
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(typeof body.error === "string" ? body.error : `Import failed (${response.status}).`);
+      const { form, skipped } = parseGoogleForm(body.data, body.url);
+      if (!form.questions.length) throw new Error("This form has no questions Apni Boli can fill.");
+      if (!persist([form, ...forms.filter((f) => f.id !== form.id)])) throw new Error("This browser could not save the form.");
+      setLink("");
+      setImportNote(`Imported “${form.name}” with ${form.questions.length} questions.${skipped.length ? ` Skipped ${skipped.length} it can't fill: ${skipped.join(", ")}.` : ""}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Import failed.");
+    } finally {
+      setImporting(false);
+    }
   }
 
   if (view.kind === "edit") return <Builder initial={view.form} isNew={view.isNew} onSave={save} onCancel={() => setView({ kind: "list" })} />;
-  if (view.kind === "run") return <Runner form={view.form} onDone={() => setView({ kind: "list" })} onSaved={() => setEntries(read<Entry>(ENTRIES_KEY))} />;
+  if (view.kind === "run") return <Runner form={view.form} onDone={() => { setPeople(loadPeople()); setView({ kind: "list" }); }} onSaved={() => setEntries(read<Entry>(ENTRIES_KEY))} />;
 
   const card = (form: CustomForm, template: boolean) => (
     <li key={form.id} className="ws-card forms-card">
-      <span className="forms-chip">{template ? "Template" : "Your form"}</span>
+      <span className="forms-chip" data-kind={form.googleFormUrl ? "google" : template ? "template" : "own"}>{form.googleFormUrl ? "Google Form" : template ? "Template" : "Your form"}</span>
       <h3>{form.name}</h3>
       <p>{form.description || "No description."}</p>
       <small>{form.questions.length} questions</small>
@@ -312,8 +445,8 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
           <button type="button" className="ws-button" onClick={() => setView({ kind: "edit", isNew: true, form: { ...form, id: uid("form"), name: `${form.name} (copy)`, questions: form.questions.map((q) => ({ ...q, id: uid("q") })) } })}>Customize</button>
         ) : (
           <>
-            <button type="button" className="ws-button" onClick={() => setView({ kind: "edit", isNew: false, form })}>Edit</button>
-            <button type="button" className="ws-button" aria-label={`Delete ${form.name}`} onClick={() => remove(form.id)}>Delete</button>
+            {form.googleFormUrl ? null : <button type="button" className="ws-button" onClick={() => setView({ kind: "edit", isNew: false, form })}>Edit</button>}
+            <button type="button" className="ws-button" aria-label={`Delete ${form.name}`} onClick={() => persist(forms.filter((f) => f.id !== form.id)) || setError("This browser could not delete the form.")}>Delete</button>
           </>
         )}
       </div>
@@ -325,22 +458,43 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
       <header className="field-heading forms-heading">
         <div>
           <h1>Forms</h1>
-          <p>Build any form, fill it by speaking Hindi, then send the answers on WhatsApp or SMS.</p>
+          <p>Paste a Google Form or build your own. Apni Boli fills what it already knows and asks the rest in Hindi.</p>
         </div>
-        <button type="button" className="desk-shimmer" onClick={() => setView({ kind: "edit", isNew: true, form: { id: uid("form"), name: "", description: "", questions: [blankQuestion()] } })}><Icon name="plus" /> New form</button>
+        <button type="button" className="desk-ghost" onClick={() => setView({ kind: "edit", isNew: true, form: { id: uid("form"), name: "", description: "", questions: [blankQuestion()] } })}><Icon name="plus" /> New form</button>
       </header>
-      {error ? <p role="alert">{error}</p> : null}
+      <form className="ws-card forms-import" onSubmit={importLink}>
+        <label htmlFor="gform-link"><strong>Fill a Google Form by voice</strong><span>Paste its link. Apni Boli reads the questions and opens it pre-filled at the end.</span></label>
+        <div>
+          <input id="gform-link" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://forms.gle/…" />
+          <button type="submit" className="desk-shimmer" disabled={importing}>{importing ? "Reading form…" : "Import"}</button>
+        </div>
+        {importNote ? <p role="status" className="forms-notice">{importNote}</p> : null}
+      </form>
+      {error ? <p role="alert" className="forms-error">{error}</p> : null}
       <ul className="forms-grid">
-        <li className="ws-card forms-card">
-          <span className="forms-chip">Built in</span>
-          <h3>Maternal registration</h3>
-          <p>Pregnancy and family planning intake with branching questions and portal sync.</p>
-          <small>15 questions</small>
-          <div className="forms-card-actions"><button type="button" className="desk-shimmer" onClick={onMaternal}><Icon name="mic" /> Fill by voice</button></div>
-        </li>
         {forms.map((f) => card(f, false))}
         {FORM_TEMPLATES.map((f) => card(f, true))}
+        <li className="ws-card forms-card">
+          <span className="forms-chip">Health template</span>
+          <h3>Maternal registration</h3>
+          <p>Optional health intake for ASHA workers, with branching questions and portal sync.</p>
+          <small>Up to 15 questions</small>
+          <div className="forms-card-actions"><button type="button" className="ws-button" onClick={onMaternal}><Icon name="mic" /> Fill by voice</button></div>
+        </li>
       </ul>
+      <section className="ws-card">
+        <h2>Saved people</h2>
+        {people.length ? (
+          <ul className="field-records">
+            {people.map((p) => (
+              <li key={p.id}>
+                <div><strong>{p.label}</strong><small>{Object.keys(p.values).length} details saved · {[p.values.phone?.display, p.values.village?.display].filter(Boolean).join(" · ")}</small></div>
+                <div className="field-actions"><button type="button" className="ws-button" aria-label={`Forget ${p.label}`} onClick={() => { const next = people.filter((x) => x.id !== p.id); if (write(PEOPLE_KEY, next)) setPeople(next); }}>Forget</button></div>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="ws-empty">No one saved yet. Finish a form and choose “Save details for next time”.</p>}
+      </section>
       <section className="ws-card">
         <h2>Recent entries</h2>
         {entries.length ? (

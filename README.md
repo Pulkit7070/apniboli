@@ -120,6 +120,19 @@ returns a reference without retaining the submitted answers.
   the captured mobile number; the worker taps send. Forms and entries are stored
   in this browser. Sending without a tap would need the WhatsApp Business API or
   an SMS gateway, which this prototype does not include.
+- **Google Forms** can be filled by voice: paste a public form link (or its
+  editor link) and Apni Boli reads the questions through `/api/gform`, which only
+  fetches `docs.google.com/forms` and `forms.gle` and refuses redirects to
+  sign-in. At the end it opens the Google Form with every answer pre-filled; the
+  worker checks it and presses Submit. Forms that need sign-in, file upload,
+  grids, or multiple sections of conditional logic are not supported.
+- **Saved people** remember details such as name, mobile, village, district,
+  age and occupation. When a new form starts, choose the person and every
+  matching question is filled from their saved details; only the rest is asked.
+  Details stay in this browser.
+- **Hands-free voice**: each question is read aloud, the microphone opens on its
+  own, and the answer is shown as "You said: ..." before it is saved. Answers
+  that matter (phone numbers, amounts, dates) are read back for a spoken yes.
 - **Daily brief** transcribes a short Hindi question and reads due visits by area.
   Complete an outstanding visit or retry it tomorrow.
 - **Handoffs** captures a short dictated note and tracks assignment,

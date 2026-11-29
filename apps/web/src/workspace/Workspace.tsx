@@ -100,9 +100,9 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
       <header className="desk-hero">
         <p className="desk-kicker"><span className="desk-live-dot" />{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
         <h1>{greeting}. <span>Bolo, hum likh lenge.</span></h1>
-        <p className="desk-sub">Speak in Hindi. Apni Boli fills the record, plans the visit and reads back what is due.</p>
+        <p className="desk-sub">Speak in Hindi. Apni Boli fills any form, Google Forms included, remembers details so nobody repeats them, and reads back what is due.</p>
         <div className="desk-actions">
-          <button type="button" className="desk-shimmer" onClick={() => open("Voice registration")}><Icon name="mic" /> Start voice intake <kbd>V</kbd></button>
+          <button type="button" className="desk-shimmer" onClick={() => open("Forms")}><Icon name="mic" /> Fill a form by voice <kbd>V</kbd></button>
           <button type="button" className="desk-ghost" onClick={() => open("Daily brief")}><Icon name="volume" /> Hear today's brief</button>
         </div>
       </header>
@@ -221,7 +221,7 @@ export function Workspace() {
         focusSearch();
         return;
       }
-      if (!typing && !event.metaKey && !event.ctrlKey && !event.altKey && event.key.toLowerCase() === "v" && !intakeOpen) open("Voice registration");
+      if (!typing && !event.metaKey && !event.ctrlKey && !event.altKey && event.key.toLowerCase() === "v" && !intakeOpen) open("Forms");
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
