@@ -181,6 +181,7 @@ export const API = {
   extract: "/api/extract",
   records: "/api/records",
   health: "/api/health",
+  gform: "/api/gform",
 } as const;
 
 export interface FormEngine {

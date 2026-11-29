@@ -59,6 +59,7 @@ export interface FormQuestion {
   readonly min?: number | undefined;
   readonly max?: number | undefined;
   readonly options?: readonly string[] | undefined;
+  readonly entryId?: string | undefined;
 }
 
 export interface CustomForm {
@@ -66,6 +67,7 @@ export interface CustomForm {
   readonly name: string;
   readonly description: string;
   readonly questions: readonly FormQuestion[];
+  readonly googleFormUrl?: string | undefined;
 }
 
 export type AnswerValue = string | number | boolean;
@@ -187,3 +189,6 @@ export function shareLinks(text: string, phone: string | null): { whatsapp: stri
   };
 }
 
+
+export * from "./profile";
+export * from "./gform";
