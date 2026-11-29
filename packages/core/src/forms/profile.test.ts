@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { googlePrefillUrl, isGoogleFormLink, parseGoogleForm, prefillFromProfile, profileFromAnswers, profileKeyFor, type FormQuestion } from "./index";
+import { formResponseRequest, googlePrefillUrl, isGoogleFormLink, parseGoogleForm, prefillFromProfile, profileFromAnswers, profileKeyFor, type FormQuestion } from "./index";
 
 const q = (en: string, kind: FormQuestion["kind"], extra: Partial<FormQuestion> = {}): FormQuestion => ({ id: en, hi: en, en, kind, confirm: false, ...extra });
 
@@ -66,5 +66,18 @@ describe("Google Form import", () => {
     const params = Object.fromEntries(link!.split("?")[1]!.split("&").map((pair) => pair.split("=").map(decodeURIComponent)));
     expect(link!.startsWith("https://docs.google.com/forms/d/e/1FAIpQLSdExampleFormIdentifier000/viewform?")).toBe(true);
     expect(params).toEqual({ usp: "pp_url", "entry.1001": "रमेश कुमार", "entry.1003": "34", "entry.1005": "Yes" });
+  });
+});
+
+describe("submitting a pre-filled Google Form", () => {
+  it("turns a pre-filled link into a formResponse post", () => {
+    expect(formResponseRequest("https://docs.google.com/forms/d/e/1FAIpQLSdExampleFormIdentifier000/viewform?usp=pp_url&entry.1001=%E0%A4%B0&entry.1005=Yes")).toEqual({
+      action: "https://docs.google.com/forms/d/e/1FAIpQLSdExampleFormIdentifier000/formResponse",
+      body: "entry.1001=%E0%A4%B0&entry.1005=Yes",
+    });
+  });
+  it("refuses anything that is not a pre-filled Google Form link", () => {
+    expect(formResponseRequest("https://example.com/forms/d/e/x/viewform?entry.1=a")).toBeNull();
+    expect(formResponseRequest("https://docs.google.com/forms/d/e/1FAIpQLSdExampleFormIdentifier000/viewform?usp=pp_url")).toBeNull();
   });
 });

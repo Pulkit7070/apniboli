@@ -44,6 +44,22 @@ async function googleForm(link) {
   return [502, { error: "Too many redirects." }];
 }
 
+async function submitForm(prefillUrl) {
+  const match = String(prefillUrl ?? "").match(/^https:\/\/docs\.google\.com\/forms\/d\/e\/([A-Za-z0-9_-]{20,})\/viewform\?(.*)$/);
+  const pairs = match ? (match[2] ?? "").split("&").filter((pair) => /^entry\.\d+=/.test(pair)) : [];
+  if (!match || !pairs.length) return [400, { error: "That is not a pre-filled Google Form link." }];
+  const response = await fetch(`https://docs.google.com/forms/d/e/${match[1]}/formResponse`, {
+    method: "POST",
+    redirect: "manual",
+    headers: { "content-type": "application/x-www-form-urlencoded", "accept-language": "en-IN,en;q=0.9", "user-agent": "Mozilla/5.0 (compatible; ApniBoli/1.0)" },
+    body: pairs.join("&"),
+  });
+  if (response.status !== 200) return [502, { error: response.status >= 300 && response.status < 400 ? "This form needs sign-in, so it can't be submitted from Apni Boli. Open it and submit there." : response.status === 400 ? "Google Forms refused it because a required answer is missing. Open the form to finish it." : `Google Forms answered ${response.status}. Open the form and submit there.` }];
+  const html = await response.text();
+  if (!/Your response has been recorded|freebirdFormviewerViewResponseConfirmationMessage|आपका जवाब/.test(html)) return [502, { error: "Google Forms did not confirm the response. A required answer may be missing; open the form to check." }];
+  return [200, { submitted: true }];
+}
+
 export default async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
 
@@ -53,6 +69,10 @@ export default async function handler(request, response) {
   }
   if (action === "gform" && request.method === "GET") {
     const [status, body] = await googleForm(request.query.url);
+    return response.status(status).json(body);
+  }
+  if (action === "gsubmit" && request.method === "POST") {
+    const [status, body] = await submitForm(request.body?.url);
     return response.status(status).json(body);
   }
   if (action === "tts" && request.method === "POST") {

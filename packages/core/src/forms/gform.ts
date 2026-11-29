@@ -111,3 +111,13 @@ export function googlePrefillUrl(form: CustomForm, answers: Readonly<Record<stri
   }
   return `${form.googleFormUrl}?${params.join("&")}`;
 }
+
+const PREFILL = /^https:\/\/docs\.google\.com\/forms\/d\/e\/([A-Za-z0-9_-]{20,})\/viewform\?(.*)$/;
+
+export function formResponseRequest(prefillUrl: string): { readonly action: string; readonly body: string } | null {
+  const match = prefillUrl.match(PREFILL);
+  if (!match) return null;
+  const pairs = (match[2] ?? "").split("&").filter((pair) => /^entry\.\d+=/.test(pair));
+  if (!pairs.length) return null;
+  return { action: `https://docs.google.com/forms/d/e/${match[1]}/formResponse`, body: pairs.join("&") };
+}

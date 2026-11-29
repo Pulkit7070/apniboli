@@ -182,6 +182,7 @@ export const API = {
   records: "/api/records",
   health: "/api/health",
   gform: "/api/gform",
+  gsubmit: "/api/gsubmit",
 } as const;
 
 export interface FormEngine {
