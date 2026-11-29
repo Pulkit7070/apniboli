@@ -111,6 +111,15 @@ returns a reference without retaining the submitted answers.
 
 ## Field workflows
 
+- **Forms** lets a worker build any form: as many questions as needed, in
+  Hindi and English, with text, number, phone, yes/no, date, or choice answers
+  and optional read-back. Templates cover a ration card survey, a Kisan loan
+  intake, and a kirana shop survey. Each question is asked aloud and answered by
+  voice or typing, parsed on the device (including amounts such as "दो हज़ार
+  पांच सौ"). The filled summary opens in WhatsApp or the SMS app, addressed to
+  the captured mobile number; the worker taps send. Forms and entries are stored
+  in this browser. Sending without a tap would need the WhatsApp Business API or
+  an SMS gateway, which this prototype does not include.
 - **Daily brief** transcribes a short Hindi question and reads due visits by area.
   Complete an outstanding visit or retry it tomorrow.
 - **Handoffs** captures a short dictated note and tracks assignment,

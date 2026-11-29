@@ -77,6 +77,8 @@ const PATHS = {
       <path d="M12 6v6l4 2" />
     </>
   ),
+  layers: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
+  share: <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4m4-4v13" />,
   plus: (
     <>
       <path d="M5 12h14" />

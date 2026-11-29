@@ -13,12 +13,13 @@ import { RegistrationHistory } from "./RegistrationHistory";
 import { WorkspaceSearch, type SearchTarget } from "./WorkspaceSearch";
 import { Account, useAccount } from "./Account";
 import { DailyBrief, Handoffs, ScheduleBuilder } from "./FieldWork";
+import { Forms } from "./Forms";
 import { Marquee, Pipeline, Spotlight, Ticker, VoiceOrb, Wordmark } from "../ui/fx";
 import "./workspace.css";
 import "./desk.css";
 
 const pages = [
-  ["Overview", "overview"], ["Patients", "people"], ["Visits", "calendar"], ["Follow-ups", "clock"],
+  ["Overview", "overview"], ["Forms", "layers"], ["Patients", "people"], ["Visits", "calendar"], ["Follow-ups", "clock"],
   ["Daily brief", "waveform"], ["Handoffs", "record"], ["Schedules", "calendar"],
 ] as const satisfies readonly (readonly [string, IconName])[];
 type Page = (typeof pages)[number][0] | "Voice registration" | "Registration history" | "Insights" | "Device settings" | "Account";
@@ -165,7 +166,8 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
             <button type="button" onClick={() => open("Daily brief")}>Play my brief <Icon name="arrow" /></button>
           </section>
           <Spotlight as="section" className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
-            <h2>Plan and hand off</h2>
+            <h2>Forms, plans and handoffs</h2>
+            <button type="button" onClick={() => open("Forms")}><Icon name="layers" /><span>Build your own form</span><Icon name="arrow" /></button>
             <button type="button" onClick={() => open("Handoffs")}><Icon name="record" /><span>Track a handoff</span><Icon name="arrow" /></button>
             <button type="button" onClick={() => open("Schedules")}><Icon name="calendar" /><span>Build a visit schedule</span><Icon name="arrow" /></button>
           </Spotlight>
@@ -274,6 +276,7 @@ export function Workspace() {
     "Daily brief": <DailyBrief />,
     Handoffs: <Handoffs />,
     Schedules: <ScheduleBuilder />,
+    Forms: <Forms onMaternal={() => open("Voice registration")} />,
     Account: <Account {...account} />,
   }[page];
 
