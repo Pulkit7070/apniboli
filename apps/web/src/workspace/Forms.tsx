@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { findCorrection, parseIdCard, firstPhone, formSummary, googlePrefillUrl, isGoogleFormLink, parseAnswer, parseGoogleForm, prefillFromProfile, profileFromAnswers, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type ProfileValues, type QuestionKind } from "@apniboli/core";
+import { findCorrection, parseIdCard, speechHints, spokenDigits, firstPhone, formSummary, googlePrefillUrl, isGoogleFormLink, parseAnswer, parseGoogleForm, prefillFromProfile, profileFromAnswers, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type ProfileValues, type QuestionKind } from "@apniboli/core";
 import { createSpeaker } from "../audio/speaker";
 import { Icon } from "../ui/icons";
 import { FORM_TEMPLATES } from "./formTemplates";
@@ -184,19 +184,22 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
   const finished = started && index >= form.questions.length;
   const prefillable = people.filter((p) => Object.keys(prefillFromProfile(form.questions, p.values)).length > 0);
 
-  async function ask(text: string, listen: boolean) {
+  const phoneSplit = useRef<{ stage: "first" | "second"; first: string } | null>(null);
+
+  async function ask(text: string, listen: boolean, hints?: { readonly words?: readonly string[] }) {
     const mine = ++turn.current;
     speaker.current ??= createSpeaker();
     speaker.current.stop();
     const spoken = speaker.current.speak({ text, lang: "hi-IN", purpose: "question" }).catch(() => "none");
     await Promise.race([spoken, new Promise((resolve) => setTimeout(resolve, 7000))]);
-    if (listen && mine === turn.current && handsFreeRef.current) void latestDictation.current.record();
+    if (listen && mine === turn.current && handsFreeRef.current) void latestDictation.current.record(hints);
   }
 
   useEffect(() => {
     if (started && question) {
       setHeard("");
-      void ask(question.hi || question.en, true);
+      phoneSplit.current = null;
+      void ask(question.hi || question.en, true, speechHints(question, false));
     }
   }, [index, started]);
   useEffect(() => () => { turn.current++; speaker.current?.stop(); }, []);
@@ -229,8 +232,33 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
       if (yes === false) {
         setPending(null);
         setNotice("Okay, say the answer again.");
-        return void ask(question.hi || question.en, true);
+        return void ask(question.hi || question.en, true, speechHints(question, false));
       }
+    }
+    if (question.kind === "phone" && phoneSplit.current) {
+      const digits = spokenDigits(text);
+      if (phoneSplit.current.stage === "first") {
+        if (digits.length === 5) {
+          phoneSplit.current = { stage: "second", first: digits };
+          setNotice(`First five: ${digits}. Now say the last five.`);
+          return void ask("अब आखिरी पाँच अंक बोलिए।", true, speechHints(question, false));
+        }
+        setNotice(`Heard ${digits.length} digits (${digits || "none"}). Say exactly the first five. For repeated digits, say "double", like डबल आठ.`);
+        return void ask("पहले पाँच अंक फिर से बोलिए। एक जैसे अंक हों तो डबल बोलिए।", true, speechHints(question, false));
+      }
+      if (digits.length !== 5) {
+        setNotice(`Heard ${digits.length} digits (${digits || "none"}). Say exactly the last five. For repeated digits, say "double".`);
+        return void ask("आखिरी पाँच अंक फिर से बोलिए।", true, speechHints(question, false));
+      }
+      const joined = parseAnswer(question, phoneSplit.current.first + digits);
+      phoneSplit.current = null;
+      if (joined.ok) {
+        setPending({ value: joined.value, display: joined.display, heard: text });
+        setNotice("");
+        return void ask(`${joined.display}। क्या यह सही है?`, true);
+      }
+      setNotice("That still wasn't 10 digits. Say the whole number again.");
+      return void ask(question.hi || question.en, true, speechHints(question, false));
     }
     const parsed = parseAnswer(question, text);
     if (!parsed.ok || /(^|\s)(नहीं|नही|गलत|ग़लत|बदलो|change|galat|actually|असल में)(?=[\s,।]|$)/iu.test(text)) {
@@ -242,9 +270,17 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
         return void ask(question.hi || question.en, true);
       }
     }
+    if (!parsed.ok && question.kind === "phone") {
+      const count = spokenDigits(text).length;
+      if (count >= 4 && count <= 9) {
+        phoneSplit.current = { stage: "first", first: "" };
+        setNotice(`Heard only ${count} digits. Say the number in two parts: the first five digits, then the last five. For repeated digits, say "double", like डबल आठ.`);
+        return void ask("नंबर दो हिस्सों में बोलिए। पहले पाँच अंक। एक जैसे अंक हों तो डबल बोलिए।", true, speechHints(question, false));
+      }
+    }
     if (!parsed.ok) {
       setNotice(`Couldn't use that: ${parsed.reason}. Please try again.`);
-      return void (handsFreeRef.current && latestDictation.current.record());
+      return void (handsFreeRef.current && latestDictation.current.record(speechHints(question, false)));
     }
     const answer = { value: parsed.value, display: parsed.display, heard: text };
     if (question.confirm) {
@@ -389,12 +425,12 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
         <h2 lang="hi">{question.hi || question.en}</h2>
         {question.hi && question.en !== question.hi ? <p>{question.en}</p> : null}
         {question.kind === "choice" ? <ol className="forms-options">{(question.options ?? []).map((o) => <li key={o}>{o}</li>)}</ol> : null}
-        <VoiceStage capture={dictation.capture} heard={heard} pending={!!pending} onMic={dictation.capture === "idle" ? () => { turn.current++; speaker.current?.stop(); void dictation.record(); } : dictation.cancel} />
+        <VoiceStage capture={dictation.capture} heard={heard} pending={!!pending} onMic={dictation.capture === "idle" ? () => { turn.current++; speaker.current?.stop(); void dictation.record(speechHints(question, !!pending)); } : dictation.cancel} />
         {pending ? (
           <div className="forms-confirm" role="group" aria-label="Confirm answer">
             <p>Heard <strong>{pending.display}</strong>. Is this correct?</p>
             <button type="button" className="desk-shimmer" onClick={() => { dictation.cancel(); accept(pending); }}>Yes, correct</button>
-            <button type="button" className="desk-ghost" onClick={() => { dictation.cancel(); setPending(null); void ask(question.hi || question.en, true); }}>No, change it</button>
+            <button type="button" className="desk-ghost" onClick={() => { dictation.cancel(); setPending(null); void ask(question.hi || question.en, true, speechHints(question, false)); }}>No, change it</button>
           </div>
         ) : null}
         <p role="status" className="forms-notice">{notice}</p>
@@ -405,13 +441,39 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
         </form>
         <div className="forms-nav">
           <button type="button" className="ws-button" disabled={index === 0} onClick={() => { setPending(null); setIndex(Math.max(0, index - 1)); }}>Back</button>
-          <button type="button" className="ws-button" onClick={() => void ask(question.hi || question.en, true)}><Icon name="volume" /> Repeat</button>
+          <button type="button" className="ws-button" onClick={() => void ask(question.hi || question.en, true, speechHints(question, !!pending))}><Icon name="volume" /> Repeat</button>
           <button type="button" className="ws-button" onClick={() => { setPending(null); setIndex(nextOpen(form, answers, index + 1)); }}>Skip</button>
           <label className="forms-handsfree"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} /> Hands-free</label>
         </div>
       </section>
     </div>
   );
+}
+
+async function cleanPhoto(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(3, Math.max(1, 1800 / bitmap.width));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const px = image.data;
+  const gray = new Uint8ClampedArray(px.length / 4);
+  for (let i = 0; i < gray.length; i++) gray[i] = 0.299 * px[i * 4]! + 0.587 * px[i * 4 + 1]! + 0.114 * px[i * 4 + 2]!;
+  const sorted = Array.from(gray).sort((a, b) => a - b);
+  const lo = sorted[Math.floor(sorted.length * 0.02)] ?? 0;
+  const hi = sorted[Math.floor(sorted.length * 0.98)] ?? 255;
+  const range = Math.max(1, hi - lo);
+  for (let i = 0; i < gray.length; i++) {
+    const v = Math.max(0, Math.min(255, ((gray[i]! - lo) / range) * 255));
+    px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = v;
+  }
+  ctx.putImageData(image, 0, 0);
+  return await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no blob"))), "image/png"));
 }
 
 function IdScan({ onSaved }: { onSaved: () => void }) {
@@ -427,9 +489,11 @@ function IdScan({ onSaved }: { onSaved: () => void }) {
     try {
       const { createWorker } = await import("tesseract.js");
       const worker = await createWorker(["eng", "hin"], 1, { logger: (m: { status: string; progress: number }) => { if (m.status === "recognizing text") setProgress(Math.round(m.progress * 100)); } });
-      const { data } = await worker.recognize(file);
+      const cleaned = await cleanPhoto(file).catch(() => null);
+      const first = parseIdCard((await worker.recognize(cleaned ?? file)).data.text);
+      const second = cleaned && (!first.name || first.age === null || !first.gender) ? parseIdCard((await worker.recognize(file)).data.text) : null;
       await worker.terminate();
-      const card = parseIdCard(data.text);
+      const card = { name: first.name ?? second?.name ?? null, age: first.age ?? second?.age ?? null, gender: first.gender ?? second?.gender ?? null, sawIdNumber: first.sawIdNumber || !!second?.sawIdNumber };
       if (!card.name && !card.age && !card.gender) {
         setState("error");
         setMessage("Couldn't read a name, birth date or gender. Try a sharper photo of the front of the card, flat and in good light.");
@@ -466,7 +530,7 @@ function IdScan({ onSaved }: { onSaved: () => void }) {
       {state === "reading" ? <p role="status" className="forms-notice">Reading the card… {progress}%</p> : null}
       {state === "review" ? (
         <div className="idscan-review">
-          <p className="forms-notice">Check what was read, then save.{draft.sawId ? " The ID number was seen but is not saved." : ""}</p>
+          <p className="forms-notice">{!draft.name || !draft.age || !draft.gender ? `Couldn't read ${[!draft.name && "the name", !draft.age && "the age", !draft.gender && "the gender"].filter(Boolean).join(" or ")}. Type it in, or retake the photo flat and in good light. ` : "Check what was read, then save. "}{draft.sawId ? "The ID number was seen but is not saved." : ""}</p>
           <label>Name<input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
           <label>Age<input inputMode="numeric" value={draft.age} onChange={(e) => setDraft({ ...draft, age: e.target.value })} /></label>
           <label>Gender<select value={draft.gender} onChange={(e) => setDraft({ ...draft, gender: e.target.value })}><option value="">Not read</option><option>Male</option><option>Female</option></select></label>

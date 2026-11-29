@@ -19,7 +19,7 @@ export function useHindiDictation(onTranscript: (text: string) => void) {
 
   useEffect(() => stopCapture, []);
 
-  async function record() {
+  async function record(hints?: { readonly words?: readonly string[] }) {
     if (active.current) return;
     const recording: Recording = { voice: createVoiceIO() };
     active.current = recording;
@@ -37,7 +37,7 @@ export function useHindiDictation(onTranscript: (text: string) => void) {
             await recording.voice.stop();
             if (active.current !== recording) return;
             transcriber.current ??= createOfflineTranscriber();
-            const { text } = await transcriber.current.transcribe(audio, rate);
+            const { text } = await transcriber.current.transcribe(audio, rate, hints);
             if (active.current !== recording) return;
             const transcript = text.trim();
             active.current = null;

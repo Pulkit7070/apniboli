@@ -1,10 +1,10 @@
 {
  "overall": {
   "clips": 120,
-  "sttExact": 73.3,
+  "sttExact": 84.2,
   "dictation": 20,
-  "apniBoli": 91.7,
-  "apniBoliRejected": 7,
+  "apniBoli": 93.3,
+  "apniBoliRejected": 5,
   "apniBoliReadBack": 3,
   "apniBoliSilentWrong": 0,
   "dictationNeedsFix": 96
@@ -52,10 +52,10 @@
   },
   "phone": {
    "clips": 18,
-   "sttExact": 0,
+   "sttExact": 72.2,
    "dictation": 0,
-   "apniBoli": 61.1,
-   "apniBoliRejected": 7,
+   "apniBoli": 72.2,
+   "apniBoliRejected": 5,
    "apniBoliReadBack": 0,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 18
@@ -74,7 +74,7 @@
  "byVariant": {
   "clean": {
    "clips": 40,
-   "sttExact": 75,
+   "sttExact": 87.5,
    "dictation": 20,
    "apniBoli": 95,
    "apniBoliRejected": 1,
@@ -84,20 +84,20 @@
   },
   "fast": {
    "clips": 40,
-   "sttExact": 70,
+   "sttExact": 75,
    "dictation": 20,
-   "apniBoli": 85,
-   "apniBoliRejected": 5,
+   "apniBoli": 87.5,
+   "apniBoliRejected": 4,
    "apniBoliReadBack": 1,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 32
   },
   "noisy": {
    "clips": 40,
-   "sttExact": 75,
+   "sttExact": 90,
    "dictation": 20,
-   "apniBoli": 95,
-   "apniBoliRejected": 1,
+   "apniBoli": 97.5,
+   "apniBoliRejected": 0,
    "apniBoliReadBack": 1,
    "apniBoliSilentWrong": 0,
    "dictationNeedsFix": 32
@@ -113,7 +113,7 @@
   "apniBoliSilentWrong": 0,
   "dictationNeedsFix": 12
  },
- "medianMs": 862,
+ "medianMs": 398,
  "apniBoliMisses": [
   {
    "id": "age4",
@@ -137,43 +137,31 @@
    "id": "phone1",
    "variant": "fast",
    "said": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "नौ सात छः पाँच चार तीन दो एक शून्य"
-  },
-  {
-   "id": "phone2",
-   "variant": "fast",
-   "said": "मेरा नंबर है नौ आठ सात छह पाँच, चार तीन दो एक शून्य",
-   "heard": "मेरा नंबर नौ आठ सात छः चार तीन दो एक शून्य"
+   "heard": "नौ सात छह पाँच चार तीन दो एक शून्य"
   },
   {
    "id": "phone4",
    "variant": "fast",
    "said": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
-   "heard": "डबल सात छः पाँच चार तीन दो एक"
+   "heard": "डबल नौ सात छह पाँच चार तीन दो एक"
   },
   {
    "id": "phone5",
    "variant": "fast",
    "said": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "सात छः पाँच चार तीन दो एक शून्य"
+   "heard": "आठ सात पाँच चार तीन दो एक शून्य"
   },
   {
    "id": "phone6",
    "variant": "clean",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन नौ दो आठ एक साथ चार पाँच शून्य"
+   "heard": "तीन नौ दो आठ एक सात चार पाँच शून्य"
   },
   {
    "id": "phone6",
    "variant": "fast",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन न तो आप एक साथ चार पाँच शून्य"
-  },
-  {
-   "id": "phone6",
-   "variant": "noisy",
-   "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन नौ दो आठ एक साथ चार पाँच शून्य"
+   "heard": "तीन नौ दो आठ एक सात चार पाँच शून्य"
   }
  ],
  "rows": [
@@ -188,7 +176,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 853,
+   "ms": 540,
    "offline": false
   },
   {
@@ -202,7 +190,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 771,
+   "ms": 425,
    "offline": false
   },
   {
@@ -216,7 +204,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 883,
+   "ms": 441,
    "offline": false
   },
   {
@@ -230,7 +218,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 873,
+   "ms": 434,
    "offline": false
   },
   {
@@ -244,7 +232,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 849,
+   "ms": 412,
    "offline": false
   },
   {
@@ -258,7 +246,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 899,
+   "ms": 438,
    "offline": false
   },
   {
@@ -272,7 +260,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 701,
+   "ms": 346,
    "offline": false
   },
   {
@@ -286,7 +274,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 695,
+   "ms": 347,
    "offline": false
   },
   {
@@ -300,7 +288,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 677,
+   "ms": 337,
    "offline": false
   },
   {
@@ -314,7 +302,7 @@
    "apniBoli": false,
    "apniBoliOutcome": "read-back",
    "dictationOutcome": "silent",
-   "ms": 811,
+   "ms": 403,
    "offline": false
   },
   {
@@ -328,7 +316,7 @@
    "apniBoli": false,
    "apniBoliOutcome": "read-back",
    "dictationOutcome": "silent",
-   "ms": 785,
+   "ms": 383,
    "offline": false
   },
   {
@@ -342,7 +330,7 @@
    "apniBoli": false,
    "apniBoliOutcome": "read-back",
    "dictationOutcome": "silent",
-   "ms": 867,
+   "ms": 438,
    "offline": false
   },
   {
@@ -356,7 +344,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 738,
+   "ms": 366,
    "offline": false
   },
   {
@@ -370,7 +358,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 694,
+   "ms": 348,
    "offline": false
   },
   {
@@ -384,7 +372,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 731,
+   "ms": 363,
    "offline": false
   },
   {
@@ -398,7 +386,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 955,
+   "ms": 459,
    "offline": false
   },
   {
@@ -412,7 +400,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 917,
+   "ms": 441,
    "offline": false
   },
   {
@@ -426,7 +414,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 978,
+   "ms": 477,
    "offline": false
   },
   {
@@ -440,7 +428,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 897,
+   "ms": 442,
    "offline": false
   },
   {
@@ -454,7 +442,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 827,
+   "ms": 407,
    "offline": false
   },
   {
@@ -468,7 +456,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 891,
+   "ms": 442,
    "offline": false
   },
   {
@@ -482,7 +470,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 885,
+   "ms": 430,
    "offline": false
   },
   {
@@ -496,7 +484,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 836,
+   "ms": 409,
    "offline": false
   },
   {
@@ -510,7 +498,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 875,
+   "ms": 433,
    "offline": false
   },
   {
@@ -524,7 +512,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 845,
+   "ms": 418,
    "offline": false
   },
   {
@@ -538,7 +526,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 985,
+   "ms": 406,
    "offline": false
   },
   {
@@ -552,7 +540,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1389,
+   "ms": 464,
    "offline": false
   },
   {
@@ -566,7 +554,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 996,
+   "ms": 408,
    "offline": false
   },
   {
@@ -580,7 +568,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 768,
+   "ms": 387,
    "offline": false
   },
   {
@@ -594,7 +582,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 898,
+   "ms": 421,
    "offline": false
   },
   {
@@ -608,7 +596,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1157,
+   "ms": 525,
    "offline": false
   },
   {
@@ -622,7 +610,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1019,
+   "ms": 479,
    "offline": false
   },
   {
@@ -636,7 +624,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1113,
+   "ms": 511,
    "offline": false
   },
   {
@@ -650,7 +638,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 814,
+   "ms": 391,
    "offline": false
   },
   {
@@ -664,7 +652,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 835,
+   "ms": 394,
    "offline": false
   },
   {
@@ -678,7 +666,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 880,
+   "ms": 420,
    "offline": false
   },
   {
@@ -692,7 +680,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 778,
+   "ms": 378,
    "offline": false
   },
   {
@@ -706,7 +694,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 788,
+   "ms": 376,
    "offline": false
   },
   {
@@ -720,7 +708,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 777,
+   "ms": 384,
    "offline": false
   },
   {
@@ -734,7 +722,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1010,
+   "ms": 491,
    "offline": false
   },
   {
@@ -748,7 +736,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 977,
+   "ms": 493,
    "offline": false
   },
   {
@@ -762,7 +750,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 964,
+   "ms": 462,
    "offline": false
   },
   {
@@ -776,7 +764,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 696,
+   "ms": 332,
    "offline": false
   },
   {
@@ -790,7 +778,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 673,
+   "ms": 331,
    "offline": false
   },
   {
@@ -804,7 +792,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 715,
+   "ms": 357,
    "offline": false
   },
   {
@@ -818,7 +806,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 611,
+   "ms": 307,
    "offline": false
   },
   {
@@ -832,7 +820,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 708,
+   "ms": 337,
    "offline": false
   },
   {
@@ -846,7 +834,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 648,
+   "ms": 303,
    "offline": false
   },
   {
@@ -860,7 +848,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 790,
+   "ms": 387,
    "offline": false
   },
   {
@@ -874,7 +862,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 850,
+   "ms": 391,
    "offline": false
   },
   {
@@ -888,7 +876,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 851,
+   "ms": 409,
    "offline": false
   },
   {
@@ -902,7 +890,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1277,
+   "ms": 615,
    "offline": false
   },
   {
@@ -916,7 +904,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1279,
+   "ms": 612,
    "offline": false
   },
   {
@@ -930,7 +918,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1364,
+   "ms": 611,
    "offline": false
   },
   {
@@ -944,7 +932,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 851,
+   "ms": 392,
    "offline": false
   },
   {
@@ -958,7 +946,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 877,
+   "ms": 410,
    "offline": false
   },
   {
@@ -972,7 +960,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 945,
+   "ms": 440,
    "offline": false
   },
   {
@@ -986,7 +974,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 1079,
+   "ms": 468,
    "offline": false
   },
   {
@@ -1000,7 +988,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 928,
+   "ms": 442,
    "offline": false
   },
   {
@@ -1014,7 +1002,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 917,
+   "ms": 469,
    "offline": false
   },
   {
@@ -1028,7 +1016,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 836,
+   "ms": 403,
    "offline": false
   },
   {
@@ -1042,7 +1030,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 862,
+   "ms": 405,
    "offline": false
   },
   {
@@ -1056,7 +1044,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 916,
+   "ms": 437,
    "offline": false
   },
   {
@@ -1070,7 +1058,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 1124,
+   "ms": 674,
    "offline": false
   },
   {
@@ -1084,7 +1072,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 994,
+   "ms": 471,
    "offline": false
   },
   {
@@ -1098,7 +1086,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 1077,
+   "ms": 536,
    "offline": false
   },
   {
@@ -1112,7 +1100,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 703,
+   "ms": 346,
    "offline": false
   },
   {
@@ -1126,7 +1114,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 694,
+   "ms": 351,
    "offline": false
   },
   {
@@ -1140,7 +1128,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 706,
+   "ms": 354,
    "offline": false
   },
   {
@@ -1154,7 +1142,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 684,
+   "ms": 371,
    "offline": false
   },
   {
@@ -1168,7 +1156,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 697,
+   "ms": 346,
    "offline": false
   },
   {
@@ -1182,7 +1170,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 714,
+   "ms": 344,
    "offline": false
   },
   {
@@ -1196,7 +1184,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 749,
+   "ms": 376,
    "offline": false
   },
   {
@@ -1210,7 +1198,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 762,
+   "ms": 374,
    "offline": false
   },
   {
@@ -1224,7 +1212,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 780,
+   "ms": 379,
    "offline": false
   },
   {
@@ -1232,13 +1220,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1619,
+   "ms": 353,
    "offline": false
   },
   {
@@ -1246,13 +1234,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "नौ सात छः पाँच चार तीन दो एक शून्य",
+   "heard": "नौ सात छह पाँच चार तीन दो एक शून्य",
    "sttExact": false,
    "dictation": false,
    "apniBoli": false,
    "apniBoliOutcome": "rejected",
    "dictationOutcome": "silent",
-   "ms": 1689,
+   "ms": 296,
    "offline": false
   },
   {
@@ -1260,13 +1248,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1618,
+   "ms": 356,
    "offline": false
   },
   {
@@ -1274,13 +1262,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "मेरा नंबर है नौ आठ सात छह पाँच, चार तीन दो एक शून्य",
-   "heard": "मेरा नंबर है नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "मेरा नंबर है नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1948,
+   "ms": 430,
    "offline": false
   },
   {
@@ -1288,13 +1276,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "मेरा नंबर है नौ आठ सात छह पाँच, चार तीन दो एक शून्य",
-   "heard": "मेरा नंबर नौ आठ सात छः चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "मेरा नंबर है नौ आठ सात छह पांच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
-   "apniBoli": false,
-   "apniBoliOutcome": "rejected",
+   "apniBoli": true,
+   "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1892,
+   "ms": 375,
    "offline": false
   },
   {
@@ -1302,13 +1290,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "मेरा नंबर है नौ आठ सात छह पाँच, चार तीन दो एक शून्य",
-   "heard": "मेरा नंबर है नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "मेरा नंबर है नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1853,
+   "ms": 430,
    "offline": false
   },
   {
@@ -1316,13 +1304,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
-   "heard": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-   "sttExact": false,
+   "heard": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1449,
+   "ms": 387,
    "offline": false
   },
   {
@@ -1330,13 +1318,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
-   "heard": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-   "sttExact": false,
+   "heard": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1268,
+   "ms": 334,
    "offline": false
   },
   {
@@ -1344,13 +1332,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
-   "heard": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-   "sttExact": false,
+   "heard": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1453,
+   "ms": 392,
    "offline": false
   },
   {
@@ -1358,13 +1346,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
-   "heard": "डबल नौ आठ सात छः पाँच चार तीन दो एक",
-   "sttExact": false,
+   "heard": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 2048,
+   "ms": 345,
    "offline": false
   },
   {
@@ -1372,13 +1360,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
-   "heard": "डबल सात छः पाँच चार तीन दो एक",
+   "heard": "डबल नौ सात छह पाँच चार तीन दो एक",
    "sttExact": false,
    "dictation": false,
    "apniBoli": false,
    "apniBoliOutcome": "rejected",
    "dictationOutcome": "silent",
-   "ms": 1538,
+   "ms": 300,
    "offline": false
   },
   {
@@ -1386,13 +1374,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
-   "heard": "डबल नौ आठ सात छः पाँच चार तीन दो एक",
-   "sttExact": false,
+   "heard": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1642,
+   "ms": 354,
    "offline": false
   },
   {
@@ -1400,13 +1388,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "आठ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1549,
+   "ms": 376,
    "offline": false
   },
   {
@@ -1414,13 +1402,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "सात छः पाँच चार तीन दो एक शून्य",
+   "heard": "आठ सात पाँच चार तीन दो एक शून्य",
    "sttExact": false,
    "dictation": false,
    "apniBoli": false,
    "apniBoliOutcome": "rejected",
    "dictationOutcome": "silent",
-   "ms": 1699,
+   "ms": 344,
    "offline": false
   },
   {
@@ -1428,13 +1416,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
-   "heard": "आठ आठ सात छः पाँच चार तीन दो एक शून्य",
-   "sttExact": false,
+   "heard": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
+   "sttExact": true,
    "dictation": false,
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1674,
+   "ms": 374,
    "offline": false
   },
   {
@@ -1442,13 +1430,13 @@
    "variant": "clean",
    "kind": "phone",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन नौ दो आठ एक साथ चार पाँच शून्य",
+   "heard": "तीन नौ दो आठ एक सात चार पाँच शून्य",
    "sttExact": false,
    "dictation": false,
    "apniBoli": false,
    "apniBoliOutcome": "rejected",
    "dictationOutcome": "silent",
-   "ms": 1594,
+   "ms": 355,
    "offline": false
   },
   {
@@ -1456,13 +1444,13 @@
    "variant": "fast",
    "kind": "phone",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन न तो आप एक साथ चार पाँच शून्य",
+   "heard": "तीन नौ दो आठ एक सात चार पाँच शून्य",
    "sttExact": false,
    "dictation": false,
    "apniBoli": false,
    "apniBoliOutcome": "rejected",
    "dictationOutcome": "silent",
-   "ms": 1594,
+   "ms": 301,
    "offline": false
   },
   {
@@ -1470,13 +1458,13 @@
    "variant": "noisy",
    "kind": "phone",
    "said": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
-   "heard": "तीन नौ दो आठ एक साथ चार पाँच शून्य",
-   "sttExact": false,
+   "heard": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
+   "sttExact": true,
    "dictation": false,
-   "apniBoli": false,
-   "apniBoliOutcome": "rejected",
+   "apniBoli": true,
+   "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1660,
+   "ms": 354,
    "offline": false
   },
   {
@@ -1490,7 +1478,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 837,
+   "ms": 454,
    "offline": false
   },
   {
@@ -1504,7 +1492,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 781,
+   "ms": 401,
    "offline": false
   },
   {
@@ -1518,7 +1506,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 810,
+   "ms": 418,
    "offline": false
   },
   {
@@ -1532,7 +1520,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 862,
+   "ms": 452,
    "offline": false
   },
   {
@@ -1546,7 +1534,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 797,
+   "ms": 405,
    "offline": false
   },
   {
@@ -1560,7 +1548,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 807,
+   "ms": 417,
    "offline": false
   },
   {
@@ -1574,7 +1562,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 846,
+   "ms": 420,
    "offline": false
   },
   {
@@ -1588,7 +1576,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 828,
+   "ms": 398,
    "offline": false
   },
   {
@@ -1602,7 +1590,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "correct",
-   "ms": 930,
+   "ms": 425,
    "offline": false
   },
   {
@@ -1616,7 +1604,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 722,
+   "ms": 358,
    "offline": false
   },
   {
@@ -1630,7 +1618,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 742,
+   "ms": 368,
    "offline": false
   },
   {
@@ -1644,7 +1632,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 766,
+   "ms": 379,
    "offline": false
   },
   {
@@ -1658,7 +1646,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 947,
+   "ms": 449,
    "offline": false
   },
   {
@@ -1672,7 +1660,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 958,
+   "ms": 445,
    "offline": false
   },
   {
@@ -1686,7 +1674,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 979,
+   "ms": 459,
    "offline": false
   },
   {
@@ -1700,7 +1688,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 710,
+   "ms": 351,
    "offline": true
   },
   {
@@ -1714,7 +1702,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 720,
+   "ms": 350,
    "offline": true
   },
   {
@@ -1728,7 +1716,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 737,
+   "ms": 358,
    "offline": true
   },
   {
@@ -1742,7 +1730,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 748,
+   "ms": 362,
    "offline": true
   },
   {
@@ -1756,7 +1744,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 670,
+   "ms": 341,
    "offline": true
   },
   {
@@ -1770,7 +1758,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 703,
+   "ms": 351,
    "offline": true
   },
   {
@@ -1784,7 +1772,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 818,
+   "ms": 403,
    "offline": true
   },
   {
@@ -1798,7 +1786,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 780,
+   "ms": 378,
    "offline": true
   },
   {
@@ -1812,7 +1800,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 921,
+   "ms": 423,
    "offline": true
   },
   {
@@ -1826,7 +1814,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 1447,
+   "ms": 368,
    "offline": true
   },
   {
@@ -1840,7 +1828,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 772,
+   "ms": 371,
    "offline": true
   },
   {
@@ -1854,7 +1842,7 @@
    "apniBoli": true,
    "apniBoliOutcome": "correct",
    "dictationOutcome": "silent",
-   "ms": 961,
+   "ms": 382,
    "offline": true
   }
  ]

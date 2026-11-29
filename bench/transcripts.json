@@ -3,840 +3,840 @@
   "clip": "age1-clean.wav",
   "offline": false,
   "text": "बयालीस साल",
-  "ms": 853,
+  "ms": 540,
   "seconds": 2.7
  },
  {
   "clip": "age1-fast.wav",
   "offline": false,
   "text": "बयालीस साल",
-  "ms": 771,
+  "ms": 425,
   "seconds": 2.45
  },
  {
   "clip": "age1-noisy.wav",
   "offline": false,
   "text": "बयालीस साल",
-  "ms": 883,
+  "ms": 441,
   "seconds": 2.7
  },
  {
   "clip": "age2-clean.wav",
   "offline": false,
   "text": "मेरी उम्र पैंतीस है",
-  "ms": 873,
+  "ms": 434,
   "seconds": 3.22
  },
  {
   "clip": "age2-fast.wav",
   "offline": false,
   "text": "मेरी उम्र पैंतीस है",
-  "ms": 849,
+  "ms": 412,
   "seconds": 2.85
  },
  {
   "clip": "age2-noisy.wav",
   "offline": false,
   "text": "मेरी उम्र पैंतीस है",
-  "ms": 899,
+  "ms": 438,
   "seconds": 3.22
  },
  {
   "clip": "age3-clean.wav",
   "offline": false,
   "text": "अट्ठाईस",
-  "ms": 701,
+  "ms": 346,
   "seconds": 2.33
  },
  {
   "clip": "age3-fast.wav",
   "offline": false,
   "text": "अट्ठाईस",
-  "ms": 695,
+  "ms": 347,
   "seconds": 2.16
  },
  {
   "clip": "age3-noisy.wav",
   "offline": false,
   "text": "अट्ठाईस",
-  "ms": 677,
+  "ms": 337,
   "seconds": 2.33
  },
  {
   "clip": "age4-clean.wav",
   "offline": false,
   "text": "सात साल",
-  "ms": 811,
+  "ms": 403,
   "seconds": 2.51
  },
  {
   "clip": "age4-fast.wav",
   "offline": false,
   "text": "सात साल",
-  "ms": 785,
+  "ms": 383,
   "seconds": 2.31
  },
  {
   "clip": "age4-noisy.wav",
   "offline": false,
   "text": "सात साल",
-  "ms": 867,
+  "ms": 438,
   "seconds": 2.51
  },
  {
   "clip": "age5-clean.wav",
   "offline": false,
   "text": "उन्नीस",
-  "ms": 738,
+  "ms": 366,
   "seconds": 2.29
  },
  {
   "clip": "age5-fast.wav",
   "offline": false,
   "text": "उन्नीस",
-  "ms": 694,
+  "ms": 348,
   "seconds": 2.13
  },
  {
   "clip": "age5-noisy.wav",
   "offline": false,
   "text": "उन्नीस",
-  "ms": 731,
+  "ms": 363,
   "seconds": 2.29
  },
  {
   "clip": "age6-clean.wav",
   "offline": false,
   "text": "पचपन साल का हूँ",
-  "ms": 955,
+  "ms": 459,
   "seconds": 2.87
  },
  {
   "clip": "age6-fast.wav",
   "offline": false,
   "text": "पचपन साल का हूँ",
-  "ms": 917,
+  "ms": 441,
   "seconds": 2.58
  },
  {
   "clip": "age6-noisy.wav",
   "offline": false,
   "text": "पचपन साल का हूँ",
-  "ms": 978,
+  "ms": 477,
   "seconds": 2.87
  },
  {
   "clip": "amt1-clean.wav",
   "offline": false,
   "text": "पचास हजार",
-  "ms": 897,
+  "ms": 442,
   "seconds": 2.77
  },
  {
   "clip": "amt1-fast.wav",
   "offline": false,
   "text": "पचास हजार",
-  "ms": 827,
+  "ms": 407,
   "seconds": 2.5
  },
  {
   "clip": "amt1-noisy.wav",
   "offline": false,
   "text": "पचास हजार",
-  "ms": 891,
+  "ms": 442,
   "seconds": 2.77
  },
  {
   "clip": "amt2-clean.wav",
   "offline": false,
   "text": "दो हज़ार पाँच सौ",
-  "ms": 885,
+  "ms": 430,
   "seconds": 3.08
  },
  {
   "clip": "amt2-fast.wav",
   "offline": false,
   "text": "दो हज़ार पाँच सौ",
-  "ms": 836,
+  "ms": 409,
   "seconds": 2.75
  },
  {
   "clip": "amt2-noisy.wav",
   "offline": false,
   "text": "दो हज़ार पाँच सौ",
-  "ms": 875,
+  "ms": 433,
   "seconds": 3.08
  },
  {
   "clip": "amt3-clean.wav",
   "offline": false,
   "text": "डेढ़ लाख",
-  "ms": 845,
+  "ms": 418,
   "seconds": 2.51
  },
  {
   "clip": "amt3-fast.wav",
   "offline": false,
   "text": "डेढ़ लाख",
-  "ms": 985,
+  "ms": 406,
   "seconds": 2.31
  },
  {
   "clip": "amt3-noisy.wav",
   "offline": false,
   "text": "डेढ़ लाख",
-  "ms": 1389,
+  "ms": 464,
   "seconds": 2.51
  },
  {
   "clip": "amt4-clean.wav",
   "offline": false,
   "text": "तीन लाख रुपए",
-  "ms": 996,
+  "ms": 408,
   "seconds": 2.69
  },
  {
   "clip": "amt4-fast.wav",
   "offline": false,
   "text": "तीन लाख रुपए",
-  "ms": 768,
+  "ms": 387,
   "seconds": 2.44
  },
  {
   "clip": "amt4-noisy.wav",
   "offline": false,
   "text": "तीन लाख रुपए",
-  "ms": 898,
+  "ms": 421,
   "seconds": 2.69
  },
  {
   "clip": "amt5-clean.wav",
   "offline": false,
   "text": "बारह हजार",
-  "ms": 1157,
+  "ms": 525,
   "seconds": 2.71
  },
  {
   "clip": "amt5-fast.wav",
   "offline": false,
   "text": "बारह हजार",
-  "ms": 1019,
+  "ms": 479,
   "seconds": 2.46
  },
  {
   "clip": "amt5-noisy.wav",
   "offline": false,
   "text": "बारह हजार",
-  "ms": 1113,
+  "ms": 511,
   "seconds": 2.71
  },
  {
   "clip": "amt6-clean.wav",
   "offline": false,
   "text": "पाँच सौ रुपए",
-  "ms": 814,
+  "ms": 391,
   "seconds": 2.66
  },
  {
   "clip": "amt6-fast.wav",
   "offline": false,
   "text": "पाँच सौ रुपए",
-  "ms": 835,
+  "ms": 394,
   "seconds": 2.42
  },
  {
   "clip": "amt6-noisy.wav",
   "offline": false,
   "text": "पाँच सौ रुपए",
-  "ms": 880,
+  "ms": 420,
   "seconds": 2.66
  },
  {
   "clip": "crop1-clean.wav",
   "offline": false,
   "text": "धान",
-  "ms": 778,
+  "ms": 378,
   "seconds": 2.22
  },
  {
   "clip": "crop1-fast.wav",
   "offline": false,
   "text": "धान",
-  "ms": 788,
+  "ms": 376,
   "seconds": 2.09
  },
  {
   "clip": "crop1-noisy.wav",
   "offline": false,
   "text": "धान",
-  "ms": 777,
+  "ms": 384,
   "seconds": 2.22
  },
  {
   "clip": "crop2-clean.wav",
   "offline": false,
   "text": "हम गेहूं उगाते हैं",
-  "ms": 1010,
+  "ms": 491,
   "seconds": 3.12
  },
  {
   "clip": "crop2-fast.wav",
   "offline": false,
   "text": "हम गेहूं को गाते हैं",
-  "ms": 977,
+  "ms": 493,
   "seconds": 2.78
  },
  {
   "clip": "crop2-noisy.wav",
   "offline": false,
   "text": "हम गेहूं उगाते हैं",
-  "ms": 964,
+  "ms": 462,
   "seconds": 3.12
  },
  {
   "clip": "crop3-clean.wav",
   "offline": false,
   "text": "गन्ना",
-  "ms": 696,
+  "ms": 332,
   "seconds": 2.17
  },
  {
   "clip": "crop3-fast.wav",
   "offline": false,
   "text": "गन्ना",
-  "ms": 673,
+  "ms": 331,
   "seconds": 2.04
  },
  {
   "clip": "crop3-noisy.wav",
   "offline": false,
   "text": "गन्ना",
-  "ms": 715,
+  "ms": 357,
   "seconds": 2.17
  },
  {
   "clip": "date1-clean.wav",
   "offline": false,
   "text": "आज",
-  "ms": 611,
+  "ms": 307,
   "seconds": 2.09
  },
  {
   "clip": "date1-fast.wav",
   "offline": false,
   "text": "आज",
-  "ms": 708,
+  "ms": 337,
   "seconds": 1.98
  },
  {
   "clip": "date1-noisy.wav",
   "offline": false,
   "text": "आज",
-  "ms": 648,
+  "ms": 303,
   "seconds": 2.09
  },
  {
   "clip": "land1-clean.wav",
   "offline": false,
   "text": "पाँच बीघा",
-  "ms": 790,
+  "ms": 387,
   "seconds": 2.53
  },
  {
   "clip": "land1-fast.wav",
   "offline": false,
   "text": "पाँच दिखा",
-  "ms": 850,
+  "ms": 391,
   "seconds": 2.32
  },
  {
   "clip": "land1-noisy.wav",
   "offline": false,
   "text": "पाँच भी था",
-  "ms": 851,
+  "ms": 409,
   "seconds": 2.53
  },
  {
   "clip": "land2-clean.wav",
   "offline": false,
   "text": "बारह बीघा जमीन",
-  "ms": 1277,
+  "ms": 615,
   "seconds": 3.03
  },
  {
   "clip": "land2-fast.wav",
   "offline": false,
   "text": "बारह बीघा जमीन",
-  "ms": 1279,
+  "ms": 612,
   "seconds": 2.71
  },
  {
   "clip": "land2-noisy.wav",
   "offline": false,
   "text": "बारह बीघा जमीन",
-  "ms": 1364,
+  "ms": 611,
   "seconds": 3.03
  },
  {
   "clip": "land3-clean.wav",
   "offline": false,
   "text": "ढाई बीघा",
-  "ms": 851,
+  "ms": 392,
   "seconds": 2.57
  },
  {
   "clip": "land3-fast.wav",
   "offline": false,
   "text": "ढाई बीघा",
-  "ms": 877,
+  "ms": 410,
   "seconds": 2.34
  },
  {
   "clip": "land3-noisy.wav",
   "offline": false,
   "text": "ढाई बीघा",
-  "ms": 945,
+  "ms": 440,
   "seconds": 2.57
  },
  {
   "clip": "name1-clean.wav",
   "offline": false,
   "text": "रमेश कुमार",
-  "ms": 1079,
+  "ms": 468,
   "seconds": 2.71
  },
  {
   "clip": "name1-fast.wav",
   "offline": false,
   "text": "रमेश कुमार",
-  "ms": 928,
+  "ms": 442,
   "seconds": 2.46
  },
  {
   "clip": "name1-noisy.wav",
   "offline": false,
   "text": "रमेश कुमार",
-  "ms": 917,
+  "ms": 469,
   "seconds": 2.71
  },
  {
   "clip": "name2-clean.wav",
   "offline": false,
   "text": "सुनीता देवी",
-  "ms": 836,
+  "ms": 403,
   "seconds": 2.67
  },
  {
   "clip": "name2-fast.wav",
   "offline": false,
   "text": "सुनीता देवी",
-  "ms": 862,
+  "ms": 405,
   "seconds": 2.42
  },
  {
   "clip": "name2-noisy.wav",
   "offline": false,
   "text": "सुनीता देवी",
-  "ms": 916,
+  "ms": 437,
   "seconds": 2.67
  },
  {
   "clip": "name3-clean.wav",
   "offline": false,
   "text": "राजेश यादव",
-  "ms": 1124,
+  "ms": 674,
   "seconds": 2.73
  },
  {
   "clip": "name3-fast.wav",
   "offline": false,
   "text": "राजेश यादव",
-  "ms": 994,
+  "ms": 471,
   "seconds": 2.47
  },
  {
   "clip": "name3-noisy.wav",
   "offline": false,
   "text": "राजेश यादव",
-  "ms": 1077,
+  "ms": 536,
   "seconds": 2.73
  },
  {
   "clip": "occ1-clean.wav",
   "offline": false,
   "text": "एक",
-  "ms": 703,
+  "ms": 346,
   "seconds": 2.05
  },
  {
   "clip": "occ1-fast.wav",
   "offline": false,
   "text": "एक",
-  "ms": 694,
+  "ms": 351,
   "seconds": 1.95
  },
  {
   "clip": "occ1-noisy.wav",
   "offline": false,
   "text": "एक",
-  "ms": 706,
+  "ms": 354,
   "seconds": 2.05
  },
  {
   "clip": "occ2-clean.wav",
   "offline": false,
   "text": "दो",
-  "ms": 684,
+  "ms": 371,
   "seconds": 2.05
  },
  {
   "clip": "occ2-fast.wav",
   "offline": false,
   "text": "दो",
-  "ms": 697,
+  "ms": 346,
   "seconds": 1.95
  },
  {
   "clip": "occ2-noisy.wav",
   "offline": false,
   "text": "दो",
-  "ms": 714,
+  "ms": 344,
   "seconds": 2.05
  },
  {
   "clip": "occ3-clean.wav",
   "offline": false,
   "text": "तीन नंबर",
-  "ms": 749,
+  "ms": 376,
   "seconds": 2.41
  },
  {
   "clip": "occ3-fast.wav",
   "offline": false,
   "text": "तीन नंबर",
-  "ms": 762,
+  "ms": 374,
   "seconds": 2.23
  },
  {
   "clip": "occ3-noisy.wav",
   "offline": false,
   "text": "तीन नंबर",
-  "ms": 780,
+  "ms": 379,
   "seconds": 2.41
  },
  {
   "clip": "phone1-clean.wav",
   "offline": false,
-  "text": "नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1619,
+  "text": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 353,
   "seconds": 4.67
  },
  {
   "clip": "phone1-fast.wav",
   "offline": false,
-  "text": "नौ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1689,
+  "text": "नौ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 296,
   "seconds": 3.98
  },
  {
   "clip": "phone1-noisy.wav",
   "offline": false,
-  "text": "नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1618,
+  "text": "नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 356,
   "seconds": 4.67
  },
  {
   "clip": "phone2-clean.wav",
   "offline": false,
-  "text": "मेरा नंबर है नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1948,
+  "text": "मेरा नंबर है नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 430,
   "seconds": 5.66
  },
  {
   "clip": "phone2-fast.wav",
   "offline": false,
-  "text": "मेरा नंबर नौ आठ सात छः चार तीन दो एक शून्य",
-  "ms": 1892,
+  "text": "मेरा नंबर है नौ आठ सात छह पांच चार तीन दो एक शून्य",
+  "ms": 375,
   "seconds": 4.74
  },
  {
   "clip": "phone2-noisy.wav",
   "offline": false,
-  "text": "मेरा नंबर है नौ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1853,
+  "text": "मेरा नंबर है नौ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 430,
   "seconds": 5.66
  },
  {
   "clip": "phone3-clean.wav",
   "offline": false,
-  "text": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-  "ms": 1449,
+  "text": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+  "ms": 387,
   "seconds": 5.17
  },
  {
   "clip": "phone3-fast.wav",
   "offline": false,
-  "text": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-  "ms": 1268,
+  "text": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+  "ms": 334,
   "seconds": 4.37
  },
  {
   "clip": "phone3-noisy.wav",
   "offline": false,
-  "text": "सात शून्य शून्य सात तीन चार पाँच छः सात आठ",
-  "ms": 1453,
+  "text": "सात शून्य शून्य सात तीन चार पाँच छह सात आठ",
+  "ms": 392,
   "seconds": 5.17
  },
  {
   "clip": "phone4-clean.wav",
   "offline": false,
-  "text": "डबल नौ आठ सात छः पाँच चार तीन दो एक",
-  "ms": 2048,
+  "text": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
+  "ms": 345,
   "seconds": 4.67
  },
  {
   "clip": "phone4-fast.wav",
   "offline": false,
-  "text": "डबल सात छः पाँच चार तीन दो एक",
-  "ms": 1538,
+  "text": "डबल नौ सात छह पाँच चार तीन दो एक",
+  "ms": 300,
   "seconds": 3.98
  },
  {
   "clip": "phone4-noisy.wav",
   "offline": false,
-  "text": "डबल नौ आठ सात छः पाँच चार तीन दो एक",
-  "ms": 1642,
+  "text": "डबल नौ आठ सात छह पाँच चार तीन दो एक",
+  "ms": 354,
   "seconds": 4.67
  },
  {
   "clip": "phone5-clean.wav",
   "offline": false,
-  "text": "आठ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1549,
+  "text": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 376,
   "seconds": 4.76
  },
  {
   "clip": "phone5-fast.wav",
   "offline": false,
-  "text": "सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1699,
+  "text": "आठ सात पाँच चार तीन दो एक शून्य",
+  "ms": 344,
   "seconds": 4.05
  },
  {
   "clip": "phone5-noisy.wav",
   "offline": false,
-  "text": "आठ आठ सात छः पाँच चार तीन दो एक शून्य",
-  "ms": 1674,
+  "text": "आठ आठ सात छह पाँच चार तीन दो एक शून्य",
+  "ms": 374,
   "seconds": 4.76
  },
  {
   "clip": "phone6-clean.wav",
   "offline": false,
-  "text": "तीन नौ दो आठ एक साथ चार पाँच शून्य",
-  "ms": 1594,
+  "text": "तीन नौ दो आठ एक सात चार पाँच शून्य",
+  "ms": 355,
   "seconds": 4.53
  },
  {
   "clip": "phone6-fast.wav",
   "offline": false,
-  "text": "तीन न तो आप एक साथ चार पाँच शून्य",
-  "ms": 1594,
+  "text": "तीन नौ दो आठ एक सात चार पाँच शून्य",
+  "ms": 301,
   "seconds": 3.87
  },
  {
   "clip": "phone6-noisy.wav",
   "offline": false,
-  "text": "तीन नौ दो आठ एक साथ चार पाँच शून्य",
-  "ms": 1660,
+  "text": "छह तीन नौ दो आठ एक सात चार पाँच शून्य",
+  "ms": 354,
   "seconds": 4.53
  },
  {
   "clip": "vill1-clean.wav",
   "offline": false,
   "text": "रामपुर",
-  "ms": 837,
+  "ms": 454,
   "seconds": 2.3
  },
  {
   "clip": "vill1-fast.wav",
   "offline": false,
   "text": "रामपुर",
-  "ms": 781,
+  "ms": 401,
   "seconds": 2.14
  },
  {
   "clip": "vill1-noisy.wav",
   "offline": false,
   "text": "रामपुर",
-  "ms": 810,
+  "ms": 418,
   "seconds": 2.3
  },
  {
   "clip": "vill2-clean.wav",
   "offline": false,
   "text": "बाराबंकी",
-  "ms": 862,
+  "ms": 452,
   "seconds": 2.59
  },
  {
   "clip": "vill2-fast.wav",
   "offline": false,
   "text": "बाराबंकी",
-  "ms": 797,
+  "ms": 405,
   "seconds": 2.36
  },
  {
   "clip": "vill2-noisy.wav",
   "offline": false,
   "text": "बाराबंकी",
-  "ms": 807,
+  "ms": 417,
   "seconds": 2.59
  },
  {
   "clip": "vill3-clean.wav",
   "offline": false,
   "text": "सीतापुर",
-  "ms": 846,
+  "ms": 420,
   "seconds": 2.5
  },
  {
   "clip": "vill3-fast.wav",
   "offline": false,
   "text": "सीतापुर",
-  "ms": 828,
+  "ms": 398,
   "seconds": 2.3
  },
  {
   "clip": "vill3-noisy.wav",
   "offline": false,
   "text": "सीतापुर",
-  "ms": 930,
+  "ms": 425,
   "seconds": 2.5
  },
  {
   "clip": "yn1-clean.wav",
   "offline": false,
   "text": "हाथ",
-  "ms": 722,
+  "ms": 358,
   "seconds": 2.07
  },
  {
   "clip": "yn1-fast.wav",
   "offline": false,
   "text": "हाँ",
-  "ms": 742,
+  "ms": 368,
   "seconds": 1.96
  },
  {
   "clip": "yn1-noisy.wav",
   "offline": false,
   "text": "हाँ",
-  "ms": 766,
+  "ms": 379,
   "seconds": 2.07
  },
  {
   "clip": "yn2-clean.wav",
   "offline": false,
   "text": "हाँ जी है",
-  "ms": 947,
+  "ms": 449,
   "seconds": 2.46
  },
  {
   "clip": "yn2-fast.wav",
   "offline": false,
   "text": "हाजी है",
-  "ms": 958,
+  "ms": 445,
   "seconds": 2.27
  },
  {
   "clip": "yn2-noisy.wav",
   "offline": false,
   "text": "हाँ जी है",
-  "ms": 979,
+  "ms": 459,
   "seconds": 2.46
  },
  {
   "clip": "yn3-clean.wav",
   "offline": true,
   "text": "नहीं",
-  "ms": 710,
+  "ms": 351,
   "seconds": 2.2
  },
  {
   "clip": "yn3-fast.wav",
   "offline": true,
   "text": "नहीं",
-  "ms": 720,
+  "ms": 350,
   "seconds": 2.06
  },
  {
   "clip": "yn3-noisy.wav",
   "offline": true,
   "text": "नहीं",
-  "ms": 737,
+  "ms": 358,
   "seconds": 2.2
  },
  {
   "clip": "yn4-clean.wav",
   "offline": true,
   "text": "नहीं है",
-  "ms": 748,
+  "ms": 362,
   "seconds": 2.36
  },
  {
   "clip": "yn4-fast.wav",
   "offline": true,
   "text": "नहीं है",
-  "ms": 670,
+  "ms": 341,
   "seconds": 2.18
  },
  {
   "clip": "yn4-noisy.wav",
   "offline": true,
   "text": "नहीं है",
-  "ms": 703,
+  "ms": 351,
   "seconds": 2.36
  },
  {
   "clip": "yn5-clean.wav",
   "offline": true,
   "text": "जी हां बिल्कुल",
-  "ms": 818,
+  "ms": 403,
   "seconds": 2.63
  },
  {
   "clip": "yn5-fast.wav",
   "offline": true,
   "text": "जी हां बिल्कुल",
-  "ms": 780,
+  "ms": 378,
   "seconds": 2.4
  },
  {
   "clip": "yn5-noisy.wav",
   "offline": true,
   "text": "जी हां बिल्कुल",
-  "ms": 921,
+  "ms": 423,
   "seconds": 2.63
  },
  {
   "clip": "yn6-clean.wav",
   "offline": true,
   "text": "नहीं जी",
-  "ms": 1447,
+  "ms": 368,
   "seconds": 2.36
  },
  {
   "clip": "yn6-fast.wav",
   "offline": true,
   "text": "नहीं जी",
-  "ms": 772,
+  "ms": 371,
   "seconds": 2.19
  },
  {
   "clip": "yn6-noisy.wav",
   "offline": true,
   "text": "नहीं जी",
-  "ms": 961,
+  "ms": 382,
   "seconds": 2.36
  }
 ]

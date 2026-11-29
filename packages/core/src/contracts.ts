@@ -142,7 +142,7 @@ export type SyncStatus =
 
 export interface Transcriber {
   readonly name: string;
-  transcribe(audio: Float32Array, sampleRate: number): Promise<SttResult>;
+  transcribe(audio: Float32Array, sampleRate: number, hints?: { readonly words?: readonly string[] }): Promise<SttResult>;
 }
 
 export interface Extractor {

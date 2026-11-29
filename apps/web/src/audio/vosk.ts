@@ -27,8 +27,8 @@ export function createOfflineTranscriber(modelUrl?: string): Transcriber {
 
   return {
     name: "vosk",
-    transcribe(audio, sampleRate) {
-      const run = queue.then(async () => recognize(await loadModel(), audio, sampleRate));
+    transcribe(audio, sampleRate, hints) {
+      const run = queue.then(async () => recognize(await loadModel(), audio, sampleRate, hints?.words));
       queue = run.catch(() => {});
       return run;
     },
@@ -50,8 +50,8 @@ async function loadVosk(url: string): Promise<Model> {
   });
 }
 
-function recognize(model: Model, audio: Float32Array, sampleRate: number): Promise<SttResult> {
-  const recognizer = new model.KaldiRecognizer(sampleRate);
+function recognize(model: Model, audio: Float32Array, sampleRate: number, words?: readonly string[]): Promise<SttResult> {
+  const recognizer = words?.length ? new model.KaldiRecognizer(sampleRate, JSON.stringify([...words, "[unk]"])) : new model.KaldiRecognizer(sampleRate);
   return new Promise<SttResult>((resolve, reject) => {
     const texts: string[] = [];
     const confidences: number[] = [];

@@ -59,3 +59,13 @@ describe("saved details fill options in either language", () => {
     expect(prefillFromProfile([gender], { gender: { value: "Male", display: "Male" } })).toEqual({ g: { value: "पुरुष", display: "पुरुष" } });
   });
 });
+
+describe("phone digits", () => {
+  it("collects spoken digits for the two-part fallback", async () => {
+    const { spokenDigits, speechHints } = await import("./index");
+    expect(spokenDigits("नौ आठ सात छह पाँच")).toBe("98765");
+    expect(spokenDigits("डबल नौ आठ")).toBe("998");
+    expect(speechHints({ id: "p", hi: "", en: "Mobile", kind: "phone", confirm: true }, false)?.words).toContain("शून्य");
+    expect(speechHints({ id: "p", hi: "", en: "Mobile", kind: "phone", confirm: true }, true)).toBeUndefined();
+  });
+});

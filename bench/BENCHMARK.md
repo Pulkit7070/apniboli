@@ -12,7 +12,9 @@ they say ends up as a value the form can accept, without fixing it by hand?
   noise), 120 clips in all. Audio comes from the macOS Hindi voice (Lekha), so it
   is synthetic speech, not field recordings.
 - Every clip is transcribed by the same on-device Hindi recognizer Apni Boli
-  ships (Vosk, small Hindi model), in the browser, as the app runs it. The last
+  ships (Vosk, small Hindi model), in the browser, as the app runs it. For
+  mobile-number questions the app tells the recognizer to expect digit words,
+  and the benchmark does the same. The last
   12 clips run with the network switched off.
 - Each transcript is scored two ways against the value the form needs:
   - **Dictation style**: the words are typed into the field as heard. This is
@@ -29,12 +31,13 @@ they say ends up as a value the form can accept, without fixing it by hand?
 | | Form-ready | Wrong value saved without warning |
 |---|---|---|
 | Dictation style | 20% (24) | 96 need fixing by hand |
-| Apni Boli | 91.7% (110) | 0 |
+| Apni Boli | 93.3% (112) | 0 |
 
-Apni Boli's 10 misses were all recognizer errors (a dropped digit, or साठ heard
-as सात). None were saved silently: 7 were rejected and asked again (not 10
+Apni Boli's 8 misses were all recognizer errors (a dropped digit, or साठ heard
+as सात). None were saved silently: 5 were rejected and asked again (not 10
 digits), and 3 were numbers that Apni Boli reads back for a spoken yes before
-saving.
+saving. When a mobile number comes back short, the app asks for it in two
+halves of five digits, which this one-shot benchmark does not count.
 
 The first run scored 90%. Two of its misses were the recognizer merging "हाँ जी"
 into "हाजी" and "हाँ" into "हाथ"; Apni Boli now accepts those merges when said
@@ -46,15 +49,15 @@ By answer type, form-ready:
 | Type | Clips | Dictation style | Apni Boli |
 |---|---|---|---|
 | Numbers, amounts, land | 45 | 0% | 93.3% |
-| Mobile number | 18 | 0% | 61.1% (rest rejected, never saved wrong) |
+| Mobile number | 18 | 0% | 72.2% (rest rejected, never saved wrong) |
 | Yes / No | 18 | 0% | 100% |
 | Choice | 18 | 33.3% | 100% |
 | Name and place | 18 | 100% | 100% |
 | Date | 3 | 0% | 100% |
 
-By audio: clean 20% vs 95%, fast 20% vs 85%, noisy 20% vs 95%.
+By audio: clean 20% vs 95%, fast 20% vs 87.5%, noisy 20% vs 97.5%.
 Offline (network off): 12 of 12 transcribed, 100% form-ready with Apni Boli.
-Median on-device transcription time: 0.86 s per answer.
+Median on-device transcription time: 0.40 s per answer.
 
 ## Effort for the 9-question Google Form
 

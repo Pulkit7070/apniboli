@@ -258,3 +258,13 @@ export function shareLinks(text: string, phone: string | null): { whatsapp: stri
 export * from "./profile";
 export * from "./gform";
 export * from "./idcard";
+
+export const PHONE_WORDS: readonly string[] = ["शून्य", "जीरो", "ज़ीरो", "एक", "दो", "तीन", "चार", "पाँच", "पांच", "छह", "छः", "सात", "आठ", "नौ", "डबल", "ट्रिपल", "मेरा", "नंबर", "है", "मोबाइल"];
+
+export function speechHints(question: FormQuestion | undefined, confirming: boolean): { words?: readonly string[] } | undefined {
+  return question?.kind === "phone" && !confirming ? { words: PHONE_WORDS } : undefined;
+}
+
+export function spokenDigits(text: string): string {
+  return collectPhoneDigits(prepare(text).keys).digits;
+}
