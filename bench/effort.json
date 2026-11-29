@@ -1,0 +1,26 @@
+{
+ "form": "Kisan Samman Yojana - Registration (9 questions)",
+ "manual": {
+  "taps": 10,
+  "typedCharacters": 37
+ },
+ "dictation": {
+  "taps": 16,
+  "typedCharacters": 13,
+  "note": "Focus + mic tap per text field; numbers and phone retyped because dictation-style output was 0% form-ready for them in the accuracy test; radios tapped by hand."
+ },
+ "apniBoli": {
+  "taps": 7,
+  "typedCharacters": 0,
+  "spokenAnswers": 9,
+  "spokenConfirmations": 3,
+  "note": "Measured in the recorded flow: tap link box, paste, Import, Fill by voice, Someone new, Open pre-filled Google Form, Submit."
+ },
+ "secondForm": {
+  "questions": 11,
+  "askedManual": 11,
+  "askedDictation": 11,
+  "askedApniBoli": 8,
+  "note": "Kisan loan intake for the same person; Apni Boli filled name, mobile and village from saved details (measured: \"3 filled from saved details\")."
+ }
+}

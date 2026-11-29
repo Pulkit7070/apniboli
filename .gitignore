@@ -8,3 +8,4 @@ apps/server/.data
 apps/web/public/vad
 
 .vercel
+bench/audio/
