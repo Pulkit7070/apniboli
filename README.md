@@ -155,15 +155,19 @@ returns a reference without retaining the submitted answers.
 - **Schedules** offers general check-in, service onboarding, and illustrative
   newborn outreach templates. Review and edit the dates before saving to Visits.
 
-## Optional account sign-in
+## Accounts and sync
 
-Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the web build.
-For local Vite development, set them in `apps/web/.env.local`. For Vercel, set
-them as build environment variables. Enable Supabase email sign-in, keep the
-email template's confirmation link, and allowlist the exact app origin in the
-project's authentication redirect settings. The user must open the email link
-in the browser where it was requested. Use only the **publishable** key.
+Workers can create an account with their name, block, email and password (no
+confirmation email), on the live site and in Docker builds. Signed in, their
+saved people, own forms, saved entries and Google Form submissions sync to
+Supabase and follow them to any phone; deleting on one phone deletes on the
+others. Signing out syncs once more, then clears that worker's data from the
+phone, so a shared phone does not leak one worker's records to the next.
+Without an account, everything stays on the phone as before.
 
-The keyless Docker build opens the sample workspace without an account.
-Sign-in identifies the user. Sample workspace records remain browser-local and
-are visible to anyone using that browser profile.
+Data is one table, `worker_data` (`supabase/migrations/`), with row-level
+security: a signed-in worker can read and write only their own rows, and
+signed-out requests are refused. The web build reads `VITE_SUPABASE_URL` and the
+**publishable** key from `apps/web/.env.production`; both are public by design.
+To use your own project, replace them, run the migration, turn off email
+confirmations, and set the site URL to your app's address.

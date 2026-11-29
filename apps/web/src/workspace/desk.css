@@ -359,3 +359,19 @@
 .idscan-review label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
 .idscan-review input, .idscan-review select { min-height: 40px; padding: 0 10px; }
 @media (max-width: 600px) { .idscan-review { grid-template-columns: 1fr; } }
+button.desk-sidebar-foot { text-align: left; cursor: pointer; width: calc(100% - 8px); }
+button.desk-sidebar-foot:hover { border-color: #cfcfcb; }
+.account-card { display: grid; gap: 14px; }
+.account-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-form label { display: grid; gap: 5px; font-size: 13px; font-weight: 650; }
+.account-form input { min-height: 42px; padding: 0 12px; }
+.account-actions { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.account-actions .ws-button { margin-left: 0; }
+.account-signed { display: grid; gap: 14px; }
+.account-who { display: flex; align-items: center; gap: 12px; }
+.account-who .desk-avatar { width: 42px; height: 42px; font-size: 14px; }
+.account-who strong { display: block; font-size: 17px; }
+.account-who small { color: var(--ws-muted); }
+.account-sync { margin: 0 !important; font-size: 13px; font-weight: 600; color: var(--ws-green) !important; }
+.account-sync[data-status="error"], .account-sync[data-status="offline"] { color: var(--ws-amber) !important; }
+@media (max-width: 600px) { .account-form { grid-template-columns: 1fr; } }

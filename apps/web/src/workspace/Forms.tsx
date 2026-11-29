@@ -4,6 +4,7 @@ import { createSpeaker } from "../audio/speaker";
 import { Icon } from "../ui/icons";
 import { FORM_TEMPLATES } from "./formTemplates";
 import { useHindiDictation } from "./useHindiDictation";
+import { kindForKey, schedulePush } from "./cloud";
 import { enqueue, flushQueue, loadQueue as loadSubmitQueue, recordSent, submitOne, type QueuedForm } from "./gformQueue";
 
 const FORMS_KEY = "apniboli.forms.v1";
@@ -33,6 +34,8 @@ function read<T>(key: string): T[] {
 function write(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    const kind = kindForKey(key);
+    if (kind) schedulePush(kind);
     return true;
   } catch {
     return false;
@@ -555,6 +558,12 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
   const [online, setOnline] = useState(navigator.onLine);
 
   useEffect(() => {
+    const reload = () => { setForms(loadForms()); setPeople(loadPeople()); setEntries(read<Entry>(ENTRIES_KEY)); setQueue(loadSubmitQueue()); };
+    window.addEventListener("apniboli-synced", reload);
+    return () => window.removeEventListener("apniboli-synced", reload);
+  }, []);
+
+  useEffect(() => {
     const refresh = () => { setQueue(loadSubmitQueue()); setOnline(navigator.onLine); };
     window.addEventListener("apniboli-queue", refresh);
     window.addEventListener("online", refresh);
@@ -572,7 +581,8 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
     return true;
   }
 
-  function save(form: CustomForm) {
+  function save(edited: CustomForm) {
+    const form = { ...edited, updatedAt: new Date().toISOString() } as CustomForm;
     const exists = forms.some((f) => f.id === form.id);
     if (!persist(exists ? forms.map((f) => (f.id === form.id ? form : f)) : [form, ...forms])) return false;
     setView({ kind: "list" });

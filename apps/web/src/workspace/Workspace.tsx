@@ -16,6 +16,7 @@ import { DailyBrief, Handoffs, ScheduleBuilder } from "./FieldWork";
 import { Forms } from "./Forms";
 import { Report } from "./Report";
 import { flushQueue } from "./gformQueue";
+import { flushPending, readProfile, syncStatus } from "./cloud";
 import { Marquee, Pipeline, Spotlight, Ticker, VoiceOrb, Wordmark } from "../ui/fx";
 import "./workspace.css";
 import "./desk.css";
@@ -203,11 +204,21 @@ export function Workspace() {
   const [patient, setPatient] = useState<string | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
   const account = useAccount();
+  const [worker, setWorker] = useState(readProfile);
+  const [sync, setSync] = useState(syncStatus);
+
+  useEffect(() => {
+    const onData = () => setWorker(readProfile());
+    const onSync = (e: Event) => setSync((e as CustomEvent).detail);
+    window.addEventListener("apniboli-synced", onData);
+    window.addEventListener("apniboli-sync", onSync);
+    return () => { window.removeEventListener("apniboli-synced", onData); window.removeEventListener("apniboli-sync", onSync); };
+  }, []);
 
   useEffect(() => {
     const update = () => {
       setOnline(navigator.onLine);
-      if (navigator.onLine) void flushQueue();
+      if (navigator.onLine) { void flushQueue(); flushPending(); }
     };
     if (navigator.onLine) void flushQueue();
     window.addEventListener("online", update);
@@ -317,10 +328,13 @@ export function Workspace() {
             ))}
           </div>
         </nav>
-        <div className="desk-sidebar-foot">
-          <span className="desk-avatar">AW</span>
-          <span><strong>Sample workspace</strong><small>Barabanki block</small></span>
-        </div>
+        <button type="button" className="desk-sidebar-foot" onClick={() => open("Account")}>
+          <span className="desk-avatar">{account.session ? (worker?.name || account.session.user.email || "?").slice(0, 2).toUpperCase() : "?"}</span>
+          <span>
+            <strong>{account.session ? worker?.name || "Field worker" : "Not signed in"}</strong>
+            <small>{account.session ? `${worker?.block ? `${worker.block} · ` : ""}${sync === "syncing" ? "Syncing…" : sync === "offline" ? "Offline" : sync === "error" ? "Sync failed" : "Synced"}` : "Sign in to sync across phones"}</small>
+          </span>
+        </button>
       </aside>
       <main className="ws-main" id="workspace-content" tabIndex={-1}>{content}</main>
     </div>

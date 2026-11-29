@@ -1,3 +1,5 @@
+import { schedulePush } from "./cloud";
+
 export type QueuedForm = { id: string; formName: string; person: string; url: string; createdAt: string; status: "waiting" | "sent" | "failed"; error?: string; sentAt?: string };
 
 const KEY = "apniboli.gformQueue.v1";
@@ -15,6 +17,7 @@ function save(queue: QueuedForm[]) {
   try {
     localStorage.setItem(KEY, JSON.stringify(queue.slice(0, 100)));
     window.dispatchEvent(new Event("apniboli-queue"));
+    schedulePush("submission");
     return true;
   } catch {
     return false;
