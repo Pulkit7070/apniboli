@@ -130,6 +130,20 @@ returns a reference without retaining the submitted answers.
   age and occupation. When a new form starts, choose the person and every
   matching question is filled from their saved details; only the rest is asked.
   Details stay in this browser.
+- **Submit and queue**: a finished Google Form can be submitted from Apni Boli
+  (`/api/gsubmit` posts it to Google and only reports success when Google
+  confirms). With no signal it waits on the phone and sends itself when the
+  connection returns.
+- **Spoken corrections**: saying a field and a new value, such as "गलत, गांव का
+  नाम सीतापुर है", changes that earlier answer. Common Hindi words match English
+  options ("किसान" picks Farmer), and merged replies like "हाजी" count as yes.
+- **ID card scan**: a photo of an ID card fills a saved person's name, age and
+  gender, read in the browser with tesseract.js (needs signal the first time to
+  download the reader). The ID number is not saved.
+- **Daily report**: today's counts from this phone, sent to a supervisor on
+  WhatsApp or SMS.
+- **Offline voice**: a service worker keeps the voice detector and speech model
+  files after first use, so answering by voice works with no network.
 - **Hands-free voice**: each question is read aloud, the microphone opens on its
   own, and the answer is shown as "You said: ..." before it is saved. Answers
   that matter (phone numbers, amounts, dates) are read back for a spoken yes.
