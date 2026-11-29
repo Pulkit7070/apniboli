@@ -13,7 +13,9 @@ import { RegistrationHistory } from "./RegistrationHistory";
 import { WorkspaceSearch, type SearchTarget } from "./WorkspaceSearch";
 import { Account, useAccount } from "./Account";
 import { DailyBrief, Handoffs, ScheduleBuilder } from "./FieldWork";
+import { Marquee, Pipeline, Spotlight, Ticker, VoiceOrb, Wordmark } from "../ui/fx";
 import "./workspace.css";
+import "./desk.css";
 
 const pages = [
   ["Overview", "overview"], ["Patients", "people"], ["Visits", "calendar"], ["Follow-ups", "clock"],
@@ -82,28 +84,46 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
     { label: "Saved registrations", value: registered, icon: "record", page: "Registration history" },
   ] as const;
 
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const overdue = due.filter((item) => item.due < today).length;
+  const notes = [
+    due.length ? `${overdue} overdue, ${due.length - overdue} due today` : "Nothing due today",
+    visits[0] ? `Next on ${formatDay(visits[0].date)}` : "No visits planned yet",
+    "Stored on this device",
+  ];
+  const tones = ["amber", "sky", "lime"] as const;
+
   return (
-    <div className="ws-dashboard">
-      <header className="ws-intro ws-overview-title">
-        <div>
-          <p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
-          <h1>Field desk</h1>
+    <div className="ws-dashboard desk-overview">
+      <header className="desk-hero">
+        <p className="desk-kicker"><span className="desk-live-dot" />{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
+        <h1>{greeting}. <span>Bolo, hum likh lenge.</span></h1>
+        <p className="desk-sub">Speak in Hindi. Apni Boli fills the record, plans the visit and reads back what is due.</p>
+        <div className="desk-actions">
+          <button type="button" className="desk-shimmer" onClick={() => open("Voice registration")}><Icon name="mic" /> Start voice intake <kbd>V</kbd></button>
+          <button type="button" className="desk-ghost" onClick={() => open("Daily brief")}><Icon name="volume" /> Hear today's brief</button>
         </div>
-        <button type="button" className="desk-primary" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
       </header>
+      <div className="desk-window">
+        <div className="desk-window-bar" aria-hidden="true"><i /><i /><i /><span>Field desk</span></div>
+        <div className="desk-window-body">
       <WorkspaceSearch open={openResult} queue={queue} />
-      <section className="ws-metrics" aria-label="Workspace activity">
-        {metrics.map(({ label, value, icon, page }) => (
-          <button type="button" className="ws-metric" key={label} onClick={() => open(page)}>
-            <span className="ws-metric-label"><Icon name={icon} />{label}</span>
-            <span className="ws-metric-bottom"><strong data-value={typeof value}>{value}</strong><Icon name="arrow" /></span>
-          </button>
+      <section className="ws-metrics desk-metrics" aria-label="Workspace activity">
+        {metrics.map(({ label, value, icon, page }, i) => (
+          <Spotlight as="div" key={label} className="desk-metric-wrap" data-tone={tones[i]}>
+            <button type="button" className="ws-metric" onClick={() => open(page)}>
+              <span className="ws-metric-label"><Icon name={icon} />{label}</span>
+              <span className="ws-metric-bottom"><strong data-value={typeof value}><Ticker value={value} /></strong><Icon name="arrow" /></span>
+              <span className="desk-metric-note">{notes[i]}</span>
+            </button>
+          </Spotlight>
         ))}
       </section>
-      <div className="ws-dashboard-grid">
-        <section className="ws-card ws-agenda" aria-labelledby="field-queue">
+      <div className="ws-dashboard-grid desk-bento">
+        <Spotlight as="section" className="ws-card ws-agenda" aria-labelledby="field-queue">
           <div className="ws-section-heading">
-            <h2 id="field-queue">Needs attention</h2>
+            <h2 id="field-queue">Needs attention <span className="desk-count">{due.length}</span></h2>
             <button className="ws-text-action" type="button" onClick={() => open("Follow-ups")}>All follow-ups <Icon name="arrow" /></button>
           </div>
           {due.length ? (
@@ -135,21 +155,37 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
           {visits[0] ? (
             <p className="ws-next-visit"><strong>{visits[0].family}</strong><span>{visits[0].purpose} · {formatDay(visits[0].date)}</span></p>
           ) : <p className="ws-empty">No visits scheduled. Open the planner to add one.</p>}
-        </section>
+        </Spotlight>
         <div className="desk-aside">
           <section className="desk-brief" aria-labelledby="desk-brief-title">
-            <div className="desk-wave" aria-hidden="true"><Icon name="waveform" /></div>
-            <h2 id="desk-brief-title">Hear your visit list</h2>
-            <p>Ask in Hindi and hear which visits are due today.</p>
-            <button type="button" onClick={() => open("Daily brief")}>Open daily brief <Icon name="arrow" /></button>
+            <VoiceOrb />
+            <p className="desk-brief-tag">Daily brief</p>
+            <h2 id="desk-brief-title">“Aaj kiske ghar jaana hai?”</h2>
+            <p>Ask in Hindi and hear today's visits, village by village.</p>
+            <button type="button" onClick={() => open("Daily brief")}>Play my brief <Icon name="arrow" /></button>
           </section>
-          <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
+          <Spotlight as="section" className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
             <h2>Plan and hand off</h2>
             <button type="button" onClick={() => open("Handoffs")}><Icon name="record" /><span>Track a handoff</span><Icon name="arrow" /></button>
             <button type="button" onClick={() => open("Schedules")}><Icon name="calendar" /><span>Build a visit schedule</span><Icon name="arrow" /></button>
-          </section>
+          </Spotlight>
         </div>
       </div>
+        </div>
+      </div>
+      <Spotlight as="section" className="ws-card desk-flow" aria-labelledby="desk-flow-title">
+        <div className="ws-section-heading">
+          <h2 id="desk-flow-title">How a spoken visit becomes a record</h2>
+          <span className="desk-badge">Works offline</span>
+        </div>
+        <Pipeline steps={[
+          { label: "Speak", detail: "Hindi or Hinglish, on-device VAD" },
+          { label: "Understand", detail: "Names, dates, numbers parsed" },
+          { label: "Confirm", detail: "Read back before it saves" },
+          { label: "Sync", detail: "Queued until there is signal" },
+        ]} />
+        <Marquee items={["“Sunita Devi, 24 saal”", "“agle mangalvaar ko visit”", "“BP 120 by 80”", "“referral PHC Barabanki”", "“bachche ka vazan 3.2 kilo”", "“kal phone karna hai”"]} />
+      </Spotlight>
     </div>
   );
 }
@@ -175,6 +211,21 @@ export function Workspace() {
   }, []);
 
   useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const typing = target?.closest("input, textarea, select, [contenteditable='true']");
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        focusSearch();
+        return;
+      }
+      if (!typing && !event.metaKey && !event.ctrlKey && !event.altKey && event.key.toLowerCase() === "v" && !intakeOpen) open("Voice registration");
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  useEffect(() => {
     if (intakeOpen) return;
     const store = createLocalStore();
     const queue = createSyncQueue(store);
@@ -193,6 +244,11 @@ export function Workspace() {
     setVisitFamily(family);
     setPage(next);
     window.scrollTo(0, 0);
+  }
+
+  function focusSearch() {
+    if (page !== "Overview") open("Overview");
+    requestAnimationFrame(() => document.querySelector<HTMLInputElement>(".ws-search input")?.focus());
   }
 
   function openResult(target: SearchTarget) {
@@ -233,9 +289,10 @@ export function Workspace() {
         </div>
       </header>
       <aside className="desk-sidebar" data-open={menuOpen}>
-        <button type="button" className="ws-brand" onClick={() => open("Overview")}>
-          <img src="/brand/apni-boli-logo.png" alt="Apni Boli" width="166" height="47" />
+        <button type="button" className="ws-brand" aria-label="Apni Boli home" onClick={() => open("Overview")}>
+          <Wordmark />
         </button>
+        <button type="button" className="desk-command" onClick={focusSearch}><span>Search workspace</span><kbd>⌘K</kbd></button>
         <nav className="ws-nav" id="workspace-navigation" aria-label="Workspace">
           <div className="desk-nav-group">
             {pages.map(([item, icon]) => (
@@ -250,7 +307,10 @@ export function Workspace() {
             ))}
           </div>
         </nav>
-        <p className="desk-sidebar-foot">Sample workspace</p>
+        <div className="desk-sidebar-foot">
+          <span className="desk-avatar">AW</span>
+          <span><strong>Sample workspace</strong><small>Barabanki block</small></span>
+        </div>
       </aside>
       <main className="ws-main" id="workspace-content" tabIndex={-1}>{content}</main>
     </div>

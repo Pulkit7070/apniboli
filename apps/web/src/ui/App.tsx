@@ -72,8 +72,8 @@ function Header({ status, online, onBack }: AppProps & { readonly status: SyncSt
               <Icon name="arrow" className="size-4 rotate-180" />Back to workspace
             </button>
           ) : null}
-          <h1 className="inline-flex items-center gap-1.5 text-sm font-extrabold">
-            <img src="/brand/apni-boli-icon.png" alt="" width="28" height="28" />Apni Boli
+          <h1 className="inline-flex items-center gap-1.5 text-sm font-extrabold" aria-label="Apni Boli">
+            <img src="/brand/apni-boli-mark.svg" alt="" width="26" height="26" /><span>apniboli</span>
           </h1>
         </div>
         <SyncPill status={status} online={online} />
