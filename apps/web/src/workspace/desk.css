@@ -337,3 +337,25 @@
 .forms-google .desk-shimmer { background: #1a56db; text-decoration: none; padding: 10px 16px; font-size: 14px; }
 .forms-google .desk-shimmer:hover { background: #1747b8; }
 @media (max-width: 600px) { .voice-stage { flex-direction: column; text-align: center; } .voice-copy { justify-items: center; } .forms-people button { grid-template-columns: auto 1fr; } .forms-people em { grid-column: 1 / -1; justify-self: start; } }
+.forms-google-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.forms-google-actions .desk-ghost { padding: 10px 16px; font-size: 14px; text-decoration: none; background: #fff; }
+.forms-google[data-state="sent"] { background: var(--ws-green-soft); border-color: #bfe3cb; }
+.forms-google[data-state="queued"] { background: var(--ws-amber-soft); border-color: #f3d9a8; }
+.forms-google[data-state="error"] { background: var(--ws-rose-soft); border-color: #f2c6b2; }
+.forms-google .desk-shimmer:disabled { opacity: .6; cursor: progress; }
+.forms-status { font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 999px; background: var(--ws-amber-soft); color: var(--ws-amber); }
+.forms-status[data-status="sent"] { background: var(--ws-green-soft); color: var(--ws-green); }
+.forms-status[data-status="failed"] { background: var(--ws-rose-soft); color: var(--ws-rose); }
+.report-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; }
+.report-tile { display: grid; gap: 4px; }
+.report-tile span { font-size: 12.5px; color: var(--ws-muted); font-weight: 600; }
+.report-tile strong { font-size: 34px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.idscan { display: grid; gap: 10px; margin: 6px 0 12px; }
+.idscan-pick { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; margin-left: 0; }
+.idscan-pick svg { width: 16px; height: 16px; }
+.idscan-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.idscan-review { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid var(--ws-line-strong); border-radius: 12px; background: var(--ws-soft); }
+.idscan-review > p, .idscan-review > .forms-actions { grid-column: 1 / -1; }
+.idscan-review label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
+.idscan-review input, .idscan-review select { min-height: 40px; padding: 0 10px; }
+@media (max-width: 600px) { .idscan-review { grid-template-columns: 1fr; } }

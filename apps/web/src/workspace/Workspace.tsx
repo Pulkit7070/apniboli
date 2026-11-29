@@ -14,13 +14,15 @@ import { WorkspaceSearch, type SearchTarget } from "./WorkspaceSearch";
 import { Account, useAccount } from "./Account";
 import { DailyBrief, Handoffs, ScheduleBuilder } from "./FieldWork";
 import { Forms } from "./Forms";
+import { Report } from "./Report";
+import { flushQueue } from "./gformQueue";
 import { Marquee, Pipeline, Spotlight, Ticker, VoiceOrb, Wordmark } from "../ui/fx";
 import "./workspace.css";
 import "./desk.css";
 
 const pages = [
   ["Overview", "overview"], ["Forms", "layers"], ["Patients", "people"], ["Visits", "calendar"], ["Follow-ups", "clock"],
-  ["Daily brief", "waveform"], ["Handoffs", "record"], ["Schedules", "calendar"],
+  ["Daily brief", "waveform"], ["Handoffs", "record"], ["Schedules", "calendar"], ["Daily report", "share"],
 ] as const satisfies readonly (readonly [string, IconName])[];
 type Page = (typeof pages)[number][0] | "Voice registration" | "Registration history" | "Insights" | "Device settings" | "Account";
 
@@ -203,7 +205,11 @@ export function Workspace() {
   const account = useAccount();
 
   useEffect(() => {
-    const update = () => setOnline(navigator.onLine);
+    const update = () => {
+      setOnline(navigator.onLine);
+      if (navigator.onLine) void flushQueue();
+    };
+    if (navigator.onLine) void flushQueue();
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
     return () => {
@@ -277,6 +283,7 @@ export function Workspace() {
     Handoffs: <Handoffs />,
     Schedules: <ScheduleBuilder />,
     Forms: <Forms onMaternal={() => open("Voice registration")} />,
+    "Daily report": <Report />,
     Account: <Account {...account} />,
   }[page];
 

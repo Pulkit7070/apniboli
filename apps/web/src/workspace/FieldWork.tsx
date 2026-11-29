@@ -97,7 +97,7 @@ function isHandoff(value: unknown): value is Handoff {
     "note" in value && typeof value.note === "string" &&
     "stage" in value && stages.some((stage) => stage === value.stage);
 }
-function loadHandoffs(): Handoff[] {
+export function loadHandoffs(): Handoff[] {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(handoffKey) ?? "[]");
     return Array.isArray(stored) ? stored.filter(isHandoff) : [];

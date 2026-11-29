@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { firstPhone, formSummary, googlePrefillUrl, isGoogleFormLink, parseAnswer, parseGoogleForm, prefillFromProfile, profileFromAnswers, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type ProfileValues, type QuestionKind } from "@apniboli/core";
+import { findCorrection, parseIdCard, firstPhone, formSummary, googlePrefillUrl, isGoogleFormLink, parseAnswer, parseGoogleForm, prefillFromProfile, profileFromAnswers, readYesNo, shareLinks, type AnswerValue, type CustomForm, type FormQuestion, type ProfileValues, type QuestionKind } from "@apniboli/core";
 import { createSpeaker } from "../audio/speaker";
 import { Icon } from "../ui/icons";
 import { FORM_TEMPLATES } from "./formTemplates";
 import { useHindiDictation } from "./useHindiDictation";
+import { enqueue, flushQueue, loadQueue as loadSubmitQueue, recordSent, submitOne, type QueuedForm } from "./gformQueue";
 
 const FORMS_KEY = "apniboli.forms.v1";
 const ENTRIES_KEY = "apniboli.formEntries.v1";
@@ -174,6 +175,7 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
   const [notice, setNotice] = useState("");
   const [recipientInput, setRecipient] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [submit, setSubmit] = useState<{ state: "idle" | "sending" | "sent" | "queued" | "error"; message?: string }>({ state: "idle" });
   const [savedPerson, setSavedPerson] = useState("");
   const [handsFree, setHandsFree] = useState(true);
   const speaker = useRef<ReturnType<typeof createSpeaker> | null>(null);
@@ -231,6 +233,15 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
       }
     }
     const parsed = parseAnswer(question, text);
+    if (!parsed.ok || /(^|\s)(नहीं|नही|गलत|ग़लत|बदलो|change|galat|actually|असल में)(?=[\s,।]|$)/iu.test(text)) {
+      const fix = findCorrection(form.questions, answers, text, question.id);
+      if (fix) {
+        const target = form.questions.find((q) => q.id === fix.questionId);
+        setAnswers((all) => ({ ...all, [fix.questionId]: { value: fix.value, display: fix.display, heard: text } }));
+        setNotice(`Changed ${target?.en ?? "the earlier answer"} to ${fix.display}.`);
+        return void ask(question.hi || question.en, true);
+      }
+    }
     if (!parsed.ok) {
       setNotice(`Couldn't use that: ${parsed.reason}. Please try again.`);
       return void (handsFreeRef.current && latestDictation.current.record());
@@ -322,9 +333,30 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
             ))}
           </dl>
           {google ? (
-            <div className="forms-google">
-              <div><strong>Google Form is ready</strong><span>Opens with every answer filled in. Check it and press Submit.</span></div>
-              <a className="desk-shimmer" href={google} target="_blank" rel="noreferrer"><Icon name="arrow" /> Open pre-filled Google Form</a>
+            <div className="forms-google" data-state={submit.state}>
+              <div>
+                <strong>{submit.state === "sent" ? "Submitted to Google Forms" : submit.state === "queued" ? "Saved to send when you're online" : "Google Form is ready"}</strong>
+                <span>{submit.state === "sent" ? "Google confirmed the response was recorded." : submit.state === "queued" ? "No signal now. It goes out by itself when the phone is back online." : submit.state === "error" ? submit.message : "Every answer is filled in. Submit it from here, or open it to check first."}</span>
+              </div>
+              <div className="forms-google-actions">
+                {submit.state === "sent" || submit.state === "queued" ? null : (
+                  <button type="button" className="desk-shimmer" disabled={submit.state === "sending"} onClick={async () => {
+                    if (!navigator.onLine) {
+                      setSubmit(enqueue({ formName: form.name, person: person?.label ?? String(answers[form.questions[0]?.id ?? ""]?.display ?? ""), url: google }) ? { state: "queued" } : { state: "error", message: "This browser could not save it for later." });
+                      return;
+                    }
+                    setSubmit({ state: "sending" });
+                    const result = await submitOne(google);
+                    if (result.ok) {
+                      recordSent({ formName: form.name, person: person?.label ?? String(answers[form.questions[0]?.id ?? ""]?.display ?? ""), url: google });
+                      setSubmit({ state: "sent" });
+                    }
+                    else if (/No connection/.test(result.error)) setSubmit(enqueue({ formName: form.name, person: person?.label ?? "", url: google }) ? { state: "queued" } : { state: "error", message: result.error });
+                    else setSubmit({ state: "error", message: result.error });
+                  }}><Icon name="send" /> {submit.state === "sending" ? "Submitting…" : "Submit now"}</button>
+                )}
+                <a className="desk-ghost" href={google} target="_blank" rel="noreferrer"><Icon name="arrow" /> Open pre-filled form</a>
+              </div>
             </div>
           ) : null}
           <label className="forms-recipient">Send to mobile number<input inputMode="tel" value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="10 digit number, or leave empty to pick in the app" /></label>
@@ -338,7 +370,7 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
         </section>
         <div className="forms-actions">
           <button type="button" className="ws-button" onClick={onDone}>Back to forms</button>
-          <button type="button" className="ws-button" onClick={() => { setStarted(false); setAnswers({}); setIndex(0); setSaved(false); setNotice(""); setSavedPerson(""); setRecipient(null); }}>Fill again</button>
+          <button type="button" className="ws-button" onClick={() => { setStarted(false); setAnswers({}); setIndex(0); setSaved(false); setNotice(""); setSavedPerson(""); setRecipient(null); setSubmit({ state: "idle" }); }}>Fill again</button>
         </div>
       </div>
     );
@@ -382,6 +414,70 @@ function Runner({ form, onDone, onSaved }: { form: CustomForm; onDone: () => voi
   );
 }
 
+function IdScan({ onSaved }: { onSaved: () => void }) {
+  const [state, setState] = useState<"idle" | "reading" | "review" | "error">("idle");
+  const [progress, setProgress] = useState(0);
+  const [draft, setDraft] = useState({ name: "", age: "", gender: "", sawId: false });
+  const [message, setMessage] = useState("");
+
+  async function read(file: File) {
+    setState("reading");
+    setProgress(0);
+    setMessage("");
+    try {
+      const { createWorker } = await import("tesseract.js");
+      const worker = await createWorker(["eng", "hin"], 1, { logger: (m: { status: string; progress: number }) => { if (m.status === "recognizing text") setProgress(Math.round(m.progress * 100)); } });
+      const { data } = await worker.recognize(file);
+      await worker.terminate();
+      const card = parseIdCard(data.text);
+      if (!card.name && !card.age && !card.gender) {
+        setState("error");
+        setMessage("Couldn't read a name, birth date or gender. Try a sharper photo of the front of the card, flat and in good light.");
+        return;
+      }
+      setDraft({ name: card.name ?? "", age: card.age === null ? "" : String(card.age), gender: card.gender ?? "", sawId: card.sawIdNumber });
+      setState("review");
+    } catch {
+      setState("error");
+      setMessage("Card reading needs an internet connection the first time, to download the reader. Try again with signal.");
+    }
+  }
+
+  function save() {
+    const values: ProfileValues = {};
+    if (draft.name.trim()) values.name = { value: draft.name.trim(), display: draft.name.trim() };
+    const age = Number(draft.age);
+    if (draft.age && Number.isFinite(age)) values.age = { value: age, display: String(age) };
+    if (draft.gender) values.gender = { value: draft.gender, display: draft.gender };
+    const record: Person = { id: uid("person"), label: draft.name.trim() || "Unnamed person", values, updatedAt: new Date().toISOString() };
+    if (write(PEOPLE_KEY, [record, ...loadPeople()])) {
+      setState("idle");
+      setMessage(`${record.label} saved from the card.`);
+      onSaved();
+    } else setMessage("This browser could not save the details.");
+  }
+
+  return (
+    <div className="idscan">
+      <label className="ws-button idscan-pick">
+        <Icon name="plus" /> Scan an ID card
+        <input type="file" accept="image/*" capture="environment" aria-label="Photo of an ID card" onChange={(e) => { const f = e.target.files?.[0]; if (f) void read(f); e.target.value = ""; }} />
+      </label>
+      {state === "reading" ? <p role="status" className="forms-notice">Reading the card… {progress}%</p> : null}
+      {state === "review" ? (
+        <div className="idscan-review">
+          <p className="forms-notice">Check what was read, then save.{draft.sawId ? " The ID number was seen but is not saved." : ""}</p>
+          <label>Name<input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
+          <label>Age<input inputMode="numeric" value={draft.age} onChange={(e) => setDraft({ ...draft, age: e.target.value })} /></label>
+          <label>Gender<select value={draft.gender} onChange={(e) => setDraft({ ...draft, gender: e.target.value })}><option value="">Not read</option><option>Male</option><option>Female</option></select></label>
+          <div className="forms-actions"><button type="button" className="ws-button" onClick={() => setState("idle")}>Cancel</button><button type="button" className="desk-shimmer" onClick={save}>Save person</button></div>
+        </div>
+      ) : null}
+      {message ? <p role={state === "error" ? "alert" : "status"} className="forms-notice">{message}</p> : null}
+    </div>
+  );
+}
+
 export function Forms({ onMaternal }: { onMaternal: () => void }) {
   const [forms, setForms] = useState(loadForms);
   const [entries, setEntries] = useState(() => read<Entry>(ENTRIES_KEY));
@@ -391,6 +487,20 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
   const [link, setLink] = useState("");
   const [importing, setImporting] = useState(false);
   const [importNote, setImportNote] = useState("");
+  const [queue, setQueue] = useState<QueuedForm[]>(loadSubmitQueue);
+  const [online, setOnline] = useState(navigator.onLine);
+
+  useEffect(() => {
+    const refresh = () => { setQueue(loadSubmitQueue()); setOnline(navigator.onLine); };
+    window.addEventListener("apniboli-queue", refresh);
+    window.addEventListener("online", refresh);
+    window.addEventListener("offline", refresh);
+    return () => {
+      window.removeEventListener("apniboli-queue", refresh);
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("offline", refresh);
+    };
+  }, []);
 
   function persist(next: CustomForm[]) {
     if (!write(FORMS_KEY, next)) return false;
@@ -482,8 +592,27 @@ export function Forms({ onMaternal }: { onMaternal: () => void }) {
           <div className="forms-card-actions"><button type="button" className="ws-button" onClick={onMaternal}><Icon name="mic" /> Fill by voice</button></div>
         </li>
       </ul>
+      {queue.length ? (
+        <section className="ws-card forms-queue" aria-labelledby="queue-title">
+          <div className="ws-section-heading">
+            <h2 id="queue-title">Google Form submissions</h2>
+            {queue.some((q) => q.status === "waiting") ? (
+              <button type="button" className="ws-button" disabled={!online} onClick={() => void flushQueue().then(() => setQueue(loadSubmitQueue()))}>{online ? "Send waiting now" : "Waiting for signal"}</button>
+            ) : null}
+          </div>
+          <ul className="field-records">
+            {queue.slice(0, 10).map((q) => (
+              <li key={q.id}>
+                <div><strong>{q.formName}{q.person ? ` · ${q.person}` : ""}</strong><small>{q.status === "sent" ? `Submitted ${new Date(q.sentAt ?? q.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}` : q.status === "failed" ? q.error : `Saved ${new Date(q.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}, sends when online`}</small></div>
+                <div className="field-actions"><span className="forms-status" data-status={q.status}>{q.status === "sent" ? "Submitted" : q.status === "failed" ? "Needs a look" : "Waiting"}</span><a className="ws-button" href={q.url} target="_blank" rel="noreferrer">Open</a></div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section className="ws-card">
         <h2>Saved people</h2>
+        <IdScan onSaved={() => setPeople(loadPeople())} />
         {people.length ? (
           <ul className="field-records">
             {people.map((p) => (
