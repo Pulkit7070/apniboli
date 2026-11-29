@@ -84,24 +84,14 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
 
   return (
     <div className="ws-dashboard">
-      <section className="ws-front-door" aria-labelledby="voice-intake-heading">
-        <div className="ws-front-mark" aria-hidden="true"><Icon name="waveform" /></div>
-        <h1 id="voice-intake-heading">Take the next step<br /> by voice.</h1>
-        <p>Plan field visits, hand off work, and keep track of every next action.</p>
-        <div className="ws-front-actions">
-          <button type="button" className="ws-intake-button" onClick={() => open("Daily brief")}><Icon name="waveform" /> Open daily brief</button>
-          <button className="ws-hero-secondary" type="button" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
+      <header className="ws-intro ws-overview-title">
+        <div>
+          <p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
+          <h1>Field desk</h1>
         </div>
-      </section>
-      <div className="field-launchers" aria-label="Field tools">
-        <button type="button" onClick={() => open("Handoffs")}><Icon name="record" /><span><strong>Handoffs</strong><small>Assign and track the next step</small></span><Icon name="arrow" /></button>
-        <button type="button" onClick={() => open("Schedules")}><Icon name="calendar" /><span><strong>Schedule builder</strong><small>Plan a series of visits together</small></span><Icon name="arrow" /></button>
-        <button type="button" onClick={() => open("Daily brief")}><Icon name="waveform" /><span><strong>Daily brief</strong><small>Hear the visits that are due</small></span><Icon name="arrow" /></button>
-      </div>
-      <WorkspaceSearch open={openResult} queue={queue} />
-      <header className="ws-intro">
-        <div><h2>Field overview</h2><p>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p></div>
+        <button type="button" className="desk-primary" onClick={() => open("Voice registration")}><Icon name="mic" /> Open voice intake</button>
       </header>
+      <WorkspaceSearch open={openResult} queue={queue} />
       <section className="ws-metrics" aria-label="Workspace activity">
         {metrics.map(({ label, value, icon, page }) => (
           <button type="button" className="ws-metric" key={label} onClick={() => open(page)}>
@@ -146,12 +136,19 @@ function Overview({ open, openResult }: { open: (page: Page) => void; openResult
             <p className="ws-next-visit"><strong>{visits[0].family}</strong><span>{visits[0].purpose} · {formatDay(visits[0].date)}</span></p>
           ) : <p className="ws-empty">No visits scheduled. Open the planner to add one.</p>}
         </section>
-        <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
-          <h2>Quick links</h2>
-          <button type="button" onClick={() => open("Patients")}><Icon name="people" /><span>Patient directory</span><Icon name="arrow" /></button>
-          <button type="button" onClick={() => open("Insights")}><Icon name="chart" /><span>Outreach insights</span><Icon name="arrow" /></button>
-          <button type="button" onClick={() => open("Device settings")}><Icon name="settings" /><span>Check your device</span><Icon name="arrow" /></button>
-        </section>
+        <div className="desk-aside">
+          <section className="desk-brief" aria-labelledby="desk-brief-title">
+            <div className="desk-wave" aria-hidden="true"><Icon name="waveform" /></div>
+            <h2 id="desk-brief-title">Hear your visit list</h2>
+            <p>Ask in Hindi and hear which visits are due today.</p>
+            <button type="button" onClick={() => open("Daily brief")}>Open daily brief <Icon name="arrow" /></button>
+          </section>
+          <section className="ws-card ws-shortcuts" aria-label="Workspace shortcuts">
+            <h2>Plan and hand off</h2>
+            <button type="button" onClick={() => open("Handoffs")}><Icon name="record" /><span>Track a handoff</span><Icon name="arrow" /></button>
+            <button type="button" onClick={() => open("Schedules")}><Icon name="calendar" /><span>Build a visit schedule</span><Icon name="arrow" /></button>
+          </section>
+        </div>
       </div>
     </div>
   );
@@ -227,25 +224,34 @@ export function Workspace() {
   return (
     <div className="ws-layout" data-overview={page === "Overview"}>
       <a className="ws-skip" href="#workspace-content">Skip to content</a>
-      <header className="ws-header">
-        <div className="ws-header-inner">
-          <button type="button" className="ws-brand" onClick={() => open("Overview")}>
-            <img src="/brand/apni-boli-logo.png" alt="Apni Boli" width="162" height="54" />
-          </button>
-          <div className="ws-header-actions">
-            <button type="button" className="ws-button field-account" onClick={() => open("Account")}>{account.session ? "Account" : "Sign in"}</button>
-            <span className="ws-connect" data-online={online}><i />{online ? "Online" : "Offline"}</span>
-            <button type="button" className="ws-menu-toggle" aria-expanded={menuOpen} aria-controls="workspace-navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name="menu" /> Menu</button>
-          </div>
+      <header className="desk-top">
+        <button type="button" className="ws-menu-toggle" aria-expanded={menuOpen} aria-controls="workspace-navigation" onClick={() => setMenuOpen(!menuOpen)}><Icon name="menu" /> Menu</button>
+        <span className="desk-breadcrumb">Workspace <span aria-hidden="true">/</span> {page === "Patients" ? "Contacts" : page}</span>
+        <div className="ws-header-actions">
+          <span className="ws-connect" data-online={online}><i />{online ? "Online" : "Offline"}</span>
+          <button type="button" className="ws-button field-account" onClick={() => open("Account")}>{account.session ? "Account" : "Sign in"}</button>
         </div>
-        <nav className="ws-nav" id="workspace-navigation" aria-label="Workspace" data-open={menuOpen}>
-          {pages.map(([item, icon]) => (
-            <button type="button" key={item} onClick={() => open(item)} aria-current={page === item ? "page" : undefined}>
-              <Icon name={icon} />{item}
-            </button>
-          ))}
-        </nav>
       </header>
+      <aside className="desk-sidebar" data-open={menuOpen}>
+        <button type="button" className="ws-brand" onClick={() => open("Overview")}>
+          <img src="/brand/apni-boli-logo.png" alt="Apni Boli" width="166" height="47" />
+        </button>
+        <nav className="ws-nav" id="workspace-navigation" aria-label="Workspace">
+          <div className="desk-nav-group">
+            {pages.map(([item, icon]) => (
+              <button type="button" key={item} onClick={() => open(item)} aria-current={page === item ? "page" : undefined}>
+                <Icon name={icon} />{item === "Patients" ? "Contacts" : item}
+              </button>
+            ))}
+          </div>
+          <div className="desk-nav-group">
+            {([["Registration history", "record"], ["Insights", "chart"], ["Device settings", "settings"]] as const).map(([item, icon]) => (
+              <button type="button" key={item} onClick={() => open(item)} aria-current={page === item ? "page" : undefined}><Icon name={icon} />{item}</button>
+            ))}
+          </div>
+        </nav>
+        <p className="desk-sidebar-foot">Sample workspace</p>
+      </aside>
       <main className="ws-main" id="workspace-content" tabIndex={-1}>{content}</main>
     </div>
   );

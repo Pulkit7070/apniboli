@@ -226,3 +226,10 @@
 .intake-shell .intake-review { border-color: var(--color-line); }
 .intake-shell .bg-ok.text-white, .intake-shell .bg-warn.text-white { color: #221c19; }
 .intake-send { background: #ecc4a4; color: #251c18; }
+
+.intake-shell {
+  --color-brand: #c6e890;
+  --color-line: #3a5146;
+}
+.intake-shell .intake-primary { background: #c6e890; color: #172822; }
+.intake-shell .intake-primary:hover { background: #e2f2be; }
