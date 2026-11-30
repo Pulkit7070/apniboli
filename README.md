@@ -2,6 +2,8 @@
 
 # Apni Boli
 
+Demo video: https://youtu.be/WyYLhiwljNI · Live: https://apniboli.vercel.app · Pitch deck: docs/Apni-Boli-Pitch-Deck.pdf · Benchmark: bench/BENCHMARK.md
+
 Created in [T3 Code](https://t3.codes).
 
 Apni Boli is a voice-first fieldwork prototype for outreach, service visits, and
