@@ -5,7 +5,7 @@ services:
     build: .
     image: apniboli-keyless:local
     ports:
-      - "127.0.0.1:${APNIBOLI_PORT:-8091}:8787"
+      - "${APNIBOLI_PORT:-8091}:8787"
     environment:
       ANTHROPIC_API_KEY: ""
       SARVAM_API_KEY: ""
